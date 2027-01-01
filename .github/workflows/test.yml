@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the plugin tests
+        run: >-
+          node --test
+          tests/benchmark.test.mjs
+          tests/unit.test.mjs
+          tests/verifier.test.mjs
+          tests/merge.test.mjs
+          tests/notes.test.mjs
+          tests/vision.test.mjs
+          tests/pdf-report.test.mjs
