@@ -1,0 +1,58 @@
+{
+  "name": "dsh-study-helper",
+  "version": "1.18.0",
+  "description": "Turn photos of mathematics or science questions into a confirmed study report with knowledge points, worked solutions, programmatic checks and PDF export, and summarize classroom material into knowledge points with a labelled AI example.",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "study-helper",
+    "education",
+    "pdf"
+  ],
+  "type": "module",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "benchmark",
+    "server"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wftxybz/dsh-study-helper.git"
+  },
+  "homepage": "https://github.com/wftxybz/dsh-study-helper#readme",
+  "bugs": {
+    "url": "https://github.com/wftxybz/dsh-study-helper/issues"
+  }
+}

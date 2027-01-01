@@ -1,0 +1,4 @@
+- insert:
+    - id: study-helper
+      name: 'dsh-study-helper'
+      config: {}

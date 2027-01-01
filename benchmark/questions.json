@@ -1,0 +1,152 @@
+[
+  {
+    "id": "calc-01", "category": "计算", "subject": "数学", "question_type": "计算题", "difficulty": "基础",
+    "stem": "计算：12 × 3 + 4。", "given": ["12 × 3 + 4"], "target": "计算结果",
+    "expected": { "final_answers": ["40"], "required_concepts": [["运算顺序", "先乘除后加减", "先算乘法"]], "required_conditions": [] }
+  },
+  {
+    "id": "calc-02", "category": "计算", "subject": "数学", "question_type": "计算题", "difficulty": "基础",
+    "stem": "计算：(18 - 6) ÷ 3。", "given": ["(18 - 6) ÷ 3"], "target": "计算结果",
+    "expected": { "final_answers": ["4"], "required_concepts": [["括号", "先算括号"]], "required_conditions": [] }
+  },
+  {
+    "id": "calc-03", "category": "计算", "subject": "数学", "question_type": "计算题", "difficulty": "基础",
+    "stem": "计算：2^3 + 5。", "given": ["2^3 + 5"], "target": "计算结果",
+    "expected": { "final_answers": ["13"], "required_concepts": [["乘方", "幂"]], "required_conditions": [] }
+  },
+  {
+    "id": "calc-04", "category": "计算", "subject": "数学", "question_type": "计算题", "difficulty": "基础",
+    "stem": "计算：1/2 + 1/3。", "given": ["1/2 + 1/3"], "target": "计算结果",
+    "expected": { "final_answers": ["5/6", "0.8333", "0.833333"], "required_concepts": [["通分", "分数加法"]], "required_conditions": [] }
+  },
+  {
+    "id": "calc-05", "category": "计算", "subject": "数学", "question_type": "计算题", "difficulty": "基础",
+    "stem": "计算：-7 + 15。", "given": ["-7 + 15"], "target": "计算结果",
+    "expected": { "final_answers": ["8"], "required_concepts": [["有理数加法", "异号两数相加"]], "required_conditions": [] }
+  },
+  {
+    "id": "eq-01", "category": "方程", "subject": "数学", "question_type": "解方程题", "difficulty": "基础",
+    "stem": "解方程：2x + 5 = 17。", "given": ["2x + 5 = 17"], "target": "求 x 的值",
+    "expected": { "final_answers": ["x=6", "6"], "required_concepts": [["一元一次方程", "等式性质", "移项"]], "required_conditions": [] }
+  },
+  {
+    "id": "eq-02", "category": "方程", "subject": "数学", "question_type": "解方程题", "difficulty": "基础",
+    "stem": "解方程：3(x - 2) = 12。", "given": ["3(x - 2) = 12"], "target": "求 x 的值",
+    "expected": { "final_answers": ["x=6", "6"], "required_concepts": [["去括号", "一元一次方程"]], "required_conditions": [] }
+  },
+  {
+    "id": "eq-03", "category": "方程", "subject": "数学", "question_type": "解方程题", "difficulty": "基础",
+    "stem": "解方程：x/4 + 3 = 7。", "given": ["x/4 + 3 = 7"], "target": "求 x 的值",
+    "expected": { "final_answers": ["x=16", "16"], "required_concepts": [["去分母", "等式性质"]], "required_conditions": [] }
+  },
+  {
+    "id": "eq-04", "category": "方程", "subject": "数学", "question_type": "解方程题", "difficulty": "基础",
+    "stem": "解方程：5x - 3 = 2x + 9。", "given": ["5x - 3 = 2x + 9"], "target": "求 x 的值",
+    "expected": { "final_answers": ["x=4", "4"], "required_concepts": [["移项", "合并同类项"]], "required_conditions": [] }
+  },
+  {
+    "id": "eq-05", "category": "方程", "subject": "数学", "question_type": "解方程题", "difficulty": "基础",
+    "stem": "解方程：x^2 - 5x + 6 = 0。", "given": ["x^2 - 5x + 6 = 0"], "target": "求方程的解",
+    "expected": { "final_answers": ["x=2 或 x=3", "x=2,x=3", "2,3", "2 或 3"], "required_concepts": [["一元二次方程", "因式分解"]], "required_conditions": [] }
+  },
+  {
+    "id": "alg-01", "category": "代数与函数", "subject": "数学", "question_type": "求值题", "difficulty": "基础",
+    "stem": "若 y = 2x + 1，求 x = 3 时 y 的值。", "given": ["y = 2x + 1", "x = 3"], "target": "求 y 的值",
+    "expected": { "final_answers": ["7"], "required_concepts": [["代入", "一次函数"]], "required_conditions": [] }
+  },
+  {
+    "id": "alg-02", "category": "代数与函数", "subject": "数学", "question_type": "解答题", "difficulty": "基础",
+    "stem": "求函数 y = -3x + 6 的图象与 x 轴交点的横坐标。", "given": ["y = -3x + 6"], "target": "求与 x 轴交点的横坐标",
+    "expected": { "final_answers": ["x=2", "2", "(2,0)"], "required_concepts": [["与 x 轴交点", "令 y = 0"]], "required_conditions": [] }
+  },
+  {
+    "id": "alg-03", "category": "代数与函数", "subject": "数学", "question_type": "求值题", "difficulty": "中等",
+    "stem": "已知 a + b = 5，ab = 6，求 a^2 + b^2 的值。", "given": ["a + b = 5", "ab = 6"], "target": "求 a^2 + b^2",
+    "expected": { "final_answers": ["13"], "required_concepts": [["完全平方公式", "(a+b)^2 - 2ab"]], "required_conditions": [] }
+  },
+  {
+    "id": "alg-04", "category": "代数与函数", "subject": "数学", "question_type": "因式分解题", "difficulty": "基础",
+    "stem": "因式分解：x^2 - 9。", "given": ["x^2 - 9"], "target": "因式分解",
+    "expected": { "final_answers": ["(x-3)(x+3)", "(x+3)(x-3)"], "required_concepts": [["平方差公式"]], "required_conditions": [] }
+  },
+  {
+    "id": "alg-05", "category": "代数与函数", "subject": "数学", "question_type": "求值题", "difficulty": "基础",
+    "stem": "若 2^x = 8，求 x。", "given": ["2^x = 8"], "target": "求 x",
+    "expected": { "final_answers": ["x=3", "3"], "required_concepts": [["指数", "同底数幂"]], "required_conditions": [] }
+  },
+  {
+    "id": "geo-01", "category": "几何", "subject": "数学", "question_type": "几何计算题", "difficulty": "基础",
+    "stem": "直角三角形的两条直角边长分别为 3 和 4，求斜边长。", "given": ["两条直角边长为 3 和 4"], "target": "求斜边长",
+    "expected": { "final_answers": ["5"], "required_concepts": [["勾股定理"]], "required_conditions": [["直角三角形"], ["直角边"]] }
+  },
+  {
+    "id": "geo-02", "category": "几何", "subject": "数学", "question_type": "几何计算题", "difficulty": "基础",
+    "stem": "长方形菜地长 8 米、宽 5 米，求面积。", "given": ["长 8 米", "宽 5 米"], "target": "求面积",
+    "expected": { "final_answers": ["40", "40平方米", "40 m²", "40m²"], "required_concepts": [["长方形面积", "长×宽"]], "required_conditions": [["长"], ["宽"]] }
+  },
+  {
+    "id": "geo-03", "category": "几何", "subject": "数学", "question_type": "几何计算题", "difficulty": "基础",
+    "stem": "圆的半径为 3，求圆的周长。", "given": ["半径 r = 3"], "target": "求圆的周长",
+    "expected": { "final_answers": ["6π", "18.84", "18.85"], "required_concepts": [["圆周长", "2πr"]], "required_conditions": [["半径"]] }
+  },
+  {
+    "id": "geo-04", "category": "几何", "subject": "数学", "question_type": "几何计算题", "difficulty": "基础",
+    "stem": "等腰三角形的顶角为 40°，求它的一个底角的度数。", "given": ["顶角为 40°"], "target": "求一个底角",
+    "expected": { "final_answers": ["70°", "70度", "70"], "required_concepts": [["等腰三角形", "三角形内角和"]], "required_conditions": [["两底角相等"], ["内角和"]] }
+  },
+  {
+    "id": "geo-05", "category": "几何", "subject": "数学", "question_type": "几何计算题", "difficulty": "基础",
+    "stem": "正方体的棱长为 2，求它的体积。", "given": ["棱长 2"], "target": "求正方体体积",
+    "expected": { "final_answers": ["8", "8立方单位", "8cm³"], "required_concepts": [["正方体体积", "棱长"]], "required_conditions": [["棱长"]] }
+  },
+  {
+    "id": "phy-01", "category": "物理", "subject": "物理", "question_type": "计算题", "difficulty": "基础",
+    "stem": "一辆车 20 s 内行驶 100 m，求平均速度。", "given": ["s = 100 m", "t = 20 s"], "target": "求平均速度",
+    "expected": { "final_answers": ["5m/s", "5 m/s", "5米/秒"], "required_concepts": [["平均速度", "v=s/t"]], "required_conditions": [["100"], ["20"]] }
+  },
+  {
+    "id": "phy-02", "category": "物理", "subject": "物理", "question_type": "计算题", "difficulty": "基础",
+    "stem": "某物体质量为 540 g，体积为 200 cm³，求密度。", "given": ["m = 540 g", "V = 200 cm³"], "target": "求密度",
+    "expected": { "final_answers": ["2.7g/cm³", "2.7 g/cm³", "2.7g/cm^3", "2700kg/m³"], "required_concepts": [["密度", "ρ=m/V"]], "required_conditions": [["540"], ["200"]] }
+  },
+  {
+    "id": "phy-03", "category": "物理", "subject": "物理", "question_type": "计算题", "difficulty": "基础",
+    "stem": "通过电阻的电流为 0.5 A，电阻为 20 Ω，求电阻两端电压。", "given": ["I = 0.5 A", "R = 20 Ω"], "target": "求电压",
+    "expected": { "final_answers": ["10V", "10 V"], "required_concepts": [["欧姆定律", "U=IR"]], "required_conditions": [["0.5"], ["20"]] }
+  },
+  {
+    "id": "phy-04", "category": "物理", "subject": "物理", "question_type": "计算题", "difficulty": "基础",
+    "stem": "质量为 2 kg 的物体在地球表面受到的重力是多少？（g 取 10 N/kg）", "given": ["m = 2 kg", "g = 10 N/kg"], "target": "求重力",
+    "expected": { "final_answers": ["20N", "20 N"], "required_concepts": [["重力", "G=mg"]], "required_conditions": [["10N/kg", "g=10"], ["2"]] }
+  },
+  {
+    "id": "phy-05", "category": "物理", "subject": "物理", "question_type": "计算题", "difficulty": "基础",
+    "stem": "用 10 N 的力沿力的方向移动物体 5 m，求做功。", "given": ["F = 10 N", "s = 5 m"], "target": "求功",
+    "expected": { "final_answers": ["50J", "50 J"], "required_concepts": [["功", "W=Fs"]], "required_conditions": [["10"], ["5"]] }
+  },
+  {
+    "id": "chem-01", "category": "化学", "subject": "化学", "question_type": "计算题", "difficulty": "基础",
+    "stem": "H2O 的相对分子质量是多少？（H=1，O=16）", "given": ["H=1", "O=16"], "target": "求相对分子质量",
+    "expected": { "final_answers": ["18"], "required_concepts": [["相对分子质量", "化学式"]], "required_conditions": [["H"], ["O"]] }
+  },
+  {
+    "id": "chem-02", "category": "化学", "subject": "化学", "question_type": "计算题", "difficulty": "中等",
+    "stem": "4 g H2 与足量 O2 完全反应，需要消耗 O2 的质量是多少？（H=1，O=16）", "given": ["H2 质量 4 g", "H=1", "O=16"], "target": "求消耗 O2 的质量",
+    "expected": { "final_answers": ["32g", "32 g"], "required_concepts": [["化学方程式", "质量比"]], "required_conditions": [["2H2"], ["O2"]] }
+  },
+  {
+    "id": "chem-03", "category": "化学", "subject": "化学", "question_type": "计算题", "difficulty": "基础",
+    "stem": "将 20 g NaCl 完全溶于 80 g 水，求所得溶液的溶质质量分数。", "given": ["NaCl 20 g", "水 80 g"], "target": "求溶质质量分数",
+    "expected": { "final_answers": ["20%"], "required_concepts": [["溶质质量分数", "溶质"], ["溶液"]], "required_conditions": [["20"], ["80"]] }
+  },
+  {
+    "id": "chem-04", "category": "化学", "subject": "化学", "question_type": "计算题", "difficulty": "基础",
+    "stem": "0.5 mol CO2 的质量是多少？（C=12，O=16）", "given": ["n = 0.5 mol", "C=12", "O=16"], "target": "求 CO2 的质量",
+    "expected": { "final_answers": ["22g", "22 g"], "required_concepts": [["摩尔质量", "m=nM"]], "required_conditions": [["0.5"], ["CO2"]] }
+  },
+  {
+    "id": "chem-05", "category": "化学", "subject": "化学", "question_type": "简答题", "difficulty": "基础",
+    "stem": "常温下某溶液 pH=3，它呈酸性、中性还是碱性？", "given": ["pH=3"], "target": "判断酸碱性",
+    "expected": { "final_answers": ["酸性", "呈酸性"], "required_concepts": [["pH", "酸性"]], "required_conditions": [["pH=3"], ["pH<7", "小于7"]] }
+  }
+]
