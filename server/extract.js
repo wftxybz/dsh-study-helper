@@ -21,7 +21,7 @@ export const MAX_CHUNKS = 80;
 export const CHUNK_CONCURRENCY = 3;
 export const MAX_RECORDS = 80;
 
-function assertDocument(document) {
+export function assertDocument(document) {
   if (!isPlainObject(document) || !Array.isArray(document.blocks) || document.blocks.length === 0) {
     throw new ApiError('INVALID_DOCUMENT', '文档结构无效或尚未解析，请先上传并确认解析文本。', 400);
   }
@@ -85,8 +85,12 @@ function splitLongTable(block, maxChars) {
  * never duplicated except that long paragraphs and wide tables are cut at
  * sentence/row boundaries while keeping their original block id.
  */
-export function buildChunks(document, maxChars = DEFAULT_CHUNK_CHARS) {
+export function buildChunks(document, maxChars = DEFAULT_CHUNK_CHARS, options = {}) {
   const limit = Math.max(500, Number(maxChars) || DEFAULT_CHUNK_CHARS);
+  // Structured extraction keeps a chunk inside one section by default.
+  // extract_text opts out: a section-heavy paper can otherwise turn a few
+  // thousand characters into dozens of tiny model calls.
+  const respectSections = options?.respectSections !== false;
   const blocks = Array.isArray(document?.blocks) ? document.blocks : [];
   const chunks = [];
   let current = null;
@@ -126,7 +130,7 @@ export function buildChunks(document, maxChars = DEFAULT_CHUNK_CHARS) {
     else pieces = [raw];
     for (const block of pieces) {
       const blockSize = blockTextLength(block);
-      if (current && (current.section !== section || (current.blocks.length > 0 && current.chars + blockSize > limit))) flush();
+      if (current && ((respectSections && current.section !== section) || (current.blocks.length > 0 && current.chars + blockSize > limit))) flush();
       append(block, section);
       current.chars = current.blocks.reduce((sum, item) => sum + blockTextLength(item), 0);
       if (current.chars >= limit) flush();
@@ -180,7 +184,7 @@ async function runChunk(ctx, route, document, contract, chunk, chunkContract) {
   });
 }
 
-async function mapLimit(items, limit, worker) {
+export async function mapLimit(items, limit, worker) {
   const results = new Array(items.length);
   let cursor = 0;
   const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {

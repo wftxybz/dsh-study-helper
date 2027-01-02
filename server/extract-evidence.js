@@ -281,8 +281,8 @@ function verifyEvidenceList(document, field, records, list, record, issues) {
         source_quote: quote,
         source_location: location,
         citation_status: 'unverified',
+        reason: result.reason,
       });
-      issue(issues, 'error', 'CITATION_UNVERIFIED', `字段“${field.label}”的原文引用找不到：${result.reason}`, record, field);
     }
   }
   return { verified: dedupeEvidence(verified), unverified: dedupeEvidence(unverified) };
@@ -297,24 +297,24 @@ function normalizeFoundInstance(document, field, instance, record, issues) {
   const topQuote = typeof instance.source_quote === 'string' ? instance.source_quote.trim().slice(0, 4000) : '';
   if (topQuote && !rawSources.some((source) => source?.source_quote === topQuote)) rawSources.unshift({ value: rawValue, source_quote: topQuote, source_location: instance.source_location });
   const verified = verifyEvidenceList(document, field, record, rawSources, record, issues);
-  const all = [...verified.verified, ...verified.unverified];
-  const fallbackLocation = all[0]?.source_location || claimedLocation(instance.source_location, document);
+  const supports = verified.verified.length ? verified.verified : verified.unverified;
+  const fallbackLocation = supports[0]?.source_location || claimedLocation(instance.source_location, document);
   const base = {
     id: field.id,
     label: field.label,
     type: field.type,
     required: field.required,
     value: valueCheck.ok ? valueCheck.value : rawValue ?? null,
-    source_quote: all[0]?.source_quote || topQuote || '',
+    source_quote: supports[0]?.source_quote || topQuote || '',
     source_location: fallbackLocation,
-    sources: all,
+    sources: supports,
   };
   if (!valueCheck.ok) {
     issue(issues, 'error', 'VALUE_FORMAT_INVALID', `字段“${field.label}”的值格式无效：${valueCheck.error}`, record, field);
     return { ...base, status: 'invalid', citation_status: 'unverified' };
   }
   if (field.type === 'number' && field.unit) {
-    for (const source of all) {
+    for (const source of supports) {
       if (!quoteHasUnit(source.source_quote, field.unit)) {
         issue(issues, 'error', 'UNIT_MISSING', `数值字段“${field.label}”的引用中没有出现契约单位“${field.unit}”或其等价表述。请让引用包含单位，或改成无单位字段。`, record, field);
       }
@@ -329,12 +329,18 @@ function normalizeFoundInstance(document, field, instance, record, issues) {
       issue(issues, 'error', 'LIST_ITEM_UNGROUNDED', `列表字段“${field.label}”有 ${ungrounded.length} 个条目在已核实引用中找不到逐字原文（例如“${String(ungrounded[0]).slice(0, 80)}”）；列表条目必须原文可引用，不能改写或补写。`, record, field);
     }
   }
-  if (verified.verified.length === 0) return { ...base, status: 'unverified', citation_status: 'unverified' };
+  if (verified.verified.length === 0) {
+    for (const source of verified.unverified) issue(issues, 'error', 'CITATION_UNVERIFIED', `字段“${field.label}”的原文引用找不到：${source.reason || '缺少可在原文中逐字核对的引用。'}`, record, field);
+    return { ...base, status: 'unverified', citation_status: 'unverified' };
+  }
+  if (verified.unverified.length > 0) {
+    issue(issues, 'warning', 'REDUNDANT_UNVERIFIED_SOURCE_IGNORED', `字段“${field.label}”有 ${verified.unverified.length} 条额外来源找不到原文，已忽略；该值仍由其余可核实引用支持。`, record, field);
+  }
   if (listCoverageError) return { ...base, status: 'unverified', citation_status: 'partial' };
   return {
     ...base,
     status: 'found',
-    citation_status: verified.unverified.length ? 'partial' : 'verified',
+    citation_status: 'verified',
   };
 }
 
@@ -356,6 +362,8 @@ function normalizeConflictInstance(document, field, instance, record, issues) {
     // supporting the same value. Flatten those sources on every review so a
     // later revalidation does not lose the extra evidence.
     const candidateSources = Array.isArray(candidate.sources) && candidate.sources.length ? candidate.sources : [candidate];
+    const candidateVerified = [];
+    const candidateUnverified = [];
     for (const evidence of candidateSources.slice(0, MAX_SOURCES)) {
       if (!isPlainObject(evidence)) continue;
       const quote = String(evidence.source_quote || candidate.source_quote || '').trim();
@@ -363,11 +371,17 @@ function normalizeConflictInstance(document, field, instance, record, issues) {
       const verification = verifyQuote(document, quote, claimed.block_id || '');
       if (verification.verified) {
         if (verification.relocated) issue(issues, 'warning', 'LOCATION_CORRECTED', verification.reason, record, field);
-        normalizedCandidates.push({ value: check.value, source_quote: quote, source_location: verification.location, citation_status: 'verified' });
+        candidateVerified.push({ value: check.value, source_quote: quote, source_location: verification.location, citation_status: 'verified' });
       } else {
-        normalizedCandidates.push({ value: check.value, source_quote: quote, source_location: claimedLocation(claimed, document), citation_status: 'unverified' });
-        issue(issues, 'error', 'CITATION_UNVERIFIED', `字段“${field.label}”的一个冲突来源找不到原文引用：${verification.reason}`, record, field);
+        candidateUnverified.push({ value: check.value, source_quote: quote, source_location: claimedLocation(claimed, document), citation_status: 'unverified', reason: verification.reason });
       }
+    }
+    if (candidateVerified.length > 0) {
+      normalizedCandidates.push(...candidateVerified);
+      if (candidateUnverified.length > 0) issue(issues, 'warning', 'REDUNDANT_UNVERIFIED_SOURCE_IGNORED', `字段“${field.label}”有 ${candidateUnverified.length} 条额外来源找不到原文，已忽略；该候选值仍由其余可核实引用支持。`, record, field);
+    } else {
+      normalizedCandidates.push(...candidateUnverified);
+      for (const source of candidateUnverified) issue(issues, 'error', 'CITATION_UNVERIFIED', `字段“${field.label}”的一个冲突来源找不到原文引用：${source.reason || '缺少可在原文中逐字核对的引用。'}`, record, field);
     }
   }
   for (const invalid of invalidCandidates) {

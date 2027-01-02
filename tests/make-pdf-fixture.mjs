@@ -25,6 +25,36 @@ export function buildBlankPdf(pageCount = 1) {
   return assemblePdf(Array.from({ length: pageCount }, () => ''), false);
 }
 
+/**
+ * Build a one-page two-column PDF. Left and right column runs share the same
+ * baselines, reproducing the layout that used to interleave text.
+ */
+export function buildTwoColumnPdf() {
+  const commands = ['BT'];
+  const put = (x, y, size, text) => commands.push(`/F1 ${size} Tf`, `1 0 0 1 ${x} ${y} Tm`, `(${escapePdfText(text)}) Tj`);
+  put(190, 792, 16, 'Two Column Layout Test Report');
+  const left = [
+    'LEFT COLUMN HEADING',
+    'Left sentence one carries the first part of the argument.',
+    'Left sentence two explains the experimental method clearly.',
+    'Left sentence three reports the measured improvement.',
+    'Left sentence four checks the result against the baseline.',
+    'Left sentence five marks the end of the left column.',
+  ];
+  const right = [
+    'RIGHT COLUMN HEADING',
+    'Right sentence one starts the second column of the page.',
+    'Right sentence two discusses the practical implications.',
+    'Right sentence three compares outcomes across the two groups.',
+    'Right sentence four identifies the main limitation.',
+    'Right sentence five marks the end of the right column.',
+  ];
+  left.forEach((line, index) => put(42, 744 - index * 18, 10, line));
+  right.forEach((line, index) => put(320, 744 - index * 18, 10, line));
+  commands.push('ET');
+  return assemblePdf([commands.join('\n')], true);
+}
+
 function assemblePdf(contents, withFont) {
   const objects = new Map();
   const pageIds = contents.map((_, index) => 5 + index * 2);

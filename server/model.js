@@ -1,6 +1,7 @@
 /** Read DSH's configured model catalog and make one-shot structured-output calls. */
 
 import { ApiError, shortError } from './util.js';
+import { callProxyModel, getProxyModelCatalog } from './proxy.js';
 
 function defaultSelection(ctx) {
   try {
@@ -12,7 +13,10 @@ function defaultSelection(ctx) {
   return null;
 }
 
-export async function listModelCatalog(ctx) {
+export async function listModelCatalog(ctx, proxyKey = '') {
+  if (typeof proxyKey === 'string' && proxyKey.trim()) {
+    return getProxyModelCatalog(proxyKey.trim());
+  }
   const llm = ctx.get('llm');
   if (!llm || typeof llm.stream !== 'function') {
     return { available: false, providers: [], default: null, reason: '当前 DSH 组合未提供模型服务。' };
@@ -65,6 +69,17 @@ export async function listModelCatalog(ctx) {
 }
 
 export async function resolveModel(ctx, requested) {
+  const proxyKey = typeof requested?.proxyKey === 'string' ? requested.proxyKey.trim() : '';
+  if (proxyKey) {
+    return {
+      mode: 'proxy',
+      proxyKey,
+      provider: 'proxy',
+      model: requested?.provider === 'proxy' && typeof requested?.model === 'string' && requested.model.trim()
+        ? requested.model.trim().slice(0, 160)
+        : 'deepseek',
+    };
+  }
   const llm = ctx.get('llm');
   if (!llm || typeof llm.stream !== 'function') {
     throw new ApiError('MODEL_UNAVAILABLE', '当前 DSH 组合未提供模型服务。', 503);
@@ -86,6 +101,7 @@ export async function resolveModel(ctx, requested) {
  * treated as a complete structured answer.
  */
 export async function callModel(ctx, route, prompt) {
+  if (route?.mode === 'proxy') return callProxyModel(route.proxyKey, prompt);
   const startedAt = Date.now();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), prompt.timeoutMs || 150000);
@@ -148,7 +164,7 @@ export async function callModel(ctx, route, prompt) {
     });
   }
   if (finish?.kind === 'max-tokens') {
-    throw new ApiError('MODEL_TRUNCATED', '模型服务商单次输出达到上限，JSON 可能不完整。请稍后重试；已完成的题目会保留。', 502, {
+    throw new ApiError('MODEL_TRUNCATED', '模型服务商单次输出达到上限，本次回答可能被截断。请稍后重试、缩小提取范围，或改用输出上限更高的模型。', 502, {
       provider: route.provider,
       model: route.model,
     });

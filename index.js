@@ -11,17 +11,29 @@ import { runNotes, MAX_SOURCE_CHARS, MAX_REQUEST_CHARS } from './server/notes.js
 import { parseEditedText, parseExtractDocument } from './server/document-parse.js';
 import { EXTRACT_TEMPLATES, FIELD_TYPES, GRANULARITIES, OUTPUT_FORMATS, validateExtractContract } from './server/extract-contract.js';
 import { auditExtractExport, exportExtractJson, mergeExtractDraft, reviewExtractDraft, runExtract } from './server/extract.js';
+import { DEFAULT_DOC_TYPE, publicDocTypes } from './server/extract-doctypes.js';
+import { EXTRACT_TEXT_MAX_TOKENS, MAX_TEXT_ATTEMPTS, runConsolidateExtractText, runExtractText } from './server/extract-text.js';
 
 export const inject = ['webServer'];
 
 const NAME = 'study-helper';
-const VERSION = '1.19.3';
+const VERSION = '1.21.0';
 const PREFIX = '/api/study-helper';
 const MAX_JSON_BODY = 2 * 1024 * 1024;
 const MAX_OCR_BODY = 40 * 1024 * 1024;
 const MAX_PDF_BODY = 128 * 1024 * 1024;
 const MAX_EXTRACT_BODY = 48 * 1024 * 1024;
 const MAX_AUTO_VERIFICATIONS = 3;
+
+function requestProxyKey(request) {
+  const value = request.headers['x-study-proxy-key'];
+  return typeof value === 'string' ? value.trim().slice(0, 300) : '';
+}
+
+function withProxyKey(body, request) {
+  const proxyKey = requestProxyKey(request);
+  return proxyKey ? { ...body, proxyKey } : body;
+}
 
 /**
  * Run one model stage and give the same model exactly one repair attempt when
@@ -240,11 +252,20 @@ export function apply(ctx) {
               review: { modes: ['auto', 'strict', 'off'], autoLimit: MAX_AUTO_VERIFICATIONS, default: 'auto' },
               notes: { maxImages: 8, maxSourceChars: MAX_SOURCE_CHARS, maxRequestChars: MAX_REQUEST_CHARS },
               extract: { maxDocumentBytes: 25 * 1024 * 1024, maxDocumentChars: 250000, maxFields: 16, maxChunks: 80, content: ['txt', 'md', 'docx', 'pdf', 'png', 'jpg', 'webp'] },
+              extractText: {
+                logic: 'extract_text',
+                defaultDocType: DEFAULT_DOC_TYPE.code,
+                docTypes: publicDocTypes().map((entry) => ({ code: entry.code, label: entry.label })),
+                plainText: true,
+                maxTokens: EXTRACT_TEXT_MAX_TOKENS,
+                maxAttemptsPerChunk: MAX_TEXT_ATTEMPTS,
+                pdfRerunsModel: false,
+              },
             },
           }, method);
         }
         if (route === '/models') {
-          return sendJson(response, 200, { ok: true, ...(await listModelCatalog(ctx)) }, method);
+          return sendJson(response, 200, { ok: true, ...(await listModelCatalog(ctx, requestProxyKey(request))) }, method);
         }
         if (route === '/extract/templates') {
           return sendJson(response, 200, {
@@ -253,6 +274,13 @@ export function apply(ctx) {
             fieldTypes: FIELD_TYPES,
             granularities: GRANULARITIES,
             outputFormats: OUTPUT_FORMATS,
+          }, method);
+        }
+        if (route === '/extract/text/doctypes') {
+          return sendJson(response, 200, {
+            ok: true,
+            defaultDocType: DEFAULT_DOC_TYPE.code,
+            docTypes: publicDocTypes(),
           }, method);
         }
         const fileMatch = /^\/export\/([a-f0-9]{10})\/file$/.exec(route);
@@ -278,7 +306,7 @@ export function apply(ctx) {
 
       if (route === '/ocr') {
         const body = await readJson(request, MAX_OCR_BODY);
-        const result = await recognizeImageWithModel(ctx, body, body.mode === 'notes' ? 'notes' : 'question');
+        const result = await recognizeImageWithModel(ctx, withProxyKey(body, request), body.mode === 'notes' ? 'notes' : 'question');
         return sendJson(response, 200, { ok: true, ...result });
       }
       if (route === '/sanitize') {
@@ -293,7 +321,7 @@ export function apply(ctx) {
       }
       if (route === '/stage') {
         const body = await readJson(request, MAX_JSON_BODY);
-        return sendJson(response, 200, await runStage(ctx, body));
+        return sendJson(response, 200, await runStage(ctx, withProxyKey(body, request)));
       }
       if (route === '/audit') {
         const body = await readJson(request, MAX_JSON_BODY);
@@ -301,7 +329,7 @@ export function apply(ctx) {
       }
       if (route === '/verify') {
         const body = await readJson(request, MAX_JSON_BODY);
-        return sendJson(response, 200, { ok: true, verification: await runVerification(ctx, body) });
+        return sendJson(response, 200, { ok: true, verification: await runVerification(ctx, withProxyKey(body, request)) });
       }
       if (route === '/export') {
         const body = await readJson(request, MAX_PDF_BODY);
@@ -318,7 +346,7 @@ export function apply(ctx) {
       // ---- Board-knowledge module (knowledge output only; extraction is independent) ----
       if (route === '/notes/summarize') {
         const body = await readJson(request, MAX_JSON_BODY);
-        return sendJson(response, 200, await runNotes(ctx, body, 'auto'));
+        return sendJson(response, 200, await runNotes(ctx, withProxyKey(body, request), 'auto'));
       }
       if (route === '/notes/export') {
         const body = await readJson(request, MAX_PDF_BODY);
@@ -332,7 +360,7 @@ export function apply(ctx) {
       // ---- Text information extraction: independent first-class module ----
       if (route === '/extract/parse') {
         const body = await readJson(request, MAX_EXTRACT_BODY);
-        return sendJson(response, 200, { ok: true, document: await parseExtractDocument(ctx, body) });
+        return sendJson(response, 200, { ok: true, document: await parseExtractDocument(ctx, withProxyKey(body, request)) });
       }
       if (route === '/extract/parse-text') {
         const body = await readJson(request, MAX_JSON_BODY);
@@ -344,7 +372,15 @@ export function apply(ctx) {
       }
       if (route === '/extract/run') {
         const body = await readJson(request, MAX_EXTRACT_BODY);
-        return sendJson(response, 200, await runExtract(ctx, body));
+        return sendJson(response, 200, await runExtract(ctx, withProxyKey(body, request)));
+      }
+      if (route === '/extract/text/run') {
+        const body = await readJson(request, MAX_EXTRACT_BODY);
+        return sendJson(response, 200, await runExtractText(ctx, withProxyKey(body, request)));
+      }
+      if (route === '/extract/text/consolidate') {
+        const body = await readJson(request, MAX_EXTRACT_BODY);
+        return sendJson(response, 200, await runConsolidateExtractText(ctx, withProxyKey(body, request)));
       }
       if (route === '/extract/review') {
         const body = await readJson(request, MAX_EXTRACT_BODY);
@@ -361,6 +397,18 @@ export function apply(ctx) {
       if (route === '/extract/export/pdf') {
         const body = await readJson(request, MAX_PDF_BODY);
         auditExtractExport(body);
+        const saved = await savePdfFile(body.pages, {
+          title: typeof body.title === 'string' ? body.title : '信息提取',
+          subject: typeof body.subject === 'string' ? body.subject : '信息提取',
+          kind: '信息提取',
+        });
+        return sendJson(response, 200, { ok: true, export: saved });
+      }
+      if (route === '/extract/text/export/pdf') {
+        const body = await readJson(request, MAX_PDF_BODY);
+        if (typeof body.text !== 'string' || !body.text.trim()) {
+          throw new ApiError('EXTRACT_TEXT_REQUIRED', '没有可导出的提取文本。', 400);
+        }
         const saved = await savePdfFile(body.pages, {
           title: typeof body.title === 'string' ? body.title : '信息提取',
           subject: typeof body.subject === 'string' ? body.subject : '信息提取',

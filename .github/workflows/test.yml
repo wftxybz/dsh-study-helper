@@ -35,3 +35,6 @@ jobs:
           tests/pdf-report.test.mjs
           tests/extract.test.mjs
           tests/extract-benchmark.test.mjs
+          tests/extract-text.test.mjs
+          tests/proxy.test.mjs
+          tests/proxy-ui.test.mjs

@@ -51,42 +51,44 @@ function buildVisionPrompt(mode) {
 export async function recognizeImageWithModel(ctx, body, mode = 'question') {
   const payload = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
   const image = decodeImage(payload.dataUrl, typeof payload.name === 'string' ? payload.name : '');
-  const attachments = ctx.get?.('attachments');
-  if (!attachments || typeof attachments.saveImage !== 'function') {
-    throw new ApiError('ATTACHMENT_UNAVAILABLE', '当前 DSH 未提供图片附件服务，无法进行模型识别。', 503);
-  }
   const route = await resolveModel(ctx, payload);
-  let info = null;
-  try {
-    info = await route.llm.resolveModelInfo?.(route.provider, route.model);
-  } catch { /* capability lookup is best-effort; reject when it is not declared */ }
-  const modalities = Array.isArray(info?.inputModalities) ? info.inputModalities : [];
-  if (!modalities.includes('image')) {
-    throw new ApiError(
-      'MODEL_NO_VISION',
-      '当前选择的模型不支持图片识别，请切换到支持读图的模型（例如 DeepSeek-V4.1-Flash）。',
-      422,
-      { provider: route.provider, model: route.model },
-    );
-  }
-  // Reading text from a photo needs no long chain of thought. Use the
-  // lightest supported reasoning effort so the token budget goes to output.
-  const efforts = Array.isArray(info?.reasoning?.efforts) ? info.reasoning.efforts.map((item) => String(item?.id || '')) : [];
-  let reasoningEffort = ['low', 'minimal', 'off'].find((id) => efforts.includes(id));
-  if (!reasoningEffort && info?.reasoning?.defaultEffort) reasoningEffort = String(info.reasoning.defaultEffort);
-  const prompt = {
-    ...buildVisionPrompt(mode === 'document' ? 'document' : mode === 'notes' ? 'notes' : 'question'),
-    ...(reasoningEffort ? { reasoningEffort } : {}),
-  };
-  let saved;
-  try {
-    saved = await attachments.saveImage({ data: image.bytes, mediaType: image.mediaType, name: image.name });
-  } catch (error) {
-    throw new ApiError('IMAGE_REJECTED', `图片处理失败：${shortError(error, 240)}`, 400);
+  let prompt = buildVisionPrompt(mode === 'document' ? 'document' : mode === 'notes' ? 'notes' : 'question');
+  let imageInput;
+  if (route.mode === 'proxy') {
+    imageInput = { dataUrl: `data:${image.mediaType};base64,${image.bytes.toString('base64')}` };
+  } else {
+    const attachments = ctx.get?.('attachments');
+    if (!attachments || typeof attachments.saveImage !== 'function') {
+      throw new ApiError('ATTACHMENT_UNAVAILABLE', '当前 DSH 未提供图片附件服务，无法进行模型识别。', 503);
+    }
+    let info = null;
+    try {
+      info = await route.llm.resolveModelInfo?.(route.provider, route.model);
+    } catch { /* capability lookup is best-effort; reject when it is not declared */ }
+    const modalities = Array.isArray(info?.inputModalities) ? info.inputModalities : [];
+    if (!modalities.includes('image')) {
+      throw new ApiError(
+        'MODEL_NO_VISION',
+        '当前选择的模型不支持图片识别，请切换到支持读图的模型（例如 DeepSeek-V4.1-Flash）。',
+        422,
+        { provider: route.provider, model: route.model },
+      );
+    }
+    // Reading text from a photo needs no long chain of thought. Use the
+    // lightest supported reasoning effort so the token budget goes to output.
+    const efforts = Array.isArray(info?.reasoning?.efforts) ? info.reasoning.efforts.map((item) => String(item?.id || '')) : [];
+    let reasoningEffort = ['low', 'minimal', 'off'].find((id) => efforts.includes(id));
+    if (!reasoningEffort && info?.reasoning?.defaultEffort) reasoningEffort = String(info.reasoning.defaultEffort);
+    prompt = { ...prompt, ...(reasoningEffort ? { reasoningEffort } : {}) };
+    try {
+      imageInput = await attachments.saveImage({ data: image.bytes, mediaType: image.mediaType, name: image.name });
+    } catch (error) {
+      throw new ApiError('IMAGE_REJECTED', `图片处理失败：${shortError(error, 240)}`, 400);
+    }
   }
   let call;
   try {
-    call = await callModel(ctx, route, { ...prompt, images: [saved] });
+    call = await callModel(ctx, route, { ...prompt, images: [imageInput] });
   } catch (error) {
     if (error instanceof ApiError && error.code === 'MODEL_TRUNCATED') {
       throw new ApiError('VISION_TRUNCATED', '识别出的文字超过模型单次输出上限。请把照片裁剪成较小区域后再试，或直接粘贴文字。', 502);

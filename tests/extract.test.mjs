@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { parseEditedText, parseExtractDocument, pdfJsResourceOptions } from '../server/document-parse.js';
+import { parseEditedText, parseExtractDocument, pdfJsResourceOptions, pdfPageToRawBlocksOrdered } from '../server/document-parse.js';
 import { validateExtractContract } from '../server/extract-contract.js';
 import { mergeNormalizedRecords, mergeSelectedRecords, normalizeFieldValue, reviewRecords, verifyQuote } from '../server/extract-evidence.js';
 import { buildChunks, exportExtractJson, mergeExtractDraft, reviewExtractDraft, runExtract } from '../server/extract.js';
-import { buildBlankPdf, buildTextPdf } from './make-pdf-fixture.mjs';
+import { buildBlankPdf, buildTextPdf, buildTwoColumnPdf } from './make-pdf-fixture.mjs';
 
 const PAPER_CONTRACT = {
   template_id: 'paper_brief',
@@ -223,6 +223,20 @@ test('pdf.js text-layer parsing loads packaged CJK CMaps and font data instead o
   assert.ok(options.wasmUrl && options.wasmUrl.endsWith('/'));
 });
 
+test('two-column PDF text layers are read one column at a time instead of interleaving left and right runs', async () => {
+  const pdf = buildTwoColumnPdf();
+  const document = await parseExtractDocument({}, { name: 'two-column.pdf', dataBase64: pdf.toString('base64') });
+  assert.equal(document.source_mode, 'text-layer');
+  const blocks = document.blocks.map((block) => block.text);
+  const combined = blocks.join('\n');
+  assert.ok(combined.indexOf('Two Column Layout Test Report') < combined.indexOf('LEFT COLUMN HEADING'), 'full-width title is read first');
+  assert.ok(combined.indexOf('LEFT COLUMN HEADING') < combined.indexOf('Right sentence one'), 'left column finishes before the right column starts');
+  assert.ok(combined.indexOf('Left sentence five') < combined.indexOf('RIGHT COLUMN HEADING'), 'left column order is preserved');
+  assert.ok(combined.indexOf('RIGHT COLUMN HEADING') < combined.indexOf('Right sentence five'), 'right column order is preserved');
+  assert.equal(blocks.some((text) => text.includes('Left sentence') && text.includes('Right sentence')), false, 'a single block never mixes the two columns');
+  assert.equal(document.tables.length, 0, 'column text is not misclassified as tables');
+});
+
 test('images are routed through the same vision path and flagged as non-text-layer input', async () => {
   const tinyPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=', 'base64');
   const fake = fakeCtx(['标题：年度报告\n\n发布日期：2025-03-18']);
@@ -250,6 +264,66 @@ test('chunking splits long paragraphs at sentence boundaries without crossing se
   }
   assert.ok(chunks.filter((chunk) => chunk.section.endsWith('第一节')).length >= 2);
   assert.ok(chunks.every((chunk) => chunk.chars <= 500 || chunk.blocks.length === 1));
+});
+
+test('packed extraction chunks combine short sections up to the character budget', async () => {
+  const sections = Array.from({ length: 8 }, (_, index) => `## 第${index + 1}节\n\n${`第${index + 1}节正文说明一个独立事实。`.repeat(8)}`);
+  const document = await parseExtractDocument({}, { name: 'sections.md', dataBase64: Buffer.from(`# 多节材料\n\n${sections.join('\n\n')}`).toString('base64') });
+  const bySection = buildChunks(document, 500);
+  const packed = buildChunks(document, 500, { respectSections: false });
+  assert.equal(bySection.every((chunk) => new Set(chunk.blocks.map((block) => block.section)).size === 1), true);
+  assert.ok(packed.length < bySection.length, 'packing must not create one call per tiny section');
+  assert.ok(packed.length >= 2);
+  assert.equal(packed.every((chunk) => chunk.chars <= 500), true);
+  assert.equal(packed.some((chunk) => new Set(chunk.blocks.map((block) => block.section)).size > 1), true);
+  const packedText = packed.map((chunk) => chunk.blocks.map((block) => block.text || '').join('\n')).join('\n');
+  for (let index = 1; index <= 8; index += 1) assert.ok(packedText.includes(`第${index}节正文说明一个独立事实`));
+});
+
+test('PDF heading detection uses the character-weighted document body font and recognizes spaced numbered titles', () => {
+  const items = [];
+  // A block of many short small-font table/reference fragments used to drag
+  // the per-page median below the real body font and turn every body line into
+  // a heading (69 chunks for a four-page paper).
+  for (let index = 0; index < 30; index += 1) {
+    items.push({ str: `小字表格片段${index}`, transform: [7, 0, 0, 7, 60, 500 - index * 10], width: 45, height: 7 });
+  }
+  items.push({ str: '1. 2 研究方法', transform: [10.3, 0, 0, 10.3, 60, 760], width: 60, height: 10.3 });
+  for (let index = 0; index < 8; index += 1) {
+    items.push({ str: `普通正文第${index + 1}行说明研究设计`, transform: [10.3, 0, 0, 10.3, 60, 720 - index * 14], width: 150, height: 10.3 });
+  }
+  const blocks = pdfPageToRawBlocksOrdered(items, 600, 10.3);
+  const headings = blocks.filter((block) => block.type === 'heading');
+  const paragraphs = blocks.filter((block) => block.type === 'paragraph');
+  assert.deepEqual(headings.map((block) => block.text), ['1.2 研究方法']);
+  assert.equal(headings[0].level, 2);
+  assert.equal(paragraphs.some((block) => block.text.includes('普通正文第1行') && block.text.includes('普通正文第8行')), true);
+});
+
+test('PDF parsing strips running headers and page numbers but keeps dense small-font table columns', () => {
+  const item = (str, x, y, font = 7.8, width = 20) => ({ str, transform: [font, 0, 0, font, x, y], width, height: font });
+  const items = [
+    item('第40卷 第1期 合成技术及应用', 60, 760, 9, 160),
+    item('3', 300, 30, 10, 6),
+    item('生产厂家', 60, 650, 7.8, 34),
+    item('主要下游薄膜产品', 99, 650, 7.8, 70),
+    item('年产能/万吨', 200, 650, 7.8, 45),
+    item('生产线/条', 255, 650, 7.8, 35),
+    item('康辉新材', 60, 632, 7.8, 34),
+    item('扩散膜/增亮膜/离型膜', 99, 632, 7.8, 70),
+    item('30. 0', 200, 632, 7.8, 22),
+    item('12', 260, 632, 7.8, 10),
+    item('双星新材', 60, 614, 7.8, 34),
+    item('高端离型膜', 106, 614, 7.8, 46),
+    item('25. 0', 200, 614, 7.8, 22),
+    item('10', 260, 614, 7.8, 10),
+  ];
+  const blocks = pdfPageToRawBlocksOrdered(items, 600, 10.3, 800);
+  const tables = blocks.filter((block) => block.type === 'table');
+  assert.equal(tables.length, 1);
+  assert.deepEqual(tables[0].rows[1], ['康辉新材', '扩散膜/增亮膜/离型膜', '30. 0', '12']);
+  assert.equal(blocks.some((block) => String(block.text || '').includes('合成技术及应用')), false);
+  assert.equal(blocks.some((block) => String(block.text || '').trim() === '3'), false);
 });
 
 // ---- evidence, typing and merge ----
@@ -435,6 +509,39 @@ test('a real conflict groups all supporting quotes under one candidate per disti
   assert.equal(revalidated.draft.records[0].fields.revenue.candidates.length, 2);
   assert.equal(revalidated.draft.records[0].fields.revenue.candidates[0].sources.length, 2, 'revalidating again must keep nested sources');
   assert.equal(revalidated.draft.review.citations.total, 3, 'revalidating again must not shrink citation statistics');
+});
+
+test('an extra unverifiable duplicate source is ignored with a warning when the same value already has a verified quote', async () => {
+  const document = await makeDocument('报告指出：气电的系统调节价值日益凸显。\n\n补充：气电调节价值突出。');
+  const contract = { goal: '抽取核心观点', granularity: 'document', output_format: 'records', fields: [{ id: 'view', label: '核心观点', type: 'text', required: true }] };
+  const redundant = reviewRecords([{ record_key: 'document', fields: {
+    view: { status: 'found', value: '气电的系统调节价值日益凸显', source_quote: '气电的系统调节价值日益凸显', source_location: { block_id: 'b1' }, sources: [
+      { value: '气电的系统调节价值日益凸显', source_quote: '气电的系统调节价值日益凸显', source_location: { block_id: 'b1' } },
+      { value: '气电的系统调节价值日益凸显', source_quote: '气电的系统调节价值日益凸显（原文没有的括注）', source_location: { block_id: 'b1' } },
+    ] },
+  } }], contract, document);
+  assert.equal(redundant.review.passed, true);
+  assert.equal(redundant.records[0].fields.view.status, 'found');
+  assert.equal(redundant.records[0].fields.view.sources.length, 1, 'the redundant unverifiable quote is not exported as evidence');
+  assert.ok(redundant.issues.some((item) => item.code === 'REDUNDANT_UNVERIFIED_SOURCE_IGNORED' && item.severity === 'warning'));
+  assert.equal(redundant.issues.some((item) => item.severity === 'error'), false);
+
+  const conflict = reviewRecords([{ record_key: 'document', fields: {
+    view: { status: 'conflict', candidates: [
+      { value: '气电的系统调节价值日益凸显', source_quote: '气电的系统调节价值日益凸显', source_location: { block_id: 'b1' }, sources: [
+        { source_quote: '气电的系统调节价值日益凸显', source_location: { block_id: 'b1' } },
+        { source_quote: '气电的系统调节价值日益凸显（模型改写的多余引用）', source_location: { block_id: 'b1' } },
+      ] },
+      { value: '气电调节价值突出', source_quote: '气电调节价值突出', source_location: { block_id: 'b2' } },
+    ] },
+  } }], contract, document);
+  assert.equal(conflict.review.passed, true);
+  assert.equal(conflict.records[0].fields.view.status, 'conflict');
+  assert.equal(conflict.records[0].fields.view.candidates.length, 2);
+  assert.equal(conflict.records[0].fields.view.candidates[0].sources.length, 1);
+  assert.equal(conflict.records[0].fields.view.sources.length, 2);
+  assert.ok(conflict.issues.some((item) => item.code === 'REDUNDANT_UNVERIFIED_SOURCE_IGNORED' && item.severity === 'warning'));
+  assert.equal(conflict.issues.some((item) => item.severity === 'error'), false);
 });
 
 test('every list item must be verbatim in at least one verified quote; rewritten or merged-away items are blocking', async () => {

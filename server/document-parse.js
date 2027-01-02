@@ -466,7 +466,7 @@ async function parseDocx(buffer, base) {
   });
 }
 
-function buildPdfLines(items) {
+export function groupPdfRawLines(items) {
   const lines = [];
   for (const item of Array.isArray(items) ? items : []) {
     if (typeof item?.str !== 'string' || item.str.trim() === '') continue;
@@ -481,31 +481,220 @@ function buildPdfLines(items) {
     line.fontSize = Math.max(line.fontSize, fontSize);
     line.pieces.push({ x, text: item.str, width: Number(item.width) || 0, fontSize });
   }
-  return lines
-    .map((line) => {
-      const pieces = line.pieces.sort((a, b) => a.x - b.x);
-      const cells = [];
-      let current = '';
-      let previousEnd = null;
-      for (const piece of pieces) {
-        const gap = previousEnd == null ? 0 : piece.x - previousEnd;
-        const cellGap = Math.max(line.fontSize * 1.6, 10);
-        if (previousEnd != null && gap > cellGap) {
-          if (current.trim()) cells.push(current.trim());
-          current = '';
-        } else if (current && gap > Math.max(line.fontSize * 0.18, 1.2)) {
-          const prevChar = current[current.length - 1];
-          const nextChar = piece.text[0];
-          if (/[A-Za-z0-9]/.test(prevChar) && /[A-Za-z0-9]/.test(nextChar)) current += ' ';
-        }
-        current += piece.text;
-        previousEnd = piece.x + piece.width;
-      }
+  for (const line of lines) line.pieces.sort((a, b) => a.x - b.x);
+  return lines;
+}
+
+/**
+ * Pick the font size that carries the most characters in the document. This
+ * is intentionally character-weighted: short table cells, page numbers and
+ * reference fragments must not outvote the body text just by line count.
+ */
+function dominantPdfFontSize(entries) {
+  const counts = new Map();
+  for (const entry of Array.isArray(entries) ? entries : []) {
+    const text = typeof entry?.str === 'string'
+      ? entry.str
+      : typeof entry?.text === 'string' ? entry.text : '';
+    if (!text.trim()) continue;
+    const size = Math.round((Number(entry.fontSize)
+      || Math.hypot(Number(entry.transform?.[2]) || 0, Number(entry.transform?.[3]) || 0)
+      || Number(entry.height) || 10) * 10) / 10;
+    counts.set(size, (counts.get(size) || 0) + text.replace(/\s+/g, '').length);
+  }
+  let best = 10;
+  let bestCount = -1;
+  for (const [size, count] of counts) {
+    if (count > bestCount || (count === bestCount && size < best)) {
+      best = size;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
+function pieceWidth(piece) {
+  return piece.width || piece.text.length * piece.fontSize * 0.5;
+}
+
+function formatPdfLine(rawLine, pieces) {
+  const cells = [];
+  let current = '';
+  let previousEnd = null;
+  const lineFont = pieces.length
+    ? Math.max(...pieces.map((piece) => Number(piece.fontSize) || 0), Number(rawLine.fontSize) || 0)
+    : Number(rawLine.fontSize) || 10;
+  // Table rows often use a smaller font and numeric columns. At the normal
+  // 1.6em cell threshold, narrow columns such as "年产能/万吨" and adjacent
+  // cells merge into one string. Only lower the threshold for small-font lines
+  // that actually contain a standalone numeric cell, so prose and diagrams in
+  // a small font are not turned into tables.
+  const numericCell = pieces.some((piece) => /^\d+(?:[.\s]+\d+)*$/.test(String(piece.text || '').trim()));
+  const denseTableRow = lineFont < 9 && numericCell && pieces.length >= 4;
+  for (const piece of pieces) {
+    const effectiveWidth = pieceWidth(piece);
+    const gap = previousEnd == null ? 0 : piece.x - previousEnd;
+    const cellGap = denseTableRow
+      ? Math.max(lineFont * 0.5, 4)
+      : Math.max(lineFont * 1.6, 10);
+    if (previousEnd != null && gap > cellGap) {
       if (current.trim()) cells.push(current.trim());
-      return { y: line.y, fontSize: line.fontSize, cells, text: cells.join('  ') };
-    })
-    .filter((line) => line.text)
+      current = '';
+    } else if (current && gap > Math.max(lineFont * 0.18, 1.2)) {
+      const prevChar = current[current.length - 1];
+      const nextChar = piece.text[0];
+      if (/[A-Za-z0-9]/.test(prevChar) && /[A-Za-z0-9]/.test(nextChar)) current += ' ';
+    }
+    current += piece.text;
+    previousEnd = piece.x + effectiveWidth;
+  }
+  if (current.trim()) cells.push(current.trim());
+  const text = cells.join('  ');
+  if (!text) return null;
+  const xMin = pieces.length ? pieces[0].x : 0;
+  const last = pieces[pieces.length - 1];
+  const xMax = pieces.length ? last.x + pieceWidth(last) : 0;
+  return { y: rawLine.y, fontSize: lineFont, cells, text, xMin, xMax };
+}
+
+function buildPdfLines(items) {
+  return groupPdfRawLines(items)
+    .map((line) => formatPdfLine(line, line.pieces))
+    .filter(Boolean)
     .sort((a, b) => b.y - a.y);
+}
+
+/**
+ * Split a raw baseline into independent horizontal segments where the gap is
+ * wider than normal word spacing. Two-column PDFs commonly place a left-column
+ * run and a right-column run on the same baseline; treating them as one line
+ * interleaves the two columns and corrupts otherwise verbatim paragraphs.
+ */
+function detectPdfColumnStart(rawLines, pageWidth) {
+  if (!(Number(pageWidth) > 0)) return null;
+  const pageCenter = Number(pageWidth) / 2;
+  const bandLow = pageWidth * 0.4;
+  const bandHigh = pageWidth * 0.65;
+  const counts = new Map();
+  for (const line of rawLines) {
+    let previousEnd = null;
+    for (const piece of line.pieces) {
+      const gap = previousEnd == null ? 0 : piece.x - previousEnd;
+      if (previousEnd != null && gap > Math.max(line.fontSize * 0.8, 6) && piece.x >= bandLow && piece.x <= bandHigh) {
+        const bucket = Math.round(piece.x / 4) * 4;
+        counts.set(bucket, (counts.get(bucket) || 0) + 1);
+      }
+      previousEnd = piece.x + pieceWidth(piece);
+    }
+  }
+  let best = null;
+  let bestCount = 2;
+  for (const [bucket, count] of counts) {
+    if (count > bestCount || (count === bestCount && best != null && Math.abs(bucket - pageCenter) < Math.abs(best - pageCenter))) {
+      best = bucket;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
+function pdfSegmentsByGap(line, pageWidth, gutterStart = null) {
+  const groups = [];
+  let current = [];
+  let previousEnd = null;
+  // Column gutters in compact journal layouts can be only ~1.4× the font
+  // size, smaller than the table-cell gap used by formatPdfLine. A threshold
+  // below one em separates column runs without splitting normal word spaces.
+  const gapLimit = Math.max(line.fontSize * 0.8, 6);
+  // A real two-column boundary starts at a right-column x that recurs across
+  // many lines. Wide gaps inside tables have varying right endpoints, so they
+  // must not split a table row before cell detection runs.
+  const gutter = Number(pageWidth) > 0 ? Number(pageWidth) / 2 : null;
+  for (const piece of line.pieces) {
+    const gap = previousEnd == null ? 0 : piece.x - previousEnd;
+    const nearDetectedStart = gutterStart != null && Math.abs(piece.x - gutterStart) <= 4;
+    const crossesCenter = gutter == null || (previousEnd <= gutter && piece.x >= gutter);
+    // Indented right-column headings may start a few points right of the
+    // dominant column start, so accept either signature of the gutter.
+    const crossesGutter = nearDetectedStart || crossesCenter;
+    if (current.length && gap > gapLimit && crossesGutter) {
+      groups.push(current);
+      current = [];
+    }
+    current.push(piece);
+    previousEnd = piece.x + pieceWidth(piece);
+  }
+  if (current.length) groups.push(current);
+  return groups;
+}
+
+/**
+ * Detect a page-wide two-column text layout and return lines in reading order:
+ * full-width top material, left column top-to-bottom, right column
+ * top-to-bottom, then full-width footer material. Single-column pages return
+ * null so their original flow is untouched.
+ */
+export function splitPdfColumnLines(items, pageWidth) {
+  if (!(pageWidth > 0)) return null;
+  const segmentLines = [];
+  const rawLines = groupPdfRawLines(items);
+  const gutterStart = detectPdfColumnStart(rawLines, pageWidth);
+  for (const rawLine of rawLines) {
+    for (const pieces of pdfSegmentsByGap(rawLine, pageWidth, gutterStart)) {
+      const line = formatPdfLine(rawLine, pieces);
+      if (line) segmentLines.push(line);
+    }
+  }
+  if (segmentLines.length < 6) return null;
+  const middle = pageWidth / 2;
+  const tolerance = Math.max(4, pageWidth * 0.012);
+  const left = [];
+  const right = [];
+  const spanning = [];
+  for (const line of segmentLines) {
+    if (line.xMax <= middle + tolerance) left.push(line);
+    else if (line.xMin >= middle - tolerance) right.push(line);
+    else spanning.push(line);
+  }
+  const characters = (lines) => lines.reduce((sum, line) => sum + line.text.replace(/\s+/g, '').length, 0);
+  if (left.length < 3 || right.length < 3 || characters(left) < 120 || characters(right) < 120) return null;
+  const leftYMin = Math.min(...left.map((line) => line.y));
+  const leftYMax = Math.max(...left.map((line) => line.y));
+  const rightYMin = Math.min(...right.map((line) => line.y));
+  const rightYMax = Math.max(...right.map((line) => line.y));
+  const overlap = Math.min(leftYMax, rightYMax) - Math.max(leftYMin, rightYMin);
+  const union = Math.max(leftYMax, rightYMax) - Math.min(leftYMin, rightYMin);
+  if (!(overlap > 0) || overlap < union * 0.25) return null;
+  return { left, right, spanning };
+}
+
+export function pdfPageToRawBlocksOrdered(items, pageWidth, bodyFont, pageHeight = 0) {
+  const removeFurniture = (lineList) => {
+    if (!(Number(pageHeight) > 0)) return lineList;
+    const height = Number(pageHeight);
+    return lineList.filter((line) => {
+      const compact = String(line.text || '').replace(/\s+/g, '');
+      // Running headers sit in the top band and carry a volume/issue/year or
+      // journal masthead. Do not strip arbitrary short top lines: a simple
+      // one-page document may legitimately start with its title there.
+      if (line.y >= height * 0.9 && /(?:第\d+卷|第\d+期|Vol\.?\d+|No\.?\d+|\d{4}年\d{1,2}月|学报[^。]{0,16}年.{0,5}期|合成技术及应用)/i.test(compact)) return false;
+      // Bare page numbers in the bottom band are never body text.
+      if (line.y <= height * 0.07 && /^\d{1,3}$/.test(compact)) return false;
+      return true;
+    });
+  };
+  const split = splitPdfColumnLines(items, pageWidth);
+  if (!split) return pdfPageToRawBlocks(removeFurniture(buildPdfLines(items)), 60000, bodyFont);
+  const middleY = median([...split.left, ...split.right].map((line) => line.y));
+  const byY = (a, b) => b.y - a.y;
+  const topSpanning = split.spanning.filter((line) => line.y > middleY).sort(byY);
+  const bottomSpanning = split.spanning.filter((line) => line.y <= middleY).sort(byY);
+  return [
+    ...pdfPageToRawBlocks(removeFurniture(topSpanning), 60000, bodyFont),
+    ...pdfPageToRawBlocks(removeFurniture(split.left.sort(byY)), 60000, bodyFont),
+    ...pdfPageToRawBlocks(removeFurniture(split.right.sort(byY)), 60000, bodyFont),
+    ...pdfPageToRawBlocks(removeFurniture(bottomSpanning), 60000, bodyFont),
+  ];
 }
 
 function median(values) {
@@ -525,11 +714,28 @@ function joinPdfLines(a, b) {
   return `${a} ${b}`;
 }
 
-function pdfPageToRawBlocks(lines, maxChars = 60000) {
+function pdfPageToRawBlocks(lines, maxChars = 60000, bodyFontOverride = 0) {
   const blocks = [];
   if (!lines.length) return blocks;
-  const bodyFont = median(lines.map((line) => line.fontSize));
-  const isHeading = (line) => line.text.length <= 120 && (line.fontSize >= bodyFont * 1.22 || /^\d+(?:\.\d+)*\s+\S/.test(line.text) && line.fontSize >= bodyFont * 1.08);
+  // A page can contain many short table cells or reference fragments in a
+  // smaller font. An unweighted per-page median then falls below the real
+  // body font, and ordinary body lines are mistaken for headings. Use the
+  // character-weighted body font shared by the whole document instead.
+  const bodyFont = Number(bodyFontOverride) > 0
+    ? Number(bodyFontOverride)
+    : dominantPdfFontSize(lines);
+  const isHeading = (line) => {
+    if (line.text.length > 120) return false;
+    const compact = line.text.replace(/\s+/g, '');
+    if (compact.length < 3) return false;
+    const normalized = line.text.replace(/(\d)\s*[.．]\s*(?=\d)/g, '$1.');
+    const numbered = /^\d{1,2}(?:\.\d{1,2}){0,4}[.、]?\s+\S/.test(normalized);
+    // Numbered section titles are often the same size as body text. Accept
+    // them when they are short and do not read like a prose sentence. This
+    // also tolerates PDFs that emit "1. 2" for "1.2".
+    if (numbered && normalized.length <= 60 && !/[，,；;。]/.test(normalized)) return true;
+    return line.fontSize >= bodyFont * 1.28 && !/[，,；;。]/.test(compact);
+  };
   let tableRun = [];
   const flushTable = () => {
     if (tableRun.length >= 2) {
@@ -559,9 +765,11 @@ function pdfPageToRawBlocks(lines, maxChars = 60000) {
     flushTable();
     if (isHeading(line)) {
       flushParagraph();
-      const looksNumbered = /^\d+(?:\.\d+)*\s+/.test(line.text);
-      const level = line.fontSize >= bodyFont * 1.45 ? 1 : looksNumbered ? Math.min(3, line.text.split(/\s+/)[0].split('.').length) : 2;
-      blocks.push({ type: 'heading', level, text: line.text });
+      const headingText = line.text.replace(/(\d)\s*[.．]\s*(?=\d)/g, '$1.');
+      const looksNumbered = /^\d{1,2}(?:\.\d{1,2}){0,4}[.、]?\s+\S/.test(headingText);
+      const numberLabel = looksNumbered ? headingText.split(/\s+/)[0].replace(/[.、]$/, '') : '';
+      const level = looksNumbered ? Math.min(3, numberLabel.split('.').length) : line.fontSize >= bodyFont * 1.45 ? 1 : 2;
+      blocks.push({ type: 'heading', level, text: headingText });
       previous = line;
       continue;
     }
@@ -633,15 +841,24 @@ async function parsePdf(ctx, buffer, base, body) {
     } catch { /* metadata is optional */ }
     const scannedPages = [];
     let totalTextChars = 0;
+    const pageLines = [];
+    const allItems = [];
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
       const page = await pdf.getPage(pageNumber);
       const content = await page.getTextContent({ normalizeWhitespace: true, disableCombineTextItems: false });
-      const lines = buildPdfLines(content.items || []);
-      const rawBlocks = pdfPageToRawBlocks(lines);
+      const pageWidth = page.getViewport({ scale: 1 }).width;
+      const pageHeight = page.getViewport({ scale: 1 }).height;
+      const items = content.items || [];
+      for (const item of items) allItems.push(item);
+      pageLines.push({ pageNumber, page, pageWidth, pageHeight, items });
+    }
+    const bodyFont = dominantPdfFontSize(allItems);
+    for (const entry of pageLines) {
+      const rawBlocks = pdfPageToRawBlocksOrdered(entry.items, entry.pageWidth, bodyFont, entry.pageHeight);
       const chars = rawBlocks.reduce((sum, block) => sum + (block.type === 'table' ? block.rows.flat().join('').length : block.text.length), 0);
       totalTextChars += chars;
-      pages.push({ pageNumber, page, rawBlocks, chars });
-      if (chars < 12) scannedPages.push(pageNumber);
+      pages.push({ pageNumber: entry.pageNumber, page: entry.page, rawBlocks, chars });
+      if (chars < 12) scannedPages.push(entry.pageNumber);
     }
     const allScanned = pages.length > 0 && pages.every((entry) => entry.chars < 12);
     const visionAvailable = Boolean(body.provider && body.model);
@@ -659,6 +876,7 @@ async function parsePdf(ctx, buffer, base, body) {
           dataUrl,
           provider: body.provider,
           model: body.model,
+          proxyKey: body.proxyKey,
         }, 'document');
         visionCalls += 1;
         const blocks = markdownToRawBlocks(recognized.text || '', { plain: true }).map((block) => ({ ...block, page: pageNumber }));
@@ -714,6 +932,7 @@ async function parseImage(ctx, buffer, base, body) {
     dataUrl: `data:${mediaType};base64,${buffer.toString('base64')}`,
     provider: body.provider,
     model: body.model,
+    proxyKey: body.proxyKey,
   }, 'document');
   let rawBlocks = markdownToRawBlocks(recognized.text || '', { plain: true }).map((block) => ({ ...block, page: 1 }));
   if (!rawBlocks.length) throw new ApiError('DOCUMENT_UNREADABLE', '图片经视觉模型识别后没有可用文字，请换一张更清晰、正向的图片，或直接粘贴文本。', 422);

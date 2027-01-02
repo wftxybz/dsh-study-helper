@@ -16,7 +16,12 @@ async function loadClient() {
   const noop = () => {};
   const context2d = (canvas) => ({
     measureText: (text) => ({ width: String(text).length * 14 }),
-    fillText: (text) => { canvas.texts.push(String(text)); },
+    fillStyle: '#000000',
+    font: '',
+    fillText(text) {
+      canvas.texts.push(String(text));
+      canvas.styles.push({ text: String(text), fillStyle: this.fillStyle, font: this.font });
+    },
     fillRect: noop,
     beginPath: noop,
     moveTo: noop,
@@ -38,6 +43,7 @@ async function loadClient() {
       width: 0,
       height: 0,
       texts: [],
+      styles: [],
       getContext: () => context2d(canvas),
       toDataURL: () => 'data:image/jpeg;base64,AAAA',
     };
@@ -67,6 +73,31 @@ async function loadClient() {
           ok: true,
           status: 200,
           json: async () => ({ ok: true, export: { id: 'abc1234567', pages: 1, path: 'C:/tmp/report.pdf', name: 'report.pdf' } }),
+        };
+      }
+      if (String(url).endsWith('/extract/text/export/pdf')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ ok: true, export: { id: 'def1234567', pages: 1, path: 'C:/tmp/extract.pdf', name: 'extract.pdf' } }),
+        };
+      }
+      if (String(url).endsWith('/extract/text/consolidate')) {
+        const meta = {
+          provider: 'fake', model: 'text', calls: 1, retries: 0, durationMs: 15, chunks: 0, chunkCalls: 0, mergeCalls: 1,
+          maxTokens: 4096, generatedAt: '2027-01-02T06:00:00.000Z', mergeOnly: true,
+          merge: { attempted: true, applied: true, skipped: '', calls: 1 },
+        };
+        return {
+          ok: true, status: 200,
+          json: async () => ({
+            ok: true, logic: 'extract_text', meta,
+            result: {
+              docType: 'G', docTypeLabel: '通用文本/自定义', target: '只关注速度',
+              sections: [{ field: '一句话概括', label: '一句话概括', status: 'found', content: '整理后的一句话。' }],
+              text: '- 一句话概括：整理后的一句话。', notes: [], disclaimer: 'AI 提取，需人工核对', meta,
+            },
+          }),
         };
       }
       throw new Error(`unexpected fetch: ${url}`);
@@ -697,4 +728,176 @@ test('a failed model stage is retried automatically', async () => {
   assert.ok(stageCalls >= 3, 'the failed stage plus two successful stages');
   assert.equal(page.projectState.audit.status, 'passed');
   assert.equal(page.projectState.pipelineError, null);
+});
+
+test('the unified text PDF is compact: human field headings, no chunk/call/max_tokens clutter and no model rerun', async () => {
+  const { bundle, windowMock, canvases, fetches } = await loadClient();
+  windowMock.localStorage.setItem('dsh.study-helper.active-module.v1', 'extract');
+  const text = [
+    '- 一句话概括：这是合并后的一句话。',
+    '- 按用户提取目标分项抽取：未找到',
+    '- 原文依据：未找到',
+    '- 未找到/待确认：输入可能不完整',
+  ].join('\n');
+  windowMock.localStorage.setItem('dsh.study-helper.extract.v1', JSON.stringify({
+    version: 1,
+    view: 'result',
+    extractMode: 'text',
+    docType: 'G',
+    target: '只关注速度',
+    document: { name: 'report.pdf', kind: 'pdf', editable_text: '正文', blocks: [{ id: 'b1', text: '正文' }] },
+    textResult: {
+      docType: 'G', docTypeLabel: '通用文本/自定义', target: '只关注速度',
+      sections: [
+        { field: '一句话概括', label: '一句话概括', status: 'found', content: '这是合并后的一句话。' },
+        { field: '按用户提取目标分项抽取', label: '按用户提取目标分项抽取', status: 'not_found', content: '未找到' },
+        { field: '原文依据', label: '原文依据', status: 'not_found', content: '未找到' },
+        { field: '未找到/待确认', label: '未找到/待确认', status: 'found', content: '输入可能不完整' },
+      ],
+      text,
+      meta: { provider: 'fake', model: 'text', chunks: 11, calls: 12, maxTokens: 4096, generatedAt: '2027-01-02T05:48:00.000Z' },
+    },
+  }));
+  const { slots } = applyWithFakes(bundle);
+  const main = slots.find((entry) => entry.options.name === 'main');
+  const shellElement = main.component({ t: (key) => key });
+  const shell = new shellElement.type(shellElement.props);
+  const rootElement = shell.render();
+  const boundaryElement = rootElement.type(rootElement.props);
+  const pageElement = boundaryElement.children[0];
+  const page = new pageElement.type(pageElement.props);
+  page.setState = () => {};
+  await page.handleExportTextPdf();
+  assert.equal(fetches.length, 1);
+  assert.ok(fetches[0].url.endsWith('/extract/text/export/pdf'));
+  assert.equal(fetches[0].body.text, text);
+  assert.ok(Array.isArray(fetches[0].body.pages) && fetches[0].body.pages.length >= 1);
+  const printed = canvases.map((canvas) => canvas.texts.join('\n')).join('\n');
+  assert.ok(printed.includes('文本信息提取'));
+  assert.ok(printed.includes('AI 提取，需人工核对'));
+  assert.ok(printed.includes('一句话概括'));
+  assert.ok(printed.includes('这是合并后的一句话。'));
+  assert.equal(printed.includes('- 一句话概括'), false, 'field headings are report headings, not markdown bullets');
+  for (const technical of ['max_tokens', '次模型调用', '11 个分块', '学习助手 v1.0.0']) {
+    assert.equal(printed.includes(technical), false, `the text PDF should not print ${technical}`);
+  }
+  assert.equal(fetches.some((call) => call.url.endsWith('/extract/text/run')), false, 'PDF export never re-runs extraction');
+});
+
+test('the unified text PDF breaks a long field between wrapped lines instead of leaving its heading alone or overflowing one page', async () => {
+  const { bundle, windowMock, canvases } = await loadClient();
+  windowMock.localStorage.setItem('dsh.study-helper.active-module.v1', 'extract');
+  const sentence = '这是一段用于检验分页的长文本，确保它不会把标题留在页面底部。';
+  const longBody = sentence.repeat(90);
+  const text = `- 核心发现：${longBody}`;
+  windowMock.localStorage.setItem('dsh.study-helper.extract.v1', JSON.stringify({
+    version: 1, view: 'result', extractMode: 'text', docType: 'J', target: '核对分页',
+    document: { name: 'long-field.pdf', kind: 'pdf', editable_text: '正文', blocks: [{ id: 'b1', text: '正文' }] },
+    textResult: {
+      docType: 'J', docTypeLabel: '期刊论文(J)', target: '核对分页',
+      sections: [{ field: '核心发现', label: '核心发现', status: 'found', content: longBody }],
+      text, meta: { provider: 'fake', model: 'text', chunks: 2, calls: 3, maxTokens: 4096, generatedAt: '2027-01-02T06:26:00.000Z' },
+    },
+  }));
+  const { slots } = applyWithFakes(bundle);
+  const main = slots.find((entry) => entry.options.name === 'main');
+  const shellElement = main.component({ t: (key) => key });
+  const shell = new shellElement.type(shellElement.props);
+  const rootElement = shell.render();
+  const boundaryElement = rootElement.type(rootElement.props);
+  const pageElement = boundaryElement.children[0];
+  const page = new pageElement.type(pageElement.props);
+  page.setState = () => {};
+  await page.handleExportTextPdf();
+  assert.ok(canvases.length >= 2, 'a multi-thousand-character field should span pages');
+  const printed = canvases.map((canvas) => canvas.texts.join('\n')).join('\n');
+  assert.ok(printed.includes('核心发现'));
+  const pagesWithBody = canvases.filter((canvas) => canvas.texts.some((line) => line.includes('这是一段用于检验分页') || line.includes('不会把标题留在页面底部'))).length;
+  assert.ok(pagesWithBody >= 2, 'the field body itself should continue on a following page');
+  const bodyStyles = canvases.flatMap((canvas) => canvas.styles.filter((entry) => entry.text.includes('这是一段用于检验分页') || entry.text.includes('不会把标题留在页面底部')));
+  assert.ok(bodyStyles.length >= 2);
+  for (const entry of bodyStyles) {
+    assert.equal(entry.fillStyle, bodyStyles[0].fillStyle, 'a continued field keeps its body colour');
+    assert.equal(entry.font, bodyStyles[0].font, 'a continued field keeps its body font');
+  }
+  const textCanvases = canvases.filter((canvas) => canvas.texts.some((line) => line.includes('核心发现')));
+  assert.equal(textCanvases.length, 1, 'the field heading is printed once, not repeated on every page');
+});
+
+test('the unified text PDF keeps closing punctuation off the start of a wrapped line and opening punctuation off the end', async () => {
+  const { bundle, windowMock, canvases } = await loadClient();
+  windowMock.localStorage.setItem('dsh.study-helper.active-module.v1', 'extract');
+  const body = `${'甲'.repeat(72)}；T5${'乙'.repeat(70)}（${'丙'.repeat(10)}`;
+  const text = `- 核心发现：${body}`;
+  windowMock.localStorage.setItem('dsh.study-helper.extract.v1', JSON.stringify({
+    version: 1, view: 'result', extractMode: 'text', docType: 'J', target: '核对中文禁则',
+    document: { name: 'punctuation.pdf', kind: 'pdf', editable_text: '正文', blocks: [{ id: 'b1', text: '正文' }] },
+    textResult: {
+      docType: 'J', docTypeLabel: '期刊论文(J)', target: '核对中文禁则',
+      sections: [{ field: '核心发现', label: '核心发现', status: 'found', content: body }],
+      text, meta: { provider: 'fake', model: 'text', chunks: 1, calls: 1, maxTokens: 4096, generatedAt: '2027-01-02T06:40:00.000Z' },
+    },
+  }));
+  const { slots } = applyWithFakes(bundle);
+  const main = slots.find((entry) => entry.options.name === 'main');
+  const shellElement = main.component({ t: (key) => key });
+  const shell = new shellElement.type(shellElement.props);
+  const rootElement = shell.render();
+  const boundaryElement = rootElement.type(rootElement.props);
+  const pageElement = boundaryElement.children[0];
+  const page = new pageElement.type(pageElement.props);
+  page.setState = () => {};
+  await page.handleExportTextPdf();
+  const printedLines = canvases.flatMap((canvas) => canvas.texts);
+  assert.equal(printedLines.some((line) => line.startsWith('；')), false, 'closing semicolon must stay with previous text');
+  assert.equal(printedLines.some((line) => line.endsWith('（')), false, 'opening bracket must move with following text');
+  assert.ok(printedLines.some((line) => line.endsWith('；')), 'the semicolon is still rendered');
+  assert.ok(printedLines.some((line) => line.startsWith('（丙')), 'the bracket opens the following line');
+});
+
+test('the result page consolidates an old chunk-concatenated result with one extra call and preserves the chunk history', async () => {
+  const { bundle, windowMock, fetches } = await loadClient();
+  windowMock.localStorage.setItem('dsh.study-helper.active-module.v1', 'extract');
+  const oldText = '- 一句话概括：分块一。\n- 一句话概括：分块二。';
+  windowMock.localStorage.setItem('dsh.study-helper.extract.v1', JSON.stringify({
+    version: 1, view: 'result', extractMode: 'text', docType: 'G', target: '只关注速度',
+    document: { name: 'report.pdf', kind: 'pdf', editable_text: '正文', blocks: [{ id: 'b1', text: '正文' }], stats: { characters: 2, blocks: 1 }, confirmed_at: '2027-01-02T00:00:00.000Z' },
+    textResult: {
+      docType: 'G', docTypeLabel: '通用文本/自定义', target: '只关注速度',
+      sections: [{ field: '一句话概括', label: '一句话概括', status: 'found', content: '分块一。\n分块二。' }],
+      text: oldText, meta: { provider: 'fake', model: 'text', chunks: 11, calls: 11, maxTokens: 4096 },
+    },
+  }));
+  windowMock.confirm = () => true;
+  const { slots } = applyWithFakes(bundle);
+  const main = slots.find((entry) => entry.options.name === 'main');
+  const shellElement = main.component({ t: (key) => key });
+  const shell = new shellElement.type(shellElement.props);
+  const rootElement = shell.render();
+  const boundaryElement = rootElement.type(rootElement.props);
+  const pageElement = boundaryElement.children[0];
+  const page = new pageElement.type(pageElement.props);
+  page.setState = (update) => { Object.assign(page.state, typeof update === 'function' ? update(page.state) : update); };
+  page.setState({
+    catalog: {
+      loading: false, available: true, providers: [{ id: 'fake', name: 'Fake', models: [{ id: 'text', name: 'Text' }] }],
+      default: { provider: 'fake', model: 'text' }, reason: null,
+    },
+  });
+  await page.handleConsolidateText();
+  assert.equal(fetches.length, 1);
+  assert.ok(fetches[0].url.endsWith('/extract/text/consolidate'));
+  assert.equal(fetches[0].body.text, oldText);
+  assert.equal(fetches[0].body.docType, 'G');
+  assert.equal(fetches[0].body.target, '只关注速度');
+  const saved = page.projectRef.textResult;
+  assert.equal(saved.text, '- 一句话概括：整理后的一句话。');
+  assert.equal(saved.meta.chunks, 11);
+  assert.equal(saved.meta.chunkCalls, 11);
+  assert.equal(saved.meta.calls, 12);
+  assert.equal(saved.meta.mergeCalls, 1);
+  assert.equal(saved.meta.retries, 0);
+  assert.equal(saved.meta.merge.applied, true);
+  assert.equal(saved.meta.mergeOnly, false);
+  assert.equal(fetches.some((call) => call.url.endsWith('/extract/text/run')), false, 'consolidation did not re-run chunk extraction');
 });
