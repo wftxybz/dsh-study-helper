@@ -2,7 +2,7 @@
 
 import { ApiError } from './util.js';
 
-const DEFAULT_PROXY_URL = 'https://study-helper-proxy.invalid';
+const DEFAULT_PROXY_URL = 'https://wftxybz-study-helper.pages.dev';
 const PROXY_TIMEOUT_MS = 150000;
 
 function proxyBaseUrl() {

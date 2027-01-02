@@ -881,7 +881,7 @@ ${math}
   // src/client.jsx
   var NS = "studyHelper";
   var PANEL_ID = "study-helper";
-  var VERSION = "1.21.0";
+  var VERSION = "1.21.1";
   var API = "/api/study-helper";
   var PROJECT_KEY = "dsh.study-helper.project.v1";
   var SETTINGS_KEY = "dsh.study-helper.settings.v1";

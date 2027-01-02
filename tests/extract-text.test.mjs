@@ -504,7 +504,7 @@ test('the Host registers extract_text GET/POST routes and advertises the same ei
   const handler = routes[0].handler;
   const info = await callRoute(handler, 'GET', '/info');
   assert.equal(info.status, 200);
-  assert.equal(info.body.info.version, '1.21.0');
+  assert.equal(info.body.info.version, '1.21.1');
   assert.equal(info.body.info.extractText.logic, 'extract_text');
   assert.equal(info.body.info.extractText.defaultDocType, 'J');
   assert.equal(info.body.info.extractText.maxTokens, 4096);

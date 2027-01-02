@@ -17,7 +17,7 @@ import { EXTRACT_TEXT_MAX_TOKENS, MAX_TEXT_ATTEMPTS, runConsolidateExtractText, 
 export const inject = ['webServer'];
 
 const NAME = 'study-helper';
-const VERSION = '1.21.0';
+const VERSION = '1.21.1';
 const PREFIX = '/api/study-helper';
 const MAX_JSON_BODY = 2 * 1024 * 1024;
 const MAX_OCR_BODY = 40 * 1024 * 1024;

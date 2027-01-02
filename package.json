@@ -1,6 +1,6 @@
 {
   "name": "dsh-study-helper",
-  "version": "1.21.0",
+  "version": "1.21.1",
   "description": "Study Helper with three parallel modules: question solving, board knowledge points, and text information extraction using one document-type-driven extract_text prompt with source-grounded plain text/PDF output, plus the legacy field-contract JSON flow and an optional beta test proxy.",
   "type": "module",
   "icon": "icon.svg",
