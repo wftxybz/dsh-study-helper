@@ -1,0 +1,418 @@
+{
+  "scenario": "论文摘要关键信息粗加工",
+  "model": "deepseek-account/deepseek-flash (DeepSeek-V4.1-Flash)",
+  "reasoning": "extraction prompt preference low/minimal/off; low observed in earlier diagnostic run",
+  "generated_at": "2027-01-01T14:23:52.615Z",
+  "documents": [
+    {
+      "id": "paper-01",
+      "title": "",
+      "expected_fields": 9,
+      "matched_fields": 9,
+      "field_recall": 1,
+      "grounded_field_recall": 0.8889,
+      "not_mentioned_accuracy": null,
+      "numeric_errors": 0,
+      "citation_verifiability_rate": 0.9167,
+      "fabricated_fields": 0,
+      "field_details": [
+        {
+          "field_id": "paper_title",
+          "label": "论文标题",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "authors",
+          "label": "作者",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": [
+            "陈晨",
+            "李明"
+          ],
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "publication_date",
+          "label": "发表日期",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "2025-03-18",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "research_question",
+          "label": "研究问题",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "本研究关注的问题是：生成式 AI 辅助反馈是否提升大学生的议论文写作成绩。",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "research_method",
+          "label": "研究方法",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "研究采用随机对照实验，将参与者随机分为实验组和对照组。",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "sample_size",
+          "label": "有效样本量",
+          "expected_present": true,
+          "predicted_status": "unverified",
+          "predicted_value": 240,
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 0,
+          "result": "matched",
+          "grounded": false,
+          "numeric_error": false
+        },
+        {
+          "field_id": "main_findings",
+          "label": "主要发现",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": [
+            "实验组写作成绩平均提高 6.5 分。",
+            "实验组反馈修改次数增加 2.1 次。"
+          ],
+          "value_matches": true,
+          "quote_count": 2,
+          "verified_quote_count": 2,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "limitations",
+          "label": "研究局限",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": [
+            "样本仅来自一所高校。",
+            "干预持续 8 周，尚不清楚长期效果。"
+          ],
+          "value_matches": true,
+          "quote_count": 3,
+          "verified_quote_count": 3,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "funding",
+          "label": "资助信息",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "本研究未获得外部资助。",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "paper-02",
+      "title": "",
+      "expected_fields": 8,
+      "matched_fields": 8,
+      "field_recall": 1,
+      "grounded_field_recall": 1,
+      "not_mentioned_accuracy": 1,
+      "numeric_errors": 0,
+      "citation_verifiability_rate": 1,
+      "fabricated_fields": 0,
+      "field_details": [
+        {
+          "field_id": "paper_title",
+          "label": "论文标题",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "项目式学习对中学生科学素养的影响",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "authors",
+          "label": "作者",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": [
+            "王宁",
+            "赵雪"
+          ],
+          "value_matches": true,
+          "quote_count": 3,
+          "verified_quote_count": 3,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "publication_date",
+          "label": "发表日期",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "2024-11-05",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "research_question",
+          "label": "研究问题",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "项目式学习能否提升中学生的科学素养",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "research_method",
+          "label": "研究方法",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "整群随机对照试验，覆盖 12 所中学",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "sample_size",
+          "label": "有效样本量",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": 1260,
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true,
+          "numeric_error": false
+        },
+        {
+          "field_id": "main_findings",
+          "label": "主要发现",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": [
+            "科学素养测评平均分提高 0.42 个标准差。",
+            "低学业基础学生的提升更明显。"
+          ],
+          "value_matches": true,
+          "quote_count": 2,
+          "verified_quote_count": 2,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "limitations",
+          "label": "研究局限",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": [
+            "研究周期仅一个学期。",
+            "结果依赖自评问卷，可能受到报告偏差影响。"
+          ],
+          "value_matches": true,
+          "quote_count": 2,
+          "verified_quote_count": 2,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "funding",
+          "label": "资助信息",
+          "expected_present": false,
+          "predicted_status": "not_mentioned",
+          "predicted_value": null,
+          "value_matches": true,
+          "quote_count": 0,
+          "verified_quote_count": 0,
+          "result": "correct_not_mentioned"
+        }
+      ]
+    },
+    {
+      "id": "paper-03",
+      "title": "",
+      "expected_fields": 7,
+      "matched_fields": 7,
+      "field_recall": 1,
+      "grounded_field_recall": 1,
+      "not_mentioned_accuracy": 1,
+      "numeric_errors": 0,
+      "citation_verifiability_rate": 1,
+      "fabricated_fields": 0,
+      "field_details": [
+        {
+          "field_id": "paper_title",
+          "label": "论文标题",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "睡眠时长与高中生数学成绩的关联",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "authors",
+          "label": "作者",
+          "expected_present": false,
+          "predicted_status": "not_mentioned",
+          "predicted_value": null,
+          "value_matches": true,
+          "quote_count": 0,
+          "verified_quote_count": 0,
+          "result": "correct_not_mentioned"
+        },
+        {
+          "field_id": "publication_date",
+          "label": "发表日期",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "2025-06-02",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "research_question",
+          "label": "研究问题",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "睡眠时长与高中数学成绩是否存在关联",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "research_method",
+          "label": "研究方法",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": "横断面问卷调查，覆盖三所高中",
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "sample_size",
+          "label": "有效样本量",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": 3186,
+          "value_matches": true,
+          "quote_count": 1,
+          "verified_quote_count": 1,
+          "result": "matched",
+          "grounded": true,
+          "numeric_error": false
+        },
+        {
+          "field_id": "main_findings",
+          "label": "主要发现",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": [
+            "每天睡眠不少于 7 小时的学生数学平均分高 8.7 分。",
+            "睡眠紊乱与数学成绩呈负相关（r = -0.26）。"
+          ],
+          "value_matches": true,
+          "quote_count": 2,
+          "verified_quote_count": 2,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "limitations",
+          "label": "研究局限",
+          "expected_present": true,
+          "predicted_status": "found",
+          "predicted_value": [
+            "横断面设计不能证明因果关系。",
+            "睡眠数据来自学生自报。"
+          ],
+          "value_matches": true,
+          "quote_count": 3,
+          "verified_quote_count": 3,
+          "result": "matched",
+          "grounded": true
+        },
+        {
+          "field_id": "funding",
+          "label": "资助信息",
+          "expected_present": false,
+          "predicted_status": "not_mentioned",
+          "predicted_value": null,
+          "value_matches": true,
+          "quote_count": 0,
+          "verified_quote_count": 0,
+          "result": "correct_not_mentioned"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "expected_fields": 24,
+    "matched_fields": 24,
+    "grounded_matched_fields": 23,
+    "not_mentioned_total": 3,
+    "not_mentioned_correct": 3,
+    "numeric_fields_expected": 3,
+    "numeric_errors": 0,
+    "citations_total": 34,
+    "citations_verified": 33,
+    "fabricated_fields": 0,
+    "extra_fields": 0,
+    "field_recall": 1,
+    "grounded_field_recall": 0.9583,
+    "not_mentioned_accuracy": 1,
+    "numeric_error_rate": 0,
+    "citation_verifiability_rate": 0.9706,
+    "fabrication_rate": 0,
+    "fabricated_fields_per_document": 0
+  }
+}

@@ -12,7 +12,7 @@ const A4_HEIGHT = 841.89;
 const MAX_PAGES = 100;
 const MAX_PAGE_BYTES = 8 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 96 * 1024 * 1024;
-const VERSION = '1.16.0';
+const VERSION = '1.19.3';
 
 export function exportDirectory() {
   const home = os.homedir();

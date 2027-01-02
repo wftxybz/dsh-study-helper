@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Study helper",
-    "description": "Question solving + class notes. Question solving: a configured DSH vision model reads the photo, then you confirm the text and generate knowledge points, a solution and an optional clearly labelled AI example, with programmatic checks, optional independent review and style-specific PDF export. Class notes: turn blackboard/PPT photos or class text into knowledge points plus one AI example and a PDF; non-knowledge content can be extracted on request. Photos are sent to the selected model provider for recognition; later text calls are de-identified first. Open Study helper from the left sidebar and switch between Question solving and Class notes at the top."
+    "description": "Three parallel modules: question solving, board knowledge points and text information extraction. Question solving keeps the existing photo-to-report workflow. Board knowledge turns blackboard/PPT photos or class text into knowledge points plus one clearly labelled AI-generated example. Text extraction accepts TXT/MD/DOCX, text-layer PDFs and images: confirm the parsed text, then extract against a field contract in chunks with program-checked verbatim source quotes; missing fields stay not_mentioned and conflicts keep all sources. JSON and PDF export unlock only after checks pass and a human confirms. Open Study helper from the sidebar and switch modules at the top."
   }
 }

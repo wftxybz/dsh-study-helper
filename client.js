@@ -863,7 +863,7 @@ ${math}
   // src/client.jsx
   var NS = "studyHelper";
   var PANEL_ID = "study-helper";
-  var VERSION = "1.18.0";
+  var VERSION = "1.19.3";
   var API = "/api/study-helper";
   var PROJECT_KEY = "dsh.study-helper.project.v1";
   var SETTINGS_KEY = "dsh.study-helper.settings.v1";
@@ -876,7 +876,7 @@ ${math}
     "nav": ["学习助手", "Study helper"],
     "app.title": ["学习助手", "Study helper"],
     "app.subtitle": ["把题目照片变成可核对、可打印的学习报告", "From question photos to a reviewable study report"],
-    "app.singleModel": ["单模型 · v1.18", "Single model · v1.18"],
+    "app.singleModel": ["单模型 · v1.19", "Single model · v1.19"],
     "app.model": ["模型", "Model"],
     "app.noModel": ["未发现可用模型", "No model available"],
     "app.modelHint": ["文本任务共用一个 DSH 模型；请在 DSH 中配置模型。", "All text stages share one DSH model. Configure a model in DSH first."],
@@ -1086,7 +1086,8 @@ ${math}
     "report.freeText": ["请参考上方校验明细；当前版本不直接编辑模型输出。", "Use the check details above; this version does not edit model output in place."],
     "modules.label": ["学习助手模块", "Study helper modules"],
     "modules.questions": ["题目解析", "Question solving"],
-    "modules.notes": ["课堂总结", "Class notes"]
+    "modules.notes": ["板书知识点", "Board knowledge"],
+    "modules.extract": ["文本信息提取", "Text extraction"]
   };
   var CSS = `
 .sh-page{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
@@ -3769,9 +3770,9 @@ ${recognized}`;
   var NOTES_VERSION = "1.1.0";
   var NOTES_SOURCE_TYPES = ["板书", "PPT", "文本", "混合"];
   var NOTES_TEXT = {
-    "nav": ["课堂总结", "Class notes"],
-    "title": ["课堂总结", "Class notes"],
-    "subtitle": ["把板书、PPT 与文本整理成可复习的知识点与 PDF", "Turn blackboard, PPT and text into reviewable notes and a PDF"],
+    "nav": ["板书知识点", "Board knowledge"],
+    "title": ["板书知识点", "Board knowledge"],
+    "subtitle": ["把板书、PPT 与课堂文字整理成可复习的知识点与 PDF", "Turn blackboard, PPT and class text into reviewable knowledge points and a PDF"],
     "model": ["模型", "Model"],
     "noModel": ["未发现可用模型", "No model available"],
     "modelHint": ["文本任务使用同一个 DSH 模型；请在 DSH 中配置模型。", "Text tasks share one DSH model. Configure a model in DSH first."],
@@ -3779,8 +3780,8 @@ ${recognized}`;
     "restartConfirm": ["确定清空当前课堂总结的材料、原文和报告吗？已导出的 PDF 不会被删除。", "Clear the current class material, text and report? Exported PDFs are not deleted."],
     "modelChanged": ["后续文本任务将使用：{model}", "Later text tasks will use {model}"],
     "hero.eyebrow": ["STEP 01 · 课堂材料", "STEP 01 · Class material"],
-    "hero.title": ["把一节课，整理成一页能复习的总结。", "Turn one lesson into a reviewable summary."],
-    "hero.body": ["上传板书或 PPT 照片，或直接粘贴课堂文字。知识类内容会整理成知识点和一道 AI 原创例题，并可保存为 PDF；不属于知识类的内容，会先询问你想从文本中提取什么信息。", "Upload blackboard or PPT photos, or paste class text. Knowledge content becomes knowledge points plus one original AI example, ready for PDF. For other content, you are asked what information to extract."],
+    "hero.title": ["把一节课，整理成一页能复习的知识点。", "Turn one lesson into reviewable knowledge points."],
+    "hero.body": ["上传板书或 PPT 照片，或直接粘贴课堂文字，整理成知识点和一道 AI 原创例题并可保存为 PDF。这里只处理知识类内容；通知、作业要求等，请使用独立的“文本信息提取”。", "Upload blackboard or PPT photos, or paste class text to get knowledge points plus one original AI example and a PDF. This module handles knowledge content only; use the separate Text extraction tab for notices, homework requirements and other documents."],
     "typeTitle": ["材料类型与学科", "Material type and subject"],
     "sourceType": ["材料来源", "Source type"],
     "sourceType.板书": ["板书", "Blackboard"],
@@ -3805,13 +3806,13 @@ ${recognized}`;
     "textPlaceholder": ["在这里粘贴课堂文字、PPT 内容或老师讲的重点；也可以先上传照片由模型识别。识别得到的错字、符号和公式请逐项核对。", "Paste class text, PPT content or the teacher's key points here, or upload photos for the model to recognize. Check characters, symbols and formulas carefully."],
     "privacy": ["照片会发送给所选模型服务用于识别文字；文本发送前会自动移除姓名、学号等标记。模型识别可能有误，请核对后再生成。", "Photos are sent to the selected model to recognize text. Labels such as names and student IDs are removed from text before later model calls. Review the recognized text first."],
     "hint": ["生成时自动整理内容并检查准确性；AI 内容仅供参考。", "Content is organized and checked automatically; AI output is for reference only."],
-    "generate": ["生成总结", "Generate summary"],
+    "generate": ["生成知识点", "Generate knowledge points"],
     "generating": ["正在整理课堂内容…", "Organizing class content…"],
     "needText": ["请先上传照片识别或粘贴课堂文字。", "Upload a photo or paste class text first."],
     "tooLong": ["内容超过 {max} 字，请精简后再试。", "Content exceeds {max} characters; shorten it and try again."],
     "generateFailed": ["生成失败：{message}", "Generation failed: {message}"],
-    "result.eyebrow": ["课堂总结 · 已整理", "Class notes · organized"],
-    "result.title": ["课堂总结", "Class notes"],
+    "result.eyebrow": ["板书知识点 · 已整理", "Board knowledge · organized"],
+    "result.title": ["板书知识点", "Board knowledge"],
     "result.knowledgePoints": ["个知识点", "knowledge points"],
     "result.knowledgePointsTitle": ["知识点", "Knowledge points"],
     "result.export": ["保存 PDF", "Save PDF"],
@@ -3842,13 +3843,13 @@ ${recognized}`;
     "exportFailed": ["导出失败：{message}", "Export failed: {message}"],
     "ask.eyebrow": ["内容判断", "Content check"],
     "ask.title": ["这段内容不属于知识类", "This does not look like knowledge content"],
-    "ask.intro": ["它更像是通知、安排或其他课堂信息。告诉学习助手你想提取什么，我会按你的要求整理，并同样可以保存为 PDF。", "It looks more like a notice, schedule or other class information. Tell Study Helper what you need extracted and it will organize that and save a PDF."],
+    "ask.intro": ["“板书知识点”只整理概念、定义、公式、方法等知识类内容。通知、作业要求、日程等请改用独立的“文本信息提取”模块，先确认原文，再按字段契约定向提取。", "Board knowledge only organizes concepts, definitions, formulas and methods. For notices, homework requirements or schedules, switch to the independent Text extraction tab, confirm the source and extract against a field contract."],
     "ask.reason": ["判断依据：{reason}", "Why: {reason}"],
     "ask.label": ["你想从这段文本中提取什么信息？", "What information do you want extracted from this text?"],
     "ask.placeholder": ["例如：提取作业内容、截止时间和提交要求；或整理考试时间、地点和范围。", "For example: extract homework, deadlines and submission rules; or list exam times, rooms and scope."],
     "ask.examples": ["示例：提取作业要求和截止日期 · 整理考试安排 · 列出通知里的时间、地点和参与人", "Examples: homework and deadlines · exam schedule · times, places and people in a notice"],
     "ask.back": ["返回修改原文", "Back to edit"],
-    "ask.submit": ["按我的要求提取", "Extract what I asked for"],
+    "ask.submit": ["前往文本信息提取", "Open Text extraction"],
     "ask.submitting": ["正在提取…", "Extracting…"],
     "ask.needRequest": ["请先填写你想提取的信息。", "Type what you want extracted first."],
     "ask.done": ["已按你的要求提取完成。", "Extraction complete."],
@@ -4986,30 +4987,17 @@ ${recognized}`;
           h("div", null,
             h("span", { className: "sh-eyebrow" }, this.t("ask.eyebrow", "内容判断")),
             h("h1", null, this.t("ask.title", "这段内容不属于知识类")),
-            h("p", null, this.t("ask.intro", "它更像是通知、安排或其他课堂信息。告诉学习助手你想提取什么，我会按你的要求整理，并同样可以保存为 PDF。"))
+            h("p", null, this.t("ask.intro", "“板书知识点”只整理概念、定义、公式、方法等知识类内容。通知、作业要求、日程等请改用独立的“文本信息提取”模块，先确认原文，再按字段契约定向提取。"))
           )
         ),
         h("div", { className: "sh-card" },
           reason ? h("div", { className: "sh-example-note" }, h(Icon, { name: "info", size: 15 }), h("span", null, this.t("ask.reason", "判断依据：{reason}").replace("{reason}", reason))) : null,
-          h("div", { className: "sh-field full" },
-            h("label", { htmlFor: "shn-request" }, this.t("ask.label", "你想从这段文本中提取什么信息？")),
-            h("textarea", {
-              id: "shn-request",
-              className: "sh-textarea small",
-              style: { minHeight: 110 },
-              value: project.request || "",
-              placeholder: this.t("ask.placeholder", "例如：提取作业内容、截止时间和提交要求；或整理考试时间、地点和范围。"),
-              disabled: busy,
-              maxLength: 500,
-              onChange: (event) => this.updateField("request", event.target.value)
-            })
-          ),
-          h("div", { className: "sh-hint" }, this.t("ask.examples", "示例：提取作业要求和截止日期 · 整理考试安排 · 列出通知里的时间、地点和参与人")),
+          h("div", { className: "sh-hint" }, "本次没有生成知识点、例题或 PDF；这段材料不会被自动送去提取，也不会覆盖“文本信息提取”中的项目。"),
           h("div", { className: "sh-actionbar" },
             h("button", { type: "button", className: "sh-btn", onClick: () => this.goView("input"), disabled: busy }, h(Icon, { name: "arrowLeft", size: 15 }), this.t("ask.back", "返回修改原文")),
-            h("button", { type: "button", className: "sh-btn primary", onClick: () => this.handleExtract(), disabled: busy || !String(project.request || "").trim() },
-              this.state.busy === "extract" ? h(Icon, { name: "refresh", size: 15, className: "sh-spin" }) : h(Icon, { name: "sparkles", size: 15 }),
-              this.state.busy === "extract" ? this.t("ask.submitting", "正在提取…") : this.t("ask.submit", "按我的要求提取")
+            h("button", { type: "button", className: "sh-btn primary", onClick: () => this.props.onOpenExtract?.(), disabled: busy || !this.props.onOpenExtract },
+              h(Icon, { name: "file", size: 15 }),
+              this.t("ask.submit", "前往文本信息提取")
             )
           )
         )
@@ -5107,11 +5095,1739 @@ ${recognized}`;
   function NotesRoot(props) {
     return h(NotesErrorBoundary, null, h(NotesPage, { ...props }));
   }
+  // ---- Text information extraction: independent first-class module --------
+  var EXTRACT_NS = "studyExtract";
+  var EXTRACT_KEY = "dsh.study-helper.extract.v1";
+  var EXTRACT_VERSION = "1.0.0";
+  var EXTRACT_FALLBACK_TEMPLATES = [
+    {
+      id: "paper_brief", label: "论文粗加工卡片", description: "从论文中定向抽取标题、研究问题、方法、数据、主要发现与局限，适合先做人工核对。",
+      goal: "从论文中定向抽取研究设计、数据与主要结论，供人工核对。", granularity: "document", output_format: "records",
+      fields: [
+        { id: "paper_title", label: "论文标题", type: "text", required: true, description: "论文标题原文。", unit: "" },
+        { id: "authors", label: "作者", type: "list", required: false, description: "作者姓名列表；只写原文署名。", unit: "" },
+        { id: "publication_date", label: "发表日期", type: "date", required: false, description: "原文写明的发表日期；只有年份时写年份，不要推测月日。", unit: "" },
+        { id: "research_question", label: "研究问题", type: "text", required: true, description: "论文直接陈述的研究问题或目标。", unit: "" },
+        { id: "research_method", label: "研究方法", type: "text", required: true, description: "研究设计或方法名称及必要说明。", unit: "" },
+        { id: "data_or_sample", label: "数据或样本", type: "text", required: true, description: "数据来源、样本量、研究对象和时间范围。", unit: "" },
+        { id: "main_findings", label: "主要发现", type: "list", required: true, description: "原文明确陈述的主要结果或结论，逐条列出。", unit: "" },
+        { id: "limitations", label: "研究局限", type: "list", required: false, description: "作者明确承认的局限；原文没有则视为未提及。", unit: "" }
+      ]
+    },
+    {
+      id: "report_brief", label: "研报要点粗加工", description: "抽取研报的来源、研究对象、核心观点、关键数据与风险提示，不做投资建议或推断。",
+      goal: "从研报中定向抽取来源、核心观点、关键数据与风险提示，供人工核对。", granularity: "document", output_format: "records",
+      fields: [
+        { id: "report_title", label: "报告标题", type: "text", required: true, description: "研报标题原文。", unit: "" },
+        { id: "publisher", label: "发布机构", type: "text", required: true, description: "署名机构或作者团队。", unit: "" },
+        { id: "publish_date", label: "发布日期", type: "date", required: true, description: "原文写明的发布日期。", unit: "" },
+        { id: "covered_entity", label: "研究对象", type: "text", required: true, description: "报告覆盖的公司、行业或主题。", unit: "" },
+        { id: "core_view", label: "核心观点", type: "text", required: true, description: "报告直接给出的核心判断，不做二次推断。", unit: "" },
+        { id: "key_figures", label: "关键数据", type: "list", required: false, description: "包含数值、单位及对应指标名称的数据点。", unit: "" },
+        { id: "risks", label: "风险提示", type: "list", required: false, description: "报告列出的风险因素。", unit: "" }
+      ]
+    },
+    {
+      id: "paper_key_fields", label: "论文关键信息（含样本量）", description: "面向论文摘要与结果粗加工，额外抽取有效样本量、主要发现、局限和资助信息；用于可核对的数值型摘要卡片。",
+      goal: "从论文摘要与结果中定向抽取研究问题、方法、样本量、主要发现和局限，供人工核对。", granularity: "document", output_format: "records",
+      fields: [
+        { id: "paper_title", label: "论文标题", type: "text", required: true, description: "论文标题原文。", unit: "" },
+        { id: "authors", label: "作者", type: "list", required: false, description: "原文署名作者；未署名则不要补写。", unit: "" },
+        { id: "publication_date", label: "发表日期", type: "date", required: true, description: "原文写明的发表日期。", unit: "" },
+        { id: "research_question", label: "研究问题", type: "text", required: true, description: "论文直接陈述的研究问题。", unit: "" },
+        { id: "research_method", label: "研究方法", type: "text", required: true, description: "研究设计或方法。", unit: "" },
+        { id: "sample_size", label: "有效样本量", type: "number", required: true, description: "有效样本数量；没有写明时不得推算。", unit: "人" },
+        { id: "main_findings", label: "主要发现", type: "list", required: true, description: "论文明确给出的主要结果，每项尽量为原文连续片段。", unit: "" },
+        { id: "limitations", label: "研究局限", type: "list", required: false, description: "作者明确承认的局限。", unit: "" },
+        { id: "funding", label: "资助信息", type: "text", required: false, description: "原文明确写出的资助情况；没写则 not_mentioned。", unit: "" }
+      ]
+    },
+    {
+      id: "custom", label: "自定义字段契约", description: "自行定义目标、字段类型、必填项和条目粒度；没有明确目标时不会开始提取。",
+      goal: "", granularity: "document", output_format: "records",
+      fields: [{ id: "field_1", label: "", type: "text", required: true, description: "", unit: "" }]
+    }
+  ];
+  var EXTRACT_FIELD_TYPES = ["text", "number", "date", "enum", "list", "boolean"];
+  var EXTRACT_GRANULARITIES = ["document", "section", "item"];
+  var EXTRACT_OUTPUT_FORMATS = ["records", "matrix"];
+  var EXTRACT_TEMPLATE_TAGS = {
+    paper_brief: ["论文基础信息", "Basic paper fields"],
+    report_brief: ["研报观点与风险", "Report views and risks"],
+    paper_key_fields: ["论文 + 样本量", "Paper + sample size"],
+    custom: ["自己定义字段", "Define your own fields"]
+  };
+  var EXTRACT_TEXT = {
+    "nav": ["文本信息提取", "Text extraction"],
+    "title": ["文本信息提取", "Text extraction"],
+    "subtitle": ["按字段契约做定向粗加工，逐条回到原文核对", "Goal-bound field extraction with quote-level evidence"],
+    "badge": ["文档 · 字段 · 依据", "Documents · fields · evidence"],
+    "model": ["模型", "Model"],
+    "noModel": ["未发现可用模型", "No model available"],
+    "modelHint": ["文本提取阶段使用所选 DSH 模型；图片和扫描 PDF 还需要模型支持读图。", "Text extraction uses the selected DSH model; images and scanned PDFs also require image input support."],
+    "modelChanged": ["后续提取将使用：{model}", "Later extraction calls will use {model}"],
+    "restart": ["重新开始", "Start over"],
+    "restartConfirm": ["确定清空当前文档、字段契约、提取结果和导出信息吗？已导出的文件不会被删除。", "Clear the current document, contract, results and export info? Already exported files are not deleted."],
+    "hero.eyebrow": ["独立模块 · 先确认原文，再按字段提取", "Independent module · confirm the source, then extract fields"],
+    "hero.title": ["把文档，提取成可回到原文核对的结构化结果。", "Turn a document into structured fields you can check against the source."],
+    "hero.body": ["选择 TXT、Markdown、DOCX、PDF 文本层或图片，先预览并确认解析文本；再明确提取目标、字段类型、必填项和条目粒度。每条结果都会带原文引用，由程序回到原文比对。", "Choose a TXT, Markdown, DOCX, text-layer PDF or image, preview and confirm the parsed text, then define the goal, field types, required fields and record granularity. Every result carries a quote checked against the source by the program."],
+    "hero.upload": ["选择文档或图片", "Choose document or image"],
+    "hero.dragHint": ["也可以把文件或图片拖到页面任意位置", "You can also drop a file or image anywhere on this page"],
+    "hero.privacy": ["文档正文和图片会发送给所选模型服务用于解析/提取。本模块为保留作者、机构等字段，不会自动改写原文中的姓名；上传前请自行移除不希望发送的敏感信息。", "Document text and images are sent to the selected model for parsing/extraction. To preserve authors and organizations, this module does not rewrite names in the source; remove sensitive information before uploading."],
+    "hero.limit": ["首版聚焦论文、研报等干净文本的定向粗加工；不承诺扫描件精度、复杂表格、公式、跨文档结论或预测。", "The first version focuses on goal-bound extraction from clean papers and reports. It does not promise scanned-document accuracy, complex tables, formulas, cross-document conclusions or predictions."],
+    "hero.formats": ["支持 TXT / MD / DOCX / PDF 文本层 / PNG / JPG / WebP · 单文件最大 25 MB", "TXT / MD / DOCX / text-layer PDF / PNG / JPG / WebP · up to 25 MB per file"],
+    "hero.supported": ["解析后可编辑确认", "Editable before confirmation"],
+    "parse.eyebrow": ["STEP 01 · 解析预览", "STEP 01 · Parsed preview"],
+    "parse.title": ["先核对解析文本，再开始提取。", "Check the parsed text before extraction."],
+    "parse.body": ["左侧是保留章节、段落、表格与页码/定位的结构化预览；右侧是可编辑文本。你在这里修改并确认的文本，才会成为后续引用校验的原文。", "The left side previews headings, paragraphs, tables and page/paragraph locators. The right side is editable. Only the text you confirm here becomes the source used for later quote verification."],
+    "parse.source": ["解析来源", "Parsed from"],
+    "parse.stats": ["{chars} 字 · {blocks} 块 · {sections} 个章节 · {tables} 张表", "{chars} chars · {blocks} blocks · {sections} sections · {tables} tables"],
+    "parse.editable": ["解析文本（可编辑）", "Parsed text (editable)"],
+    "parse.editHint": ["可修改识别错的字、删去无关页眉或修正表格。点击“保存修改并重新解析”后才会更新左侧预览与定位。", "Fix recognition mistakes, remove headers or repair tables. Click Save and reparse to update the preview and locators."],
+    "parse.reparse": ["保存修改并重新解析", "Save and reparse"],
+    "parse.confirm": ["确认解析文本，下一步", "Confirm text and continue"],
+    "parse.confirming": ["正在确认…", "Confirming…"],
+    "parse.back": ["换一份文件", "Choose another file"],
+    "parse.preview": ["结构化预览", "Structured preview"],
+    "parse.scanned": ["扫描/图片提示", "Scanned/image notice"],
+    "parse.limitations": ["解析限制与提示", "Parsing limits and warnings"],
+    "parse.needText": ["解析文本为空或过短，无法确认。", "Parsed text is empty or too short to confirm."],
+    "parse.edited": ["文本已修改，请保存并重新解析后再确认。", "The text changed. Save and reparse before confirming."],
+    "parse.more": ["仅预览前 240 块，完整内容见右侧文本。", "Showing the first 240 blocks; the complete text is on the right."],
+    "parse.table": ["表格 {n} · {cols} 列", "Table {n} · {cols} columns"],
+    "parse.page": ["第 {n} 页", "Page {n}"],
+    "parse.paragraph": ["第 {n} 段", "Paragraph {n}"],
+    "contract.eyebrow": ["STEP 02 · 字段契约", "STEP 02 · Field contract"],
+    "contract.title": ["明确要抽什么、怎么抽、抽成什么粒度。", "Define what to extract, how, and at what granularity."],
+    "contract.body": ["没有明确目标不会开始生成。模板只是起点，可以修改任何字段；必填项和选填项都会参与核对，原文没有的字段会进入 not_mentioned，不会补写。", "Extraction does not start without an explicit goal. Templates are only a starting point. Required and optional fields are both checked; fields absent from the source become not_mentioned, never invented."],
+    "contract.setupTitle": ["设置提取内容", "Set up extraction"],
+    "contract.setupBody": ["选一个模板，确认提取目标，就可以开始；字段细节和高级选项按需展开。", "Pick a template and check the goal to start; open field details and advanced options only when needed."],
+    "contract.templateShort": ["选择模板", "Choose a template"],
+    "contract.templateHint": ["模板只决定初始字段，下面可以随时调整。", "A template only sets the starting fields; you can adjust them below."],
+    "contract.goalShort": ["提取目标", "Extraction goal"],
+    "contract.fieldsShort": ["提取字段", "Fields"],
+    "contract.fieldsHint": ["勾选“必填”；需要修改时再点“详情”。", "Tick Required where needed; open Details only when you want to change a field."],
+    "contract.details": ["详情", "Details"],
+    "contract.collapse": ["收起", "Collapse"],
+    "contract.advanced": ["高级选项", "Advanced options"],
+    "contract.advancedHint": ["条目粒度、输出格式与补充要求", "Granularity, output format and extra instructions"],
+    "contract.startShort": ["开始提取", "Start extraction"],
+    "contract.requiredShort": ["必填", "Required"],
+    "contract.fieldName": ["名称", "Name"],
+    "contract.fieldType": ["类型", "Type"],
+    "contract.fieldDescription": ["说明（可选）", "Description (optional)"],
+    "contract.fieldUnit": ["单位", "Unit"],
+    "contract.fieldOptions": ["枚举值", "Allowed values"],
+    "contract.ready": ["原文已确认，准备就绪", "Source confirmed and ready"],
+    "contract.blocked": ["先补全必填设置", "Complete the required settings first"],
+    "contract.templateTag.paper_brief": ["论文基础信息", "Basic paper fields"],
+    "contract.templateTag.report_brief": ["研报观点与风险", "Report views and risks"],
+    "contract.templateTag.paper_key_fields": ["论文 + 样本量", "Paper + sample size"],
+    "contract.templateTag.custom": ["自己定义字段", "Define your own fields"],
+    "contract.template": ["模板", "Template"],
+    "contract.goal": ["提取目标（必填）", "Extraction goal (required)"],
+    "contract.goalPlaceholder": ["例如：从论文中抽取研究问题、方法、数据与主要结论，供人工核对。", "For example: extract the research question, method, data and main findings for human review."],
+    "contract.goalRequired": ["请先明确提取目标；无明确目标不生成。", "Enter an explicit extraction goal first; extraction is blocked without one."],
+    "contract.granularity": ["条目粒度", "Record granularity"],
+    "contract.granularity.document": ["整篇文档一条记录", "One record for the whole document"],
+    "contract.granularity.section": ["按章节逐条记录", "One record per section"],
+    "contract.granularity.item": ["按原文独立条目逐条记录", "One record per independent item"],
+    "contract.output": ["输出格式", "Output format"],
+    "contract.output.records": ["条目卡片", "Record cards"],
+    "contract.output.matrix": ["字段对照表", "Field matrix"],
+    "contract.fields": ["字段契约", "Field contract"],
+    "contract.add": ["添加字段", "Add field"],
+    "contract.label": ["字段名称", "Field label"],
+    "contract.type": ["类型", "Type"],
+    "contract.required": ["必填", "Required"],
+    "contract.optional": ["可选", "Optional"],
+    "contract.desc": ["字段说明（可选）", "Field description (optional)"],
+    "contract.unit": ["数值单位", "Number unit"],
+    "contract.options": ["枚举值（用顿号或逗号分隔）", "Allowed values (comma separated)"],
+    "contract.remove": ["删除字段", "Remove field"],
+    "contract.supplement": ["补充要求（可选）", "Additional instruction (optional)"],
+    "contract.supplementPlaceholder": ["只能进一步限定提取（例如“只关注 2024 年之后的数据，不要概括”）；不得要求编造或放宽原文依据。", "Can only narrow extraction (for example: only data after 2024; do not summarize). It cannot ask for invention or relax evidence rules."],
+    "contract.back": ["返回解析预览", "Back to parsed text"],
+    "contract.run": ["开始定向提取", "Start extraction"],
+    "contract.running": ["正在分块提取与比对…", "Extracting chunks and verifying quotes…"],
+    "contract.needField": ["至少保留一个字段；每个字段都需要名称。", "Keep at least one field; every field needs a label."],
+    "contract.needModel": ["请先在 DSH 中配置可用模型。", "Configure an available model in DSH first."],
+    "contract.needConfirm": ["请先确认解析文本。", "Confirm the parsed text first."],
+    "result.eyebrow": ["STEP 03 · 人工核对", "STEP 03 · Human review"],
+    "result.title": ["提取结果", "Extraction result"],
+    "result.goal": ["提取目标：{goal}", "Goal: {goal}"],
+    "result.reviewPassed": ["程序校验通过，可以人工确认。", "Program checks passed; ready for human confirmation."],
+    "result.reviewFailed": ["复核未通过，暂不可导出：{n} 个阻断问题。", "Review failed; export is blocked by {n} blocking issues."],
+    "result.revalidate": ["重新校验", "Revalidate"],
+    "result.revalidated": ["已按最新规则重新校验，当前结果通过。", "Revalidated with the latest rules; the result passed."],
+    "result.revalidateStillFailed": ["已重新校验，仍有 {n} 个阻断问题需要处理。", "Revalidated; {n} blocking issues still need attention."],
+    "result.confirmed": ["已人工确认，可以导出。", "Human-confirmed and ready to export."],
+    "result.needsConfirm": ["请逐条核对；修改任何字段后都需要重新确认。", "Check every field; editing any field requires confirmation again."],
+    "result.confirm": ["确认结果可导出", "Confirm result for export"],
+    "result.confirmedToast": ["已确认当前结果，可以导出 JSON 或 PDF。", "Result confirmed; JSON and PDF export are now available."],
+    "result.issues": ["校验提示", "Check results"],
+    "result.errors": ["阻断问题", "Blocking issues"],
+    "result.warnings": ["提醒", "Warnings"],
+    "result.none": ["没有校验问题。", "No issues."],
+    "result.computed": ["程序计算", "Program-computed values"],
+    "result.computedNote": ["仅使用已核实（found）的数值条目；未提及、冲突、未核实项不参与。", "Only verified found numeric values are included; not-mentioned, conflicting or unverified items are excluded."],
+    "result.records": ["提取条目", "Extracted records"],
+    "result.field": ["字段", "Field"],
+    "result.status.found": ["已核实", "Verified"],
+    "result.status.not_mentioned": ["原文未提及", "Not mentioned"],
+    "result.status.conflict": ["待核实 · 来源冲突", "Pending · conflicting sources"],
+    "result.status.unverified": ["依据待核实", "Evidence unverified"],
+    "result.status.invalid": ["格式无效", "Invalid format"],
+    "result.status.partial": ["已核实（含待核实来源）", "Verified with a pending source"],
+    "result.evidence": ["原文依据", "Source quote"],
+    "result.location": ["位置", "Location"],
+    "result.edit": ["编辑", "Edit"],
+    "result.save": ["保存并重新校验", "Save and revalidate"],
+    "result.cancel": ["取消", "Cancel"],
+    "result.delete": ["删除记录", "Delete record"],
+    "result.markMissing": ["设为未提及", "Mark as not mentioned"],
+    "result.value": ["字段值", "Field value"],
+    "result.quote": ["原文引用 source_quote", "Source quote"],
+    "result.listHint": ["列表字段每行一个值", "One list item per line"],
+    "result.select": ["选择合并", "Select for merge"],
+    "result.merge": ["合并选中条目", "Merge selected"],
+    "result.mergeHint": ["合并后保留两组依据；同一字段值不同会标为“待核实”，不会自动覆盖。", "Both sets of evidence are preserved. Different values for one field become pending, not overwritten."],
+    "result.merged": ["已合并；请核对合并后的冲突项。", "Merged; check any resulting conflicts."],
+    "result.needMerge": ["请至少选择两条记录。", "Select at least two records to merge."],
+    "result.rerunTitle": ["补充要求后重新提取", "Extract again with an extra instruction"],
+    "result.rerunHint": ["补充要求只能进一步限定目标；重跑会替换当前结果并清除人工确认，请先导出需要保留的内容。", "The extra instruction can only narrow the goal. Re-running replaces the current result and clears confirmation; export anything you want to keep first."],
+    "result.rerun": ["补充要求并重跑", "Apply instruction and rerun"],
+    "result.rerunConfirm": ["重跑会替换当前提取结果和人工修改，是否继续？", "Re-running replaces the current result and manual edits. Continue?"],
+    "result.exportJson": ["导出 JSON", "Export JSON"],
+    "result.exportPdf": ["保存 PDF", "Save PDF"],
+    "result.exporting": ["正在排版 PDF…", "Laying out PDF…"],
+    "result.backContract": ["返回调整目标", "Back to goal and fields"],
+    "result.exportBlocked": ["请先通过校验并点击“确认结果可导出”。", "Pass the checks and confirm the result for export first."],
+    "result.jsonDone": ["JSON 已下载：{name}", "JSON downloaded: {name}"],
+    "result.pdfDone": ["PDF 已保存（{pages} 页）：{path}", "PDF saved ({pages} pages): {path}"],
+    "result.matrixEmpty": ["没有可展示的条目。", "No records to display."],
+    "result.unverifiedQuote": ["模型给出的引用在原文中找不到完全一致的文本；必须修正引用或设为未提及。", "The model quote cannot be found verbatim in the source; fix the quote or mark the field as not mentioned."],
+    "result.record": ["记录", "Record"],
+    "result.notMentionedSummary": ["原文未提及项", "Not mentioned in the source"],
+    "result.noRecords": ["没有生成任何记录。请返回调整字段契约后重试。", "No records were generated. Adjust the contract and try again."],
+    "result.target": ["AI 提取，需人工核对", "AI extraction — verify manually"],
+    "result.version": ["文本信息提取 · 学习助手 v{version}", "Text extraction · Study Helper v{version}"],
+    "result.paragraph": ["原文第 {n} 段", "Source paragraph {n}"],
+    "result.page": ["第 {n} 页", "Page {n}"],
+    "result.block": ["块 {id}", "Block {id}"],
+    "result.noLocation": ["位置未记录", "Location not recorded"],
+    "result.openFolder": ["打开所在文件夹", "Show in folder"],
+    "result.downloadPdf": ["下载 PDF", "Download PDF"],
+    "result.savedDir": ["保存位置：{path}", "Saved to {path}"],
+    "result.fieldCount": ["{found} 已核实 · {missing} 未提及 · {pending} 待核实 / 冲突", "{found} verified · {missing} not mentioned · {pending} pending / conflicting"],
+    "result.citationRate": ["引用可验证率 {rate}", "Quote verifiability {rate}"],
+    "toast.parsed": ["解析完成，请先核对解析文本。", "Parsed. Review the text first."],
+    "toast.reparsed": ["已按修改后的文本重新解析。", "Reparsed from your edited text."],
+    "toast.reviewUpdated": ["已保存修改并重新校验。", "Saved and revalidated."],
+    "toast.readFailed": ["读取文件失败：{message}", "Could not read the file: {message}"],
+    "toast.fileTooLarge": ["文件超过 25 MB，请先压缩或拆分。", "The file exceeds 25 MB; compress or split it first."],
+    "toast.unsupported": ["首版仅支持 TXT、MD、DOCX、PDF、PNG、JPG、JPEG、WebP。", "The first version supports TXT, MD, DOCX, PDF, PNG, JPG, JPEG and WebP."],
+    "toast.parseFailed": ["解析失败：{message}", "Parsing failed: {message}"],
+    "toast.extractFailed": ["提取失败：{message}", "Extraction failed: {message}"],
+    "toast.done": ["提取完成。请逐条核对原文依据，再确认导出。", "Extraction complete. Check every quote, then confirm before export."],
+    "toast.deleted": ["已删除记录并重新校验。", "Record deleted and checks rerun."],
+    "toast.lastRecord": ["至少保留一条记录；可将字段设为未提及，或重新开始。", "Keep at least one record; mark fields as not mentioned or start over."],
+    "toast.exportJsonFailed": ["JSON 导出失败：{message}", "JSON export failed: {message}"],
+    "toast.exportPdfFailed": ["PDF 导出失败：{message}", "PDF export failed: {message}"],
+    "toast.needDocument": ["请先上传并确认一份文档。", "Upload and confirm a document first."],
+    "toast.confirmRequired": ["请先通过校验并确认结果。", "Pass the checks and confirm the result first."]
+  };
+  var extractZhDict = {};
+  var extractEnDict = {};
+  for (const [key, pair] of Object.entries(EXTRACT_TEXT)) {
+    extractZhDict[key] = pair[0];
+    extractEnDict[key] = pair[1];
+  }
+  var EXTRACT_CSS = `
+.sh-page .shx-home{max-width:980px;margin:0 auto;padding:42px 24px 64px}
+.sh-page .shx-home h1{font-size:clamp(28px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;margin:12px 0 14px}
+.sh-page .shx-home p{max-width:780px;line-height:1.85;color:var(--dsw-alias-label-secondary)}
+.sh-page .shx-dropzone{display:flex;align-items:center;gap:16px;width:100%;margin:24px 0 14px;padding:22px 24px;border:1.5px dashed var(--dsw-alias-border-l2);border-radius:18px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);text-align:left;cursor:pointer}
+.sh-page .shx-dropzone:hover,.sh-page .shx-dropzone.drag{border-color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,var(--dsw-alias-bg-layer-1))}
+.sh-page .shx-dropzone.disabled{opacity:.58;cursor:wait}
+.sh-page .shx-dropzone strong{display:block;font-size:16px;margin-bottom:5px}
+.sh-page .shx-dropzone span{display:block;font-size:12.5px;color:var(--dsw-alias-label-secondary);line-height:1.6}
+.sh-page .shx-home-note{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:13px 16px;border-radius:12px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:12.5px;line-height:1.75}
+.sh-page .shx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.sh-page .shx-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.5}
+.sh-page .shx-chip.ok{background:color-mix(in srgb,var(--dsw-alias-state-success-primary) 12%,transparent);color:var(--dsw-alias-state-success-primary)}
+.sh-page .shx-chip.warn{background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 14%,transparent);color:var(--dsw-alias-state-warn-primary)}
+.sh-page .shx-chip.err{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 12%,transparent);color:var(--dsw-alias-state-error-primary)}
+.sh-page .shx-chip.brand{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,transparent);color:var(--dsw-alias-brand-primary)}
+.sh-page .shx-alert{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:13px 15px;border-radius:12px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);font-size:12.5px;line-height:1.75;color:var(--dsw-alias-label-primary)}
+.sh-page .shx-alert.error{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 40%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 8%,var(--dsw-alias-bg-layer-1))}
+.sh-page .shx-alert.warn{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 38%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 8%,var(--dsw-alias-bg-layer-1))}
+.sh-page .shx-alert.ok{border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 38%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-success-primary) 8%,var(--dsw-alias-bg-layer-1))}
+.sh-page .shx-alert ul{margin:5px 0 0;padding-left:18px}
+.sh-page .shx-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+@media (max-width:1100px){.sh-page .shx-split{grid-template-columns:1fr}}
+.sh-page .shx-preview-scroll{max-height:610px;overflow:auto;padding:4px 6px 4px 2px}
+.sh-page .shx-block{margin:0 0 13px;padding:0 0 12px;border-bottom:1px solid var(--dsw-alias-border-l1)}
+.sh-page .shx-block:last-child{border-bottom:0}
+.sh-page .shx-block h3,.sh-page .shx-block h4{margin:0 0 6px;font-size:15px;line-height:1.45}
+.sh-page .shx-block h4{padding-left:10px;font-size:14px}
+.sh-page .shx-block p{margin:0;white-space:pre-wrap;line-height:1.8;font-size:13px;color:var(--dsw-alias-label-primary)}
+.sh-page .shx-block-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.sh-page .shx-table-wrap{overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:10px}
+.sh-page .shx-table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.6}
+.sh-page .shx-table th,.sh-page .shx-table td{padding:7px 10px;border-bottom:1px solid var(--dsw-alias-border-l1);border-right:1px solid var(--dsw-alias-border-l1);text-align:left;vertical-align:top;min-width:78px}
+.sh-page .shx-table th{background:var(--dsw-alias-bg-layer-2);font-weight:650}
+.sh-page .shx-table tr:last-child td{border-bottom:0}
+.sh-page .shx-table th:last-child,.sh-page .shx-table td:last-child{border-right:0}
+.sh-page .shx-contract-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.sh-page .shx-field-card{margin-bottom:10px;padding:13px 14px;border:1px solid var(--dsw-alias-border-l2);border-radius:13px;background:var(--dsw-alias-bg-layer-1)}
+.sh-page .shx-field-grid{display:grid;grid-template-columns:minmax(130px,1.1fr) 122px 78px minmax(160px,1.4fr) 96px 34px;gap:8px;align-items:end}
+@media (max-width:1120px){.sh-page .shx-field-grid{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:680px){.sh-page .shx-field-grid{grid-template-columns:1fr}}
+.sh-page .shx-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sh-page .shx-field label{font-size:11.5px;color:var(--dsw-alias-label-secondary)}
+.sh-page .shx-check{display:flex;align-items:center;gap:6px;height:36px;font-size:12.5px;white-space:nowrap}
+.sh-page .shx-textarea{min-height:92px}
+.sh-page .shx-textarea.tall{min-height:380px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.7}
+.sh-page .shx-review{margin:12px 0}
+.sh-page .shx-record{margin-bottom:14px;border:1px solid var(--dsw-alias-border-l2);border-radius:16px;background:var(--dsw-alias-bg-layer-1);overflow:hidden}
+.sh-page .shx-record-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 15px;background:var(--dsw-alias-bg-layer-2);border-bottom:1px solid var(--dsw-alias-border-l1)}
+.sh-page .shx-record-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:650;min-width:0}
+.sh-page .shx-record-title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-page .shx-xfield{padding:13px 15px;border-bottom:1px solid var(--dsw-alias-border-l1)}
+.sh-page .shx-xfield:last-child{border-bottom:0}
+.sh-page .shx-xfield-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.sh-page .shx-xfield-label{font-size:12.5px;font-weight:650;color:var(--dsw-alias-label-primary)}
+.sh-page .shx-xfield-actions{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.sh-page .shx-xvalue{font-size:13.5px;line-height:1.75;color:var(--dsw-alias-label-primary);white-space:pre-wrap;overflow-wrap:anywhere}
+.sh-page .shx-xvalue.missing{color:var(--dsw-alias-label-secondary);font-style:italic}
+.sh-page .shx-quote{margin:8px 0 0;padding:8px 11px;border-left:3px solid var(--dsw-alias-brand-primary);border-radius:0 9px 9px 0;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 5%,var(--dsw-alias-bg-layer-1));font-size:12.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.sh-page .shx-location{margin-top:4px;font-size:11px;color:var(--dsw-alias-label-secondary)}
+.sh-page .shx-candidate{margin-top:8px;padding:9px 11px;border:1px dashed var(--dsw-alias-border-l2);border-radius:10px}
+.sh-page .shx-more-sources{margin-top:7px;color:var(--dsw-alias-label-secondary);font-size:11.5px}
+.sh-page .shx-more-sources summary{width:max-content;max-width:100%;cursor:pointer;color:var(--dsw-alias-label-secondary);line-height:1.7}
+.sh-page .shx-more-sources summary:hover{color:var(--dsw-alias-label-primary)}
+.sh-page .shx-more-sources .shx-quote{margin-top:6px}
+.sh-page .shx-matrix{border:1px solid var(--dsw-alias-border-l2);border-radius:14px;overflow:auto;background:var(--dsw-alias-bg-layer-1)}
+.sh-page .shx-matrix table{border-collapse:collapse;width:100%;min-width:680px;font-size:12.5px;line-height:1.65}
+.sh-page .shx-matrix th,.sh-page .shx-matrix td{padding:10px 12px;border-bottom:1px solid var(--dsw-alias-border-l1);border-right:1px solid var(--dsw-alias-border-l1);text-align:left;vertical-align:top}
+.sh-page .shx-matrix th{position:sticky;top:0;background:var(--dsw-alias-bg-layer-2);font-weight:650}
+.sh-page .shx-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.sh-page .shx-summary{padding:11px 13px;border-radius:12px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1)}
+.sh-page .shx-summary strong{display:block;font-size:17px;margin-bottom:3px}
+.sh-page .shx-summary span{font-size:11.5px;color:var(--dsw-alias-label-secondary)}
+.sh-page .shx-setup{display:flex;flex-direction:column;gap:12px;max-width:1080px}
+.sh-page .shx-docstrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 2px 4px;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6}
+.sh-page .shx-docstrip strong{color:var(--dsw-alias-label-primary);font-weight:600;overflow-wrap:anywhere}
+.sh-page .shx-panel{padding:17px 19px;border:1px solid var(--dsw-alias-border-l2);border-radius:16px;background:var(--dsw-alias-bg-layer-1)}
+.sh-page .shx-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.sh-page .shx-panel-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--dsw-alias-label-primary)}
+.sh-page .shx-stepnum{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:7px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,transparent);color:var(--dsw-alias-brand-primary);font-size:11px;font-weight:700}
+.sh-page .shx-panel-note{margin:-3px 0 11px;color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.6}
+.sh-page .shx-template-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+@media (max-width:1100px){.sh-page .shx-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sh-page .shx-template-grid{grid-template-columns:1fr}}
+.sh-page .shx-template-option{display:flex;flex-direction:column;gap:4px;min-width:0;padding:11px 12px;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.sh-page .shx-template-option:hover{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 45%,var(--dsw-alias-border-l2))}
+.sh-page .shx-template-option.active{border-color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,var(--dsw-alias-bg-layer-1));box-shadow:inset 0 0 0 1px var(--dsw-alias-brand-primary)}
+.sh-page .shx-template-option strong{font-size:12.5px;line-height:1.45;font-weight:650;overflow-wrap:anywhere}
+.sh-page .shx-template-option span{font-size:11px;color:var(--dsw-alias-label-secondary);line-height:1.5}
+.sh-page .shx-goal{min-height:72px!important;resize:vertical}
+.sh-page .shx-inline-error{margin-top:8px;color:var(--dsw-alias-state-warn-primary);font-size:11.5px;line-height:1.6}
+.sh-page .shx-field-list{border-top:1px solid var(--dsw-alias-border-l1)}
+.sh-page .shx-field-row{border-bottom:1px solid var(--dsw-alias-border-l1)}
+.sh-page .shx-field-row:last-child{border-bottom:0}
+.sh-page .shx-field-row-main{display:flex;align-items:center;gap:9px;min-height:45px;padding:5px 1px}
+.sh-page .shx-required-toggle{display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer;user-select:none}
+.sh-page .shx-required-toggle input{margin:0;accent-color:var(--dsw-alias-brand-primary)}
+.sh-page .shx-field-row-label{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-page .shx-field-row-label.empty{color:var(--dsw-alias-label-secondary);font-weight:400}
+.sh-page .shx-type-pill{flex:none;padding:2px 7px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:10.5px;line-height:1.55}
+.sh-page .shx-row-btn{flex:none;padding:4px 7px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:11.5px;line-height:1.4;cursor:pointer}
+.sh-page .shx-row-btn:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.sh-page .shx-row-btn:disabled{opacity:.4;cursor:default}
+.sh-page .shx-row-btn.danger:hover:not(:disabled){color:var(--dsw-alias-state-error-primary)}
+.sh-page .shx-row-btn:focus-visible,.sh-page .shx-template-option:focus-visible,.sh-page .shx-advanced-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+.sh-page .shx-field-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;align-items:end;padding:2px 1px 14px}
+.sh-page .shx-field-details .shx-field label{font-size:10.5px}
+.sh-page .shx-field-details .sh-input,.sh-page .shx-field-details .sh-select{height:34px;font-size:12.5px}
+.sh-page .shx-advanced-toggle{display:flex;width:100%;align-items:center;gap:8px;padding:0;border:0;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;text-align:left;cursor:pointer}
+.sh-page .shx-advanced-toggle strong{font-size:12.5px}
+.sh-page .shx-advanced-summary{margin-left:auto;color:var(--dsw-alias-label-secondary);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-page .shx-advanced-arrow{flex:none;color:var(--dsw-alias-label-secondary);transition:transform .15s}
+.sh-page .shx-advanced-toggle.open .shx-advanced-arrow{transform:rotate(180deg)}
+.sh-page .shx-advanced-body{display:grid;gap:12px;margin-top:13px;padding-top:13px;border-top:1px solid var(--dsw-alias-border-l1)}
+.sh-page .shx-runbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 15px;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;background:var(--dsw-alias-bg-layer-1)}
+.sh-page .shx-runbar-status{display:flex;align-items:center;gap:7px;min-width:0;color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.5}
+.sh-page .shx-runbar-status.ready{color:var(--dsw-alias-state-success-primary)}
+.sh-page .shx-runbar-status.blocked{color:var(--dsw-alias-state-warn-primary)}
+@media (max-width:640px){.sh-page .shx-panel{padding:14px}.sh-page .shx-runbar{align-items:stretch;flex-direction:column}.sh-page .shx-runbar .sh-btn{width:100%;justify-content:center}.sh-page .shx-field-row-main{gap:6px}.sh-page .shx-type-pill{display:none}}
+`;
+  function extractClone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+  function extractTemplateById(id, templates) {
+    return (templates || EXTRACT_FALLBACK_TEMPLATES).find((item) => item.id === id) || EXTRACT_FALLBACK_TEMPLATES[0];
+  }
+  function extractContractFromTemplate(template) {
+    const copy = extractClone(template);
+    return {
+      version: 1,
+      template_id: copy.id,
+      goal: copy.goal || "",
+      granularity: copy.granularity || "document",
+      output_format: copy.output_format || "records",
+      fields: (copy.fields || []).map((field) => ({ id: field.id, label: field.label || "", type: field.type || "text", required: Boolean(field.required), description: field.description || "", ...(field.unit ? { unit: field.unit } : {}), ...(field.options ? { options: field.options } : {}) })),
+      supplement: ""
+    };
+  }
+  function extractFreshProject() {
+    const time = nowIso();
+    return {
+      version: 1,
+      id: uid("extract"),
+      createdAt: time,
+      updatedAt: time,
+      document: null,
+      editableText: "",
+      editDirty: false,
+      selectedTemplate: "paper_brief",
+      contract: extractContractFromTemplate(EXTRACT_FALLBACK_TEMPLATES[0]),
+      draft: null,
+      meta: null,
+      exportInfo: null,
+      jsonExportInfo: null,
+      view: "home"
+    };
+  }
+  function extractNormalizeProject(raw) {
+    const base = extractFreshProject();
+    if (!raw || typeof raw !== "object" || raw.version !== 1) return base;
+    const document = raw.document && typeof raw.document === "object" && Array.isArray(raw.document.blocks) ? raw.document : null;
+    const draft = raw.draft && typeof raw.draft === "object" && Array.isArray(raw.draft.records) ? raw.draft : null;
+    let view = ["home", "preview", "contract", "result"].includes(raw.view) ? raw.view : document ? "preview" : "home";
+    if (view === "home" && document) view = "preview";
+    if (!document && view !== "home") view = "home";
+    if (view === "contract" && !(document && document.confirmed_at)) view = "preview";
+    if (view === "result" && !draft) view = document && document.confirmed_at ? "contract" : "preview";
+    return {
+      ...base,
+      ...raw,
+      version: 1,
+      document,
+      editableText: typeof raw.editableText === "string" ? raw.editableText : document?.editable_text || "",
+      editDirty: Boolean(raw.editDirty),
+      contract: raw.contract && typeof raw.contract === "object" && Array.isArray(raw.contract.fields) ? raw.contract : base.contract,
+      draft,
+      meta: raw.meta && typeof raw.meta === "object" ? raw.meta : null,
+      exportInfo: null,
+      jsonExportInfo: null,
+      view
+    };
+  }
+  function extractLoadProject() {
+    try {
+      return extractNormalizeProject(JSON.parse(window.localStorage.getItem(EXTRACT_KEY) || "null"));
+    } catch {
+      return extractFreshProject();
+    }
+  }
+  function ExtractBrandIcon({ size = 18 }) {
+    return h("svg", { width: size, height: size, viewBox: "0 0 36 36", fill: "none", "aria-hidden": "true", style: { display: "block", flex: "0 0 auto" } },
+      h("path", { d: "M8 5h14l7 7v19H8V5Z", stroke: "currentColor", strokeWidth: "2.1", strokeLinejoin: "round" }),
+      h("path", { d: "M22 5v7h7", stroke: "currentColor", strokeWidth: "1.9", strokeLinejoin: "round" }),
+      h("path", { d: "M12.5 17h11M12.5 21h11M12.5 25h6", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", opacity: ".78" }),
+      h("path", { d: "M25.5 17.2v11.2M22.8 20l2.7-2.8 2.7 2.8", stroke: "var(--dsw-alias-brand-primary)", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" })
+    );
+  }
+  function exTypeLabel(type) {
+    return { text: "文本", number: "数值", date: "日期", enum: "枚举", list: "列表", boolean: "是 / 否" }[type] || type;
+  }
+  function exValueText(field, value) {
+    if (value == null || value === "") return "—";
+    if (field.type === "list" && Array.isArray(value)) return value.map((item) => String(item).replace(/[。；;]+$/, "")).join("；");
+    if (field.type === "boolean") return value ? "是" : "否";
+    return String(value);
+  }
+  function exEditValue(field, value) {
+    if (value == null) return "";
+    if (field.type === "list" && Array.isArray(value)) return value.join("\n");
+    if (field.type === "boolean") return value ? "是" : "否";
+    return String(value);
+  }
+  function exParseEditValue(field, text) {
+    if (field.type === "list") return String(text || "").split(/\n+/).map((item) => item.replace(/^[-*•]\s*/, "").trim()).filter(Boolean);
+    if (field.type === "number") {
+      const trimmed = String(text || "").trim();
+      return trimmed === "" ? "" : Number.isFinite(Number(trimmed)) ? Number(trimmed) : trimmed;
+    }
+    if (field.type === "boolean") {
+      const lower = String(text || "").trim().toLowerCase();
+      if (["true", "是", "yes", "1"].includes(lower)) return true;
+      if (["false", "否", "no", "0"].includes(lower)) return false;
+    }
+    return String(text || "").trim();
+  }
+  function exLocationText(loc) {
+    if (!loc) return "位置未记录";
+    const parts = [];
+    if (loc.page != null) parts.push(`第 ${loc.page} 页`);
+    if (loc.paragraph != null) parts.push(`第 ${loc.paragraph} 段`);
+    if (loc.section) parts.push(loc.section);
+    if (loc.block_id) parts.push(`块 ${loc.block_id}`);
+    return parts.join(" · ") || "位置未记录";
+  }
+  var ExtractErrorBoundary = class extends React.Component {
+    constructor(props) {
+      super(props);
+      this.state = { error: null };
+    }
+    static getDerivedStateFromError(error) {
+      return { error };
+    }
+    render() {
+      if (this.state.error) {
+        return h("div", { className: "sh-page" }, h("style", null, CSS + NOTES_CSS + EXTRACT_CSS),
+          h("div", { className: "sh-main-scroll" }, h("div", { className: "sh-content" },
+            h("div", { className: "sh-error-card", role: "alert" },
+              h("div", { className: "sh-error-head" }, h(Icon, { name: "alert", size: 17 }), "文本信息提取界面出现错误"),
+              h("p", null, "当前草稿仍保存在浏览器本地存储中。请刷新页面或重新打开左侧栏“学习助手”；如果问题持续，请复制下面的错误信息。"),
+              h("pre", { className: "sh-code" }, String(this.state.error?.stack || this.state.error))
+            )
+          ))
+        );
+      }
+      return this.props.children;
+    }
+  }
+  var ExtractionPainter = class extends NotesPainter {
+    newPage() {
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = C.paper;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = C.blue;
+      ctx.fillRect(0, 0, W, 14);
+      setFont(ctx, 19, 700);
+      ctx.fillStyle = C.blue;
+      ctx.fillText("学习助手 · 文本信息提取", M, 55);
+      setFont(ctx, 18, 700);
+      ctx.fillStyle = C.gold;
+      const label = "AI 提取，需人工核对";
+      ctx.fillText(label, W - M - ctx.measureText(label).width, 55);
+      ctx.strokeStyle = C.line;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(M, 86);
+      ctx.lineTo(W - M, 86);
+      ctx.stroke();
+      this.page = { canvas, ctx };
+      this.pages.push(this.page);
+      this.ctx = ctx;
+      this.y = 118;
+    }
+    footer() {
+      const total = this.pages.length;
+      this.pages.forEach((page, index) => {
+        const ctx = page.ctx;
+        ctx.strokeStyle = C.line;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(M, H - 86);
+        ctx.lineTo(W - M, H - 86);
+        ctx.stroke();
+        setFont(ctx, 18, 700);
+        ctx.fillStyle = C.softInk || C.ink;
+        ctx.fillText("AI 提取，需人工核对。原文依据由程序比对，内容仍须逐项核对原件。", M, H - 64);
+        setFont(ctx, 18, 400);
+        ctx.fillStyle = C.faint;
+        const pageLabel = `第 ${index + 1} / ${total} 页`;
+        ctx.fillText(pageLabel, W - M - ctx.measureText(pageLabel).width, H - 64);
+      });
+    }
+  };
+  function exPaintValue(painter, field, item, recordLabel) {
+    if (item.status === "not_mentioned") {
+      painter.paragraph(`${field.label}：原文未提及（not_mentioned）`, { size: 25, lineHeight: 42, color: C.faint, gapAfter: 8 });
+      return;
+    }
+    if (item.status === "conflict") {
+      painter.paragraph(`${field.label}：待核实（来源冲突，未自动覆盖）`, { size: 27, lineHeight: 46, gapAfter: 6 });
+      painter.paragraph("以下为程序归并后的不同候选值，同一值的多段来源列在该候选下。", { size: 21, lineHeight: 35, color: C.faint, gapAfter: 8 });
+      (item.candidates || []).forEach((candidate, candidateIndex) => {
+        painter.paragraph(`候选 ${candidateIndex + 1}：${exValueText(field, candidate.value)}`, { size: 26, lineHeight: 44, weight: 700, color: C.ink, indent: 10, gapAfter: 4 });
+        const sources = Array.isArray(candidate.sources) && candidate.sources.length ? candidate.sources : [candidate];
+        sources.forEach((source, sourceIndex) => {
+          const prefix = sources.length > 1 ? `来源 ${sourceIndex + 1}` : "原文依据";
+          painter.paragraph(`${prefix}：“${source.source_quote || "—"}”`, { size: 23, lineHeight: 39, color: C.softInk, indent: 22, gapAfter: 3 });
+          painter.paragraph(`位置：${exLocationText(source.source_location)} · ${source.citation_status === "verified" ? "已程序比对" : "待核实"}`, { size: 20, lineHeight: 34, color: C.faint, indent: 36, gapAfter: 8 });
+        });
+        painter.y += 4;
+      });
+      painter.y += 6;
+      return;
+    }
+    painter.paragraph(`${field.label}：${exValueText(field, item.value)}`, { size: 27, lineHeight: 46, gapAfter: 6 });
+    const status = item.status === "unverified" ? "依据待核实" : item.status === "invalid" ? "格式无效（阻断）" : item.citation_status === "partial" ? "已核实（含待核实来源）" : "已核实";
+    painter.paragraph(`状态：${status}`, { size: 21, lineHeight: 35, color: item.status === "found" && item.citation_status === "verified" ? C.green : C.gold, gapAfter: 5 });
+    const evidence = item.sources && item.sources.length ? item.sources : [{ source_quote: item.source_quote, source_location: item.source_location, citation_status: item.citation_status }];
+    evidence.forEach((source, index) => {
+      const prefix = evidence.length > 1 ? `依据 ${index + 1}` : "原文依据";
+      painter.paragraph(`${prefix}：“${source.source_quote || "—"}”`, { size: 23, lineHeight: 39, color: C.softInk || C.ink, indent: 10, gapAfter: 3 });
+      painter.paragraph(`位置：${exLocationText(source.source_location)} · ${source.citation_status === "verified" ? "已程序比对" : "待核实"}`, { size: 20, lineHeight: 34, color: C.faint, indent: 24, gapAfter: 10 });
+    });
+    painter.y += 6;
+  }
+  function renderExtractReport(project, draft, meta = {}) {
+    if (!draft || !Array.isArray(draft.records)) throw new Error("没有可排版的信息提取结果。");
+    const doc = project.document || {};
+    const contract = draft.contract || project.contract || {};
+    const painter = new ExtractionPainter({});
+    painter.paragraph("文本信息提取", { size: 48, lineHeight: 64, weight: 700, gapAfter: 4 });
+    painter.paragraph(clean(doc.name, "未命名文档"), { size: 32, lineHeight: 46, weight: 700, color: C.blueDeep, gapAfter: 10 });
+    painter.paragraph(`文档类型：${doc.kind || "未知"} · 来源：${doc.source_mode || "未知"} · 记录数：${draft.records.length} · 生成时间：${formatDate(meta.generatedAt || draft.meta?.generatedAt)} · 模型：${clean(meta.modelLabel, "未记录")}`, { size: 21, lineHeight: 35, color: C.faint, gapAfter: 14 });
+    painter.callout("AI 提取，需人工核对", "本报告只按用户字段契约从已确认的解析文本中定向提取；原文依据已由程序做连续文本比对，但程序不判断语义是否充分支持字段值。请逐项核对原件。", "warn");
+    painter.callout("提取目标", contract.goal || "—", "info");
+    painter.paragraph(`条目粒度：${contract.granularity === "section" ? "按章节" : contract.granularity === "item" ? "按独立条目" : "整篇文档一条"} · 输出格式：${contract.output_format === "matrix" ? "字段对照表" : "条目卡片"} · 强制原文依据：是 · 无明确目标不生成`, { size: 22, lineHeight: 38, color: C.softInk || C.ink, gapAfter: 12 });
+    const records = draft.records;
+    const fields = Array.isArray(contract.fields) ? contract.fields : [];
+    if (records.length === 0) {
+      painter.paragraph("没有生成任何记录。", { size: 27, lineHeight: 46, color: C.faint });
+      return painter.finish();
+    }
+    if (contract.output_format === "matrix") {
+      painter.heading("字段对照表");
+      fields.forEach((field, fieldIndex) => {
+        painter.subheading(`${fieldIndex + 1}. ${field.label}${field.required ? "（必填）" : "（可选）"}`);
+        records.forEach((record, recordIndex) => {
+          const item = record.fields?.[field.id] || { status: "not_mentioned" };
+          painter.paragraph(`记录 ${recordIndex + 1} · ${record.label || record.record_key}`, { size: 22, lineHeight: 36, weight: 700, color: C.blueDeep, gapAfter: 4 });
+          exPaintValue(painter, field, item, record.label);
+        });
+      });
+    } else {
+      painter.heading("提取条目");
+      records.forEach((record, recordIndex) => {
+        painter.ensureSpace(160);
+        painter.subheading(`记录 ${recordIndex + 1} · ${record.label || record.record_key || "未命名记录"}`);
+        fields.forEach((field) => exPaintValue(painter, field, record.fields?.[field.id] || { status: "not_mentioned" }, record.label));
+        painter.y += 10;
+      });
+    }
+    if (Array.isArray(draft.computed) && draft.computed.length) {
+      painter.heading("程序计算");
+      draft.computed.forEach((item) => {
+        painter.paragraph(`${item.label}：共 ${item.count} 条，合计 ${item.sum}${item.unit ? " " + item.unit : ""}，平均 ${item.average}${item.unit ? " " + item.unit : ""}，最小 ${item.min}，最大 ${item.max}`, { size: 26, lineHeight: 44, gapAfter: 8 });
+      });
+      painter.paragraph("仅使用已核实（found）的数值条目；未提及、冲突、未核实项不参与。", { size: 21, lineHeight: 35, color: C.faint, gapAfter: 12 });
+    }
+    const missing = Array.isArray(draft.not_mentioned) ? draft.not_mentioned : [];
+    painter.heading("原文未提及");
+    if (missing.length === 0) painter.paragraph("没有未提及字段。", { size: 26, lineHeight: 44, color: C.faint, gapAfter: 10 });
+    else missing.forEach((item) => painter.paragraph(`• ${item.record_label} · ${item.label}：原文未提及`, { size: 24, lineHeight: 41, color: C.softInk || C.ink, gapAfter: 5 }));
+    const issues = Array.isArray(draft.issues) ? draft.issues : [];
+    painter.heading("校验与待核对提示");
+    if (issues.length === 0) painter.paragraph("程序校验通过，没有阻断或提醒项。", { size: 26, lineHeight: 44, color: C.faint, gapAfter: 10 });
+    else issues.forEach((item) => painter.paragraph(`• [${item.severity === "error" ? "阻断" : "提醒"}] ${item.record_label ? item.record_label + " · " : ""}${item.message}`, { size: 23, lineHeight: 40, color: item.severity === "error" ? C.red : C.softInk, gapAfter: 6 }));
+    painter.paragraph(`人工确认：${draft.human_confirmed ? "已完成" : "未完成"} · ${draft.review?.passed ? "程序复核通过" : "程序复核未通过"} · 引用可验证率 ${Math.round((draft.review?.citations?.rate ?? 0) * 100)}% · 学习助手 v${EXTRACT_VERSION}`, { size: 21, lineHeight: 36, color: C.faint, gapAfter: 6 });
+    return painter.finish();
+  }
+  function extractReadFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = () => reject(new Error("浏览器无法读取这个文件。"));
+      reader.readAsDataURL(file);
+    });
+  }
+  var ExtractPage = class extends React.Component {
+    constructor(props) {
+      super(props);
+      this.state = {
+        project: extractLoadProject(),
+        settings: loadSettings(),
+        catalog: { loading: true, available: false, providers: [], default: null, reason: null },
+        templates: EXTRACT_FALLBACK_TEMPLATES,
+        busy: "",
+        pdfBusy: false,
+        toast: null,
+        dragOver: false,
+        error: "",
+        editing: null,
+        editValue: "",
+        editQuote: "",
+        selectedRecords: [],
+        supplement: "",
+        expandedField: null,
+        showAdvanced: false
+      };
+      this.projectRef = this.state.project;
+      this.fileInput = React.createRef();
+      this.scrollRef = React.createRef();
+      this.toastTimer = null;
+      this.mounted = false;
+    }
+    get projectState() {
+      return this.projectRef || this.state.project;
+    }
+    componentDidMount() {
+      this.mounted = true;
+      this.refreshModels();
+      this.refreshTemplates();
+    }
+    componentWillUnmount() {
+      this.mounted = false;
+      if (this.toastTimer) window.clearTimeout(this.toastTimer);
+    }
+    t(key, fallback) {
+      try {
+        const value = this.props.t?.(key);
+        if (typeof value === "string" && value && value !== key) return value;
+      } catch {
+      }
+      return EXTRACT_TEXT[key]?.[0] || fallback || key;
+    }
+    toast(message, tone = "success") {
+      if (!this.mounted) return;
+      if (this.toastTimer) window.clearTimeout(this.toastTimer);
+      this.setState({ toast: { message, tone } });
+      this.toastTimer = window.setTimeout(() => {
+        if (this.mounted) this.setState({ toast: null });
+      }, 6200);
+    }
+    persist(project, extra = {}) {
+      const next = { ...project, updatedAt: nowIso() };
+      this.projectRef = next;
+      try {
+        window.localStorage.setItem(EXTRACT_KEY, JSON.stringify(next));
+      } catch {
+        this.toast("浏览器本地存储已满，当前内容仍在页面中；请先导出或移出部分文本。", "warn");
+      }
+      if (this.mounted) this.setState({ project: next, ...extra });
+    }
+    async refreshModels() {
+      if (this.mounted) this.setState((state) => ({ catalog: { ...state.catalog, loading: true } }));
+      try {
+        const result = await apiFetch("/models");
+        if (!this.mounted) return;
+        this.setState({ catalog: { loading: false, available: Boolean(result.available), providers: Array.isArray(result.providers) ? result.providers : [], default: result.default || null, reason: result.reason || null } });
+      } catch (error) {
+        if (!this.mounted) return;
+        this.setState({ catalog: { loading: false, available: false, providers: [], default: null, reason: error.message } });
+      }
+    }
+    async refreshTemplates() {
+      try {
+        const result = await apiFetch("/extract/templates");
+        if (!this.mounted || !Array.isArray(result.templates) || result.templates.length === 0) return;
+        this.setState({ templates: result.templates });
+      } catch {
+      }
+    }
+    modelList() {
+      return (this.state.catalog.providers || []).flatMap((provider) => (provider.models || []).map((model) => ({ provider: provider.id, providerName: provider.name || provider.id, model: model.id, modelName: model.name || model.id })));
+    }
+    currentModel() {
+      const list = this.modelList();
+      const { settings, catalog } = this.state;
+      const chosen = list.find((entry) => entry.provider === settings.provider && entry.model === settings.model);
+      if (chosen) return { provider: chosen.provider, model: chosen.model };
+      if (catalog.default?.provider && catalog.default?.model) return catalog.default;
+      if (list[0]) return { provider: list[0].provider, model: list[0].model };
+      if (settings.provider && settings.model) return settings;
+      return null;
+    }
+    modelDisplayName(provider, model) {
+      const entry = this.modelList().find((item) => item.provider === provider && item.model === model);
+      return entry ? `${entry.providerName} / ${entry.modelName}` : `${provider || "模型"} / ${model || "未知"}`;
+    }
+    handleModelChange(event) {
+      const value = String(event.target.value || "");
+      const separator = value.indexOf("::");
+      if (separator < 0) return;
+      const next = { provider: value.slice(0, separator), model: value.slice(separator + 2) };
+      try { storeJson(SETTINGS_KEY, next); } catch { }
+      this.setState({ settings: next });
+      this.toast(this.t("modelChanged", "后续提取将使用：{model}").replace("{model}", this.modelDisplayName(next.provider, next.model)), "info");
+    }
+    isBusy() {
+      return Boolean(this.state.busy) || this.state.pdfBusy;
+    }
+    openFilePicker() {
+      if (this.isBusy()) return;
+      this.fileInput.current?.click();
+    }
+    async handleFileInput(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = "";
+      if (files[0]) await this.handleFile(files[0]);
+    }
+    async handleFile(file) {
+      if (!file || this.isBusy()) return;
+      const ext = String(file.name || "").toLowerCase().split(".").pop() || "";
+      const allowed = ["txt", "md", "markdown", "docx", "pdf", "png", "jpg", "jpeg", "webp"];
+      if (!allowed.includes(ext) && !String(file.type || "").startsWith("text/")) {
+        this.toast(this.t("toast.unsupported", "首版仅支持 TXT、MD、DOCX、PDF、PNG、JPG、JPEG、WebP。"), "warn");
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        this.toast(this.t("toast.fileTooLarge", "文件超过 25 MB，请先压缩或拆分。"), "warn");
+        return;
+      }
+      const image = ["png", "jpg", "jpeg", "webp"].includes(ext) || String(file.type || "").startsWith("image/");
+      const model = this.currentModel();
+      if (image && !model) {
+        this.toast(this.t("toast.parseFailed", "解析失败：{message}").replace("{message}", "图片和扫描 PDF 需要支持图片输入的 DSH 模型；请先配置并选择视觉模型。"), "error");
+        return;
+      }
+      this.setState({ busy: "parse", error: "" });
+      try {
+        const dataUrl = await extractReadFile(file);
+        const result = await apiFetch("/extract/parse", { method: "POST", body: { name: file.name || "未命名文档", mimeType: file.type || "", dataBase64: dataUrl, ...(model ? { provider: model.provider, model: model.model } : {}) } });
+        const doc = result.document;
+        const project = { ...this.projectState, document: doc, editableText: doc.editable_text || "", editDirty: false, draft: null, meta: null, exportInfo: null, jsonExportInfo: null, view: "preview" };
+        this.persist(project, { busy: "", error: "", editing: null, selectedRecords: [], supplement: "" });
+        this.toast(this.t("toast.parsed", "解析完成，请先核对解析文本。"), "success");
+        if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
+      } catch (error) {
+        if (!this.mounted) return;
+        this.setState({ busy: "", error: error.message });
+        this.toast(this.t("toast.parseFailed", "解析失败：{message}").replace("{message}", error.message), "error");
+      }
+    }
+    handleDrop(event) {
+      event.preventDefault();
+      if (this.state.dragOver) this.setState({ dragOver: false });
+      const files = Array.from(event.dataTransfer?.files || []);
+      if (files[0]) return this.handleFile(files[0]);
+    }
+    homeDragOver(event) {
+      if (!Array.from(event.dataTransfer?.types || []).includes("Files") || this.isBusy()) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+      if (!this.state.dragOver) this.setState({ dragOver: true });
+    }
+    homeDragLeave(event) {
+      if (event.currentTarget?.contains?.(event.relatedTarget)) return;
+      if (this.state.dragOver) this.setState({ dragOver: false });
+    }
+    renderDropOverlay(title, hint) {
+      return h("div", { className: "sh-drop-overlay" }, h("div", { className: "sh-drop-overlay-card" }, h(Icon, { name: "upload", size: 34 }), h("div", { className: "sh-drop-overlay-title" }, title), h("div", { className: "sh-drop-overlay-hint" }, hint)));
+    }
+    updateEditableText(value) {
+      this.persist({ ...this.projectState, editableText: value, editDirty: value !== (this.projectState.document?.editable_text || ""), draft: null });
+    }
+    async reparseText(advance = false) {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      const text = String(project.editableText || "").trim();
+      if (text.length < 2) {
+        this.toast(this.t("parse.needText", "解析文本为空或过短，无法确认。"), "warn");
+        return;
+      }
+      this.setState({ busy: advance ? "confirm" : "reparse", error: "" });
+      try {
+        const result = await apiFetch("/extract/parse-text", { method: "POST", body: { text: project.editableText, name: project.document?.name || "未命名文档", kind: project.document?.kind || "txt", mediaType: project.document?.media_type || "", title: project.document?.title || "" } });
+        const doc = result.document;
+        if (advance) doc.confirmed_at = nowIso();
+        const next = { ...this.projectState, document: doc, editableText: doc.editable_text || "", editDirty: false, draft: null, meta: null, exportInfo: null, jsonExportInfo: null, view: advance ? "contract" : "preview" };
+        this.persist(next, { busy: "" });
+        this.toast(advance ? "已确认解析文本，请设置提取目标。" : this.t("toast.reparsed", "已按修改后的文本重新解析。"), "success");
+        if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
+      } catch (error) {
+        if (!this.mounted) return;
+        this.setState({ busy: "", error: error.message });
+        this.toast(this.t("toast.parseFailed", "解析失败：{message}").replace("{message}", error.message), "error");
+      }
+    }
+    confirmPreview() {
+      const project = this.projectState;
+      if (String(project.editableText || "").trim().length < 2) {
+        this.toast(this.t("parse.needText", "解析文本为空或过短，无法确认。"), "warn");
+        return;
+      }
+      if (this.state.editDirty || project.editDirty || project.editableText !== (project.document?.editable_text || "")) return this.reparseText(true);
+      const doc = { ...(project.document || {}), confirmed_at: nowIso() };
+      this.persist({ ...project, document: doc, draft: null, view: "contract" }, { error: "" });
+      if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
+    }
+    backToPreview() {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      if (project.document) delete project.document.confirmed_at;
+      this.persist({ ...project, view: "preview" });
+    }
+    applyTemplate(id) {
+      if (this.isBusy()) return;
+      const template = extractTemplateById(id, this.state.templates);
+      this.persist({ ...this.projectState, selectedTemplate: template.id, contract: extractContractFromTemplate(template), draft: null, meta: null, exportInfo: null, jsonExportInfo: null }, { editing: null, selectedRecords: [], expandedField: null, showAdvanced: false });
+    }
+    updateContract(patch) {
+      const project = this.projectState;
+      this.persist({ ...project, contract: { ...project.contract, ...patch }, draft: null, meta: null, exportInfo: null, jsonExportInfo: null });
+    }
+    updateField(index, patch) {
+      const contract = this.projectState.contract;
+      const fields = (contract.fields || []).map((field, i) => i === index ? { ...field, ...patch } : field);
+      this.updateContract({ fields });
+    }
+    addField() {
+      const contract = this.projectState.contract;
+      const existing = new Set((contract.fields || []).map((field) => field.id));
+      let number = (contract.fields || []).length + 1;
+      let id = `field_${number}`;
+      while (existing.has(id)) { number += 1; id = `field_${number}`; }
+      this.updateContract({ fields: [...(contract.fields || []), { id, label: `字段 ${number}`, type: "text", required: false, description: "", unit: "" }] });
+      this.setState({ expandedField: id });
+    }
+    removeField(index) {
+      const contract = this.projectState.contract;
+      const fields = contract.fields || [];
+      if (fields.length <= 1) {
+        this.toast(this.t("contract.needField", "至少保留一个字段；每个字段都需要名称。"), "warn");
+        return;
+      }
+      const removed = fields[index];
+      this.updateContract({ fields: fields.filter((_, i) => i !== index) });
+      if (this.state.expandedField === removed?.id) this.setState({ expandedField: null });
+    }
+    contractProblem(contract) {
+      if (!String(contract?.goal || "").trim()) return this.t("contract.goalRequired", "请先明确提取目标；无明确目标不生成。");
+      const fields = Array.isArray(contract?.fields) ? contract.fields : [];
+      if (fields.length === 0 || fields.some((field) => !String(field.label || "").trim())) return this.t("contract.needField", "至少保留一个字段；每个字段都需要名称。");
+      if (fields.some((field) => field.type === "enum" && (!Array.isArray(field.options) || field.options.length === 0))) return "枚举字段至少需要一个允许值。";
+      return "";
+    }
+    async handleRun(isRerun = false) {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      if (!project.document?.confirmed_at) {
+        this.toast(this.t("contract.needConfirm", "请先确认解析文本。"), "warn");
+        return;
+      }
+      const contract = isRerun ? { ...project.contract, supplement: String(this.state.supplement || "").trim() } : project.contract;
+      const problem = this.contractProblem(contract);
+      if (problem) {
+        this.toast(problem, "warn");
+        return;
+      }
+      if (isRerun && project.draft && !window.confirm(this.t("result.rerunConfirm", "重跑会替换当前提取结果和人工修改，是否继续？"))) return;
+      const model = this.currentModel();
+      if (!model) {
+        this.toast(this.t("contract.needModel", "请先在 DSH 中配置可用模型。"), "error");
+        return;
+      }
+      this.setState({ busy: "extract", error: "" });
+      try {
+        const result = await apiFetch("/extract/run", { method: "POST", body: { document: project.document, contract, provider: model.provider, model: model.model } });
+        const next = { ...this.projectState, contract: result.draft?.contract || contract, draft: result.draft, meta: result.draft?.meta || result.meta || null, exportInfo: null, jsonExportInfo: null, view: "result" };
+        this.persist(next, { busy: "", error: "", editing: null, selectedRecords: [], supplement: "" });
+        this.toast(this.t("toast.done", "提取完成。请逐条核对原文依据，再确认导出。"), "success");
+        if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
+      } catch (error) {
+        if (!this.mounted) return;
+        this.setState({ busy: "", error: error.message });
+        this.toast(this.t("toast.extractFailed", "提取失败：{message}").replace("{message}", error.message), "error");
+      }
+    }
+    async applyReviewedDraft(draft) {
+      this.persist({ ...this.projectState, draft, exportInfo: null, jsonExportInfo: null }, { editing: null, selectedRecords: [], error: "" });
+      if (draft.review?.passed) this.toast(this.t("toast.reviewUpdated", "已保存修改并重新校验。"), "success");
+      else this.toast(this.t("result.reviewFailed", "复核未通过，暂不可导出：{n} 个阻断问题。").replace("{n}", String(draft.review?.errors || 0)), "warn");
+    }
+    async runReview(records) {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      this.setState({ busy: "review" });
+      try {
+        const result = await apiFetch("/extract/review", { method: "POST", body: { document: project.document, contract: project.contract, draft: { ...project.draft, records, human_confirmed: false, confirmed_at: null } } });
+        await this.applyReviewedDraft(result.draft);
+      } catch (error) {
+        if (this.mounted) this.toast(this.t("toast.extractFailed", "提取失败：{message}").replace("{message}", error.message), "error");
+      } finally {
+        if (this.mounted) this.setState({ busy: "" });
+      }
+    }
+    startEdit(record, field) {
+      if (this.isBusy()) return;
+      this.setState({ editing: { recordId: record.record_id, fieldId: field.id }, editValue: exEditValue(field, field.value), editQuote: field.source_quote || (field.candidates?.[0]?.source_quote || "") });
+    }
+    cancelEdit() {
+      this.setState({ editing: null, editValue: "", editQuote: "" });
+    }
+    async saveEdit(recordId, fieldId) {
+      const project = this.projectState;
+      const record = project.draft?.records?.find((item) => item.record_id === recordId);
+      const field = record?.fields?.[fieldId];
+      if (!field) return;
+      const value = exParseEditValue(field, this.state.editValue);
+      const quote = String(this.state.editQuote || "").trim();
+      const nextField = {
+        ...field,
+        status: "found",
+        value,
+        source_quote: quote,
+        sources: [{ value, source_quote: quote, source_location: field.source_location }],
+        citation_status: "unverified"
+      };
+      delete nextField.candidates;
+      const records = project.draft.records.map((item) => item.record_id !== recordId ? item : { ...item, fields: { ...item.fields, [fieldId]: nextField } });
+      this.setState({ busy: "review" });
+      try {
+        const result = await apiFetch("/extract/review", { method: "POST", body: { document: project.document, contract: project.contract, draft: { ...project.draft, records, human_confirmed: false, confirmed_at: null } } });
+        await this.applyReviewedDraft(result.draft);
+      } catch (error) {
+        if (this.mounted) this.toast(this.t("toast.extractFailed", "提取失败：{message}").replace("{message}", error.message), "error");
+      } finally {
+        if (this.mounted) this.setState({ busy: "" });
+      }
+    }
+    async useCandidate(recordId, fieldId, candidate) {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      const records = project.draft.records.map((record) => {
+        if (record.record_id !== recordId) return record;
+        const field = record.fields[fieldId];
+        const candidateSources = Array.isArray(candidate.sources) && candidate.sources.length
+          ? candidate.sources.map((source) => ({ ...source, value: candidate.value }))
+          : [{ value: candidate.value, source_quote: candidate.source_quote, source_location: candidate.source_location, citation_status: candidate.citation_status }];
+        return { ...record, fields: { ...record.fields, [fieldId]: { ...field, status: "found", value: candidate.value, source_quote: candidate.source_quote, source_location: candidate.source_location, candidates: undefined, sources: candidateSources, citation_status: candidate.citation_status } } };
+      });
+      await this.runReview(records);
+    }
+    async markNotMentioned(recordId, fieldId) {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      const records = project.draft.records.map((record) => {
+        if (record.record_id !== recordId) return record;
+        const field = record.fields[fieldId];
+        const missing = { id: field.id, label: field.label, type: field.type, required: field.required, status: "not_mentioned", value: null, source_quote: null, source_location: null, citation_status: "not_applicable", sources: [] };
+        return { ...record, fields: { ...record.fields, [fieldId]: missing } };
+      });
+      await this.runReview(records);
+    }
+    async deleteRecord(recordId) {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      const records = project.draft?.records || [];
+      if (records.length <= 1) {
+        this.toast(this.t("toast.lastRecord", "至少保留一条记录；可将字段设为未提及，或重新开始。"), "warn");
+        return;
+      }
+      await this.runReview(records.filter((record) => record.record_id !== recordId));
+      this.toast(this.t("toast.deleted", "已删除记录并重新校验。"), "success");
+    }
+    toggleSelected(recordId) {
+      if (this.isBusy()) return;
+      const selected = this.state.selectedRecords.includes(recordId) ? this.state.selectedRecords.filter((id) => id !== recordId) : [...this.state.selectedRecords, recordId];
+      this.setState({ selectedRecords: selected });
+    }
+    async mergeSelected() {
+      if (this.isBusy()) return;
+      if (this.state.selectedRecords.length < 2) {
+        this.toast(this.t("result.needMerge", "请至少选择两条记录。"), "warn");
+        return;
+      }
+      const project = this.projectState;
+      this.setState({ busy: "merge" });
+      try {
+        const result = await apiFetch("/extract/merge", { method: "POST", body: { document: project.document, contract: project.contract, draft: project.draft, record_ids: this.state.selectedRecords } });
+        await this.applyReviewedDraft(result.draft);
+        this.toast(this.t("result.merged", "已合并；请核对合并后的冲突项。"), "success");
+      } catch (error) {
+        if (this.mounted) this.toast(this.t("toast.extractFailed", "提取失败：{message}").replace("{message}", error.message), "error");
+      } finally {
+        if (this.mounted) this.setState({ busy: "" });
+      }
+    }
+    confirmResult() {
+      if (this.isBusy()) return;
+      const draft = this.projectState.draft;
+      if (!draft?.review?.passed) {
+        this.toast(this.t("result.reviewFailed", "复核未通过，暂不可导出：{n} 个阻断问题。").replace("{n}", String(draft?.review?.errors || 0)), "error");
+        return;
+      }
+      const next = { ...draft, human_confirmed: true, confirmed_at: nowIso() };
+      this.persist({ ...this.projectState, draft: next });
+      this.toast(this.t("result.confirmedToast", "已确认当前结果，可以导出 JSON 或 PDF。"), "success");
+    }
+    async handleRevalidate() {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      if (!project.draft?.records) {
+        this.toast(this.t("result.notYet", "报告尚未生成。"), "warn");
+        return;
+      }
+      this.setState({ busy: "review", error: "" });
+      try {
+        const result = await apiFetch("/extract/review", { method: "POST", body: { document: project.document, contract: project.draft.contract || project.contract, draft: project.draft } });
+        this.persist({ ...project, draft: result.draft, exportInfo: null, jsonExportInfo: null }, { busy: "", editing: null, selectedRecords: [], error: "" });
+        const errors = result.draft.review?.errors || 0;
+        if (result.draft.review?.passed) this.toast(this.t("result.revalidated", "已按最新规则重新校验，当前结果通过。"), "success");
+        else this.toast(this.t("result.revalidateStillFailed", "已重新校验，仍有 {n} 个阻断问题需要处理。").replace("{n}", String(errors)), "warn");
+      } catch (error) {
+        if (!this.mounted) return;
+        this.setState({ busy: "", error: error.message });
+        this.toast(this.t("toast.extractFailed", "提取失败：{message}").replace("{message}", error.message), "error");
+      }
+    }
+    async handleExportJson() {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      const draft = project.draft;
+      if (!draft?.human_confirmed || !draft?.review?.passed) {
+        this.toast(this.t("result.exportBlocked", "请先通过校验并点击“确认结果可导出”。"), "warn");
+        return;
+      }
+      this.setState({ busy: "json" });
+      try {
+        const result = await apiFetch("/extract/export/json", { method: "POST", body: { document: project.document, contract: project.contract, draft } });
+        const blob = new Blob([JSON.stringify(result.content, null, 2)], { type: "application/json;charset=utf-8" });
+        downloadBlob(blob, result.name);
+        this.persist({ ...this.projectState, jsonExportInfo: { name: result.name, exportedAt: nowIso() } }, { busy: "" });
+        this.toast(this.t("result.jsonDone", "JSON 已下载：{name}").replace("{name}", result.name), "success");
+      } catch (error) {
+        if (!this.mounted) return;
+        this.setState({ busy: "" });
+        this.toast(this.t("toast.exportJsonFailed", "JSON 导出失败：{message}").replace("{message}", error.message), "error");
+      }
+    }
+    async handleExportPdf() {
+      if (this.isBusy()) return;
+      const project = this.projectState;
+      const draft = project.draft;
+      if (!draft?.human_confirmed || !draft?.review?.passed) {
+        this.toast(this.t("result.exportBlocked", "请先通过校验并点击“确认结果可导出”。"), "warn");
+        return;
+      }
+      this.setState({ pdfBusy: true });
+      this.toast(this.t("result.exporting", "正在排版 PDF…"), "info");
+      try {
+        await new Promise((resolve) => window.setTimeout(resolve, 50));
+        const pages = renderExtractReport(project, draft, { modelLabel: draft.meta?.provider ? this.modelDisplayName(draft.meta.provider, draft.meta.model) : "未记录", generatedAt: draft.meta?.generatedAt || project.updatedAt });
+        const name = project.document?.name || "信息提取";
+        const result = await apiFetch("/extract/export/pdf", { method: "POST", body: { document: project.document, contract: project.contract, draft, pages, title: `${name} · 信息提取`, subject: name } });
+        this.persist({ ...this.projectState, exportInfo: result.export }, { pdfBusy: false });
+        this.toast(this.t("result.pdfDone", "PDF 已保存（{pages} 页）：{path}").replace("{pages}", String(result.export.pages || 0)).replace("{path}", result.export.path || ""), "success");
+      } catch (error) {
+        if (!this.mounted) return;
+        this.setState({ pdfBusy: false });
+        this.toast(this.t("toast.exportPdfFailed", "PDF 导出失败：{message}").replace("{message}", error.message), "error");
+      }
+    }
+    async handleRevealExport() {
+      const info = this.projectState.exportInfo;
+      if (!info) return;
+      try {
+        await apiFetch("/export/reveal", { method: "POST", body: { id: info.id } });
+        this.toast("已在文件资源管理器中选中 PDF。", "success");
+      } catch (error) {
+        this.toast(`无法打开文件夹：${error.message}`, "error");
+      }
+    }
+    async handleDownloadExport() {
+      const info = this.projectState.exportInfo;
+      if (!info) return;
+      try {
+        const response = await window.fetch(`${API}/export/${info.id}/file`, { credentials: "same-origin" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        downloadBlob(await response.blob(), info.name);
+      } catch (error) {
+        this.toast(`下载失败：${error.message}`, "error");
+      }
+    }
+    resetProject() {
+      const project = this.projectState;
+      if (!project.document && !project.draft && project.view === "home") return;
+      if (!window.confirm(this.t("restartConfirm", "确定清空当前文档、字段契约、提取结果和导出信息吗？已导出的文件不会被删除。"))) return;
+      this.persist(extractFreshProject(), { toast: null, error: "", editing: null, editValue: "", editQuote: "", selectedRecords: [], supplement: "", busy: "", pdfBusy: false });
+    }
+    goView(view) {
+      if (this.isBusy()) return;
+      this.persist({ ...this.projectState, view }, { error: "", editing: null, selectedRecords: [] });
+      if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
+    }
+    renderHeader() {
+      const model = this.currentModel();
+      const busy = this.isBusy();
+      const available = this.modelList();
+      const options = [...available];
+      if (model && !options.some((entry) => entry.provider === model.provider && entry.model === model.model)) options.unshift({ provider: model.provider, providerName: model.provider || "当前模型", model: model.model, modelName: model.model });
+      const selectedValue = model ? `${model.provider}::${model.model}` : "";
+      const project = this.projectState;
+      const hasContent = Boolean(project.document || project.draft);
+      return h("header", { className: "sh-topbar" },
+        h("div", { className: "sh-brand" },
+          h("span", { className: "sh-brand-mark" }, h(ExtractBrandIcon, { size: 21 })),
+          h("div", { className: "sh-brand-text" },
+            h("div", { className: "sh-title-row" }, h("span", { className: "sh-title" }, this.t("title", "文本信息提取")), h("span", { className: "sh-version" }, this.t("badge", "文档 · 字段 · 依据"))),
+            h("div", { className: "sh-topbar-sub" }, this.t("subtitle", "按字段契约做定向粗加工，逐条回到原文核对"))
+          )
+        ),
+        this.props.moduleTabs ? this.props.moduleTabs() : null,
+        h("div", { className: "sh-topbar-actions" },
+          h("div", { className: "sh-model-picker" },
+            h("span", { className: "sh-model-label" }, this.t("model", "模型")),
+            h("select", { className: "sh-select", "aria-label": this.t("model", "模型"), value: selectedValue, onChange: (event) => this.handleModelChange(event), disabled: busy || this.state.catalog.loading || options.length === 0, title: this.state.catalog.reason || this.t("modelHint", "文本提取阶段使用所选 DSH 模型；图片和扫描 PDF 还需要模型支持读图。") },
+              options.length === 0 ? h("option", { value: "" }, this.t("noModel", "未发现可用模型")) : null,
+              options.map((entry) => h("option", { key: `${entry.provider}::${entry.model}`, value: `${entry.provider}::${entry.model}` }, `${entry.providerName} / ${entry.modelName}`))
+            )
+          ),
+          h("button", { type: "button", className: "sh-btn ghost", onClick: () => this.resetProject(), disabled: !hasContent || busy, title: this.t("restart", "重新开始") },
+            h(Icon, { name: "refresh", size: 15 }),
+            h("span", null, this.t("restart", "重新开始"))
+          )
+        )
+      );
+    }
+    renderHome() {
+      const busy = this.isBusy();
+      return h("div", { className: "shx-home" },
+        h("span", { className: "sh-eyebrow" }, this.t("hero.eyebrow", "独立模块 · 先确认原文，再按字段提取")),
+        h("h1", null, this.t("hero.title", "把文档，提取成可回到原文核对的结构化结果。")),
+        h("p", null, this.t("hero.body", "选择 TXT、Markdown、DOCX、PDF 文本层或图片，先预览并确认解析文本；再明确提取目标、字段类型、必填项和条目粒度。每条结果都会带原文引用，由程序回到原文比对。")),
+        h("button", {
+          type: "button", className: `shx-dropzone${busy ? " disabled" : ""}${this.state.dragOver ? " drag" : ""}`, disabled: busy,
+          onClick: () => this.openFilePicker(),
+          onDragOver: (event) => { event.preventDefault(); event.stopPropagation(); if (!this.state.dragOver) this.setState({ dragOver: true }); },
+          onDragLeave: () => { if (this.state.dragOver) this.setState({ dragOver: false }); },
+          onDrop: (event) => { event.stopPropagation(); this.handleDrop(event); }
+        },
+          h("span", { style: { color: "var(--dsw-alias-brand-primary)" } }, this.state.busy === "parse" ? h(Icon, { name: "refresh", size: 30, className: "sh-spin" }) : h(Icon, { name: "upload", size: 30 })),
+          h("span", null,
+            h("strong", null, this.state.busy === "parse" ? "正在解析文档…" : this.t("hero.upload", "选择文档或图片")),
+            h("span", null, this.t("hero.formats", "支持 TXT / MD / DOCX / PDF 文本层 / PNG / JPG / WebP · 单文件最大 25 MB"))
+          )
+        ),
+        h("div", { className: "shx-chips" },
+          h("span", { className: "shx-chip brand" }, h(Icon, { name: "check", size: 12 }), this.t("hero.supported", "解析后可编辑确认")),
+          h("span", { className: "shx-chip" }, "先确认文本"),
+          h("span", { className: "shx-chip" }, "每条带 source_quote"),
+          h("span", { className: "shx-chip" }, "未提及不补写"),
+          h("span", { className: "shx-chip" }, "冲突保留多来源")
+        ),
+        h("p", { className: "sh-hint" }, this.t("hero.dragHint", "也可以把文件或图片拖到页面任意位置")),
+        this.state.error ? h("div", { className: "shx-alert error", role: "alert" }, h(Icon, { name: "alert", size: 16 }), h("span", null, this.state.error)) : null,
+        h("div", { className: "shx-home-note" }, h(Icon, { name: "shield", size: 16 }), h("span", null, this.t("hero.privacy", "文档正文和图片会发送给所选模型服务用于解析/提取。本模块为保留作者、机构等字段，不会自动改写原文中的姓名；上传前请自行移除不希望发送的敏感信息。"))),
+        h("div", { className: "shx-home-note" }, h(Icon, { name: "info", size: 16 }), h("span", null, this.t("hero.limit", "首版聚焦论文、研报等干净文本的定向粗加工；不承诺扫描件精度、复杂表格、公式、跨文档结论或预测。")))
+      );
+    }
+    renderBlock(block, index) {
+      const meta = [];
+      if (block.page != null) meta.push(this.t("parse.page", "第 {n} 页").replace("{n}", String(block.page)));
+      if (block.paragraph != null) meta.push(this.t("parse.paragraph", "第 {n} 段").replace("{n}", String(block.paragraph)));
+      meta.push(`块 ${block.id}`);
+      if (block.section) meta.push(block.section);
+      if (block.type === "heading") {
+        return h("div", { className: "shx-block", key: block.id || index },
+          h("div", { className: "shx-block-meta" }, meta.map((item, i) => h("span", { className: "shx-chip", key: i }, item))),
+          h(block.level === 1 ? "h3" : "h4", null, block.text)
+        );
+      }
+      if (block.type === "table") {
+        const rows = Array.isArray(block.rows) ? block.rows : [];
+        return h("div", { className: "shx-block", key: block.id || index },
+          h("div", { className: "shx-block-meta" }, meta.map((item, i) => h("span", { className: "shx-chip", key: i }, item)), h("span", { className: "shx-chip brand" }, `表格 · ${block.column_count || rows[0]?.length || 0} 列`)),
+          h("div", { className: "shx-table-wrap" },
+            h("table", { className: "shx-table" },
+              h("thead", null, h("tr", null, (rows[0] || []).map((cell, i) => h("th", { key: i }, cell)))),
+              h("tbody", null, rows.slice(1).map((row, r) => h("tr", { key: r }, row.map((cell, c) => h("td", { key: c }, cell)))))
+            )
+          )
+        );
+      }
+      return h("div", { className: "shx-block", key: block.id || index },
+        h("div", { className: "shx-block-meta" }, meta.map((item, i) => h("span", { className: "shx-chip", key: i }, item))),
+        h("p", null, block.text)
+      );
+    }
+    renderPreview() {
+      const project = this.projectState;
+      const doc = project.document || {};
+      const busy = this.isBusy();
+      const stats = doc.stats || {};
+      const blocks = Array.isArray(doc.blocks) ? doc.blocks : [];
+      const warnings = Array.isArray(doc.warnings) ? doc.warnings : [];
+      const limitations = Array.isArray(doc.limitations) ? doc.limitations : [];
+      const count = String(project.editableText || "").length;
+      const kindLabel = { txt: "TXT 文本", md: "Markdown", docx: "DOCX", pdf: "PDF", image: "图片" }[doc.kind] || doc.kind || "文档";
+      const sourceLabel = { "text-layer": "PDF 文本层", vision: "视觉模型识别", mixed: "文本层 + 视觉识别", docx: "DOCX 段落/表格", "plain-text": "纯文本", markdown: "Markdown", edited: "人工编辑后重新解析" }[doc.source_mode] || doc.source_mode || "未知";
+      return h("div", { className: "sh-content" },
+        h("div", { className: "sh-page-head" },
+          h("div", null,
+            h("span", { className: "sh-eyebrow" }, this.t("parse.eyebrow", "STEP 01 · 解析预览")),
+            h("h1", null, this.t("parse.title", "先核对解析文本，再开始提取。")),
+            h("p", null, this.t("parse.body", "左侧是保留章节、段落、表格与页码/定位的结构化预览；右侧是可编辑文本。你在这里修改并确认的文本，才会成为后续引用校验的原文。"))
+          ),
+          h("div", { className: "sh-head-actions" },
+            h("button", { type: "button", className: "sh-btn ghost", onClick: () => this.openFilePicker(), disabled: busy }, h(Icon, { name: "upload", size: 15 }), this.t("parse.back", "换一份文件"))
+          )
+        ),
+        h("div", { className: "shx-chips" },
+          h("span", { className: "shx-chip brand" }, kindLabel),
+          h("span", { className: "shx-chip" }, `${this.t("parse.source", "解析来源")}：${sourceLabel}`),
+          h("span", { className: "shx-chip" }, this.t("parse.stats", "{chars} 字 · {blocks} 块 · {sections} 个章节 · {tables} 张表").replace("{chars}", String(stats.characters || count)).replace("{blocks}", String(stats.blocks || blocks.length)).replace("{sections}", String(stats.sections || 0)).replace("{tables}", String(stats.tables || 0))),
+          doc.source_mode === "vision" || doc.source_mode === "mixed" ? h("span", { className: "shx-chip warn" }, this.t("parse.scanned", "扫描/图片提示")) : null
+        ),
+        warnings.length ? h("div", { className: "shx-alert warn", role: "status" }, h(Icon, { name: "alert", size: 16 }), h("div", null, h("strong", null, this.t("parse.scanned", "扫描/图片提示")), h("ul", null, warnings.map((item, i) => h("li", { key: i }, item))))) : null,
+        limitations.length ? h("div", { className: "shx-alert" }, h(Icon, { name: "info", size: 16 }), h("div", null, h("strong", null, this.t("parse.limitations", "解析限制与提示")), h("ul", null, limitations.map((item, i) => h("li", { key: i }, item))))) : null,
+        this.state.error ? h("div", { className: "shx-alert error", role: "alert" }, h(Icon, { name: "alert", size: 16 }), h("span", null, this.state.error)) : null,
+        h("div", { className: "shx-split" },
+          h("div", { className: "sh-card" },
+            h("div", { className: "sh-card-head" },
+              h("div", { className: "sh-card-title" }, h(Icon, { name: "file", size: 16 }), this.t("parse.preview", "结构化预览")),
+              h("span", { className: "shx-chip" }, `${blocks.length} 块`)
+            ),
+            h("div", { className: "shx-preview-scroll" },
+              blocks.slice(0, 240).map((block, index) => this.renderBlock(block, index)),
+              blocks.length > 240 ? h("div", { className: "sh-hint" }, this.t("parse.more", "仅预览前 240 块，完整内容见右侧文本。")) : null
+            )
+          ),
+          h("div", { className: "sh-card" },
+            h("div", { className: "sh-card-head" },
+              h("div", { className: "sh-card-title" }, h(Icon, { name: "file", size: 16 }), this.t("parse.editable", "解析文本（可编辑）")),
+              h("span", { className: "shx-chip" }, `${count} 字`)
+            ),
+            h("div", { className: "sh-hint", style: { marginBottom: 8 } }, this.t("parse.editHint", "可修改识别错的字、删去无关页眉或修正表格。点击“保存修改并重新解析”后才会更新左侧预览与定位。")),
+            h("textarea", {
+              className: "sh-textarea shx-textarea tall",
+              value: project.editableText || "",
+              "aria-label": this.t("parse.editable", "解析文本（可编辑）"),
+              disabled: busy,
+              spellCheck: false,
+              onChange: (event) => this.updateEditableText(event.target.value)
+            }),
+            h("div", { className: "sh-hint", style: { margin: "8px 0" } }, project.editDirty ? this.t("parse.edited", "文本已修改，请保存并重新解析后再确认。") : "文本与结构化预览一致。确认后才会进入字段契约，后续引用以确认文本为准。"),
+            h("div", { className: "sh-actionbar" },
+              h("button", { type: "button", className: "sh-btn", onClick: () => this.reparseText(false), disabled: busy || count < 2 || !project.editDirty }, this.state.busy === "reparse" ? h(Icon, { name: "refresh", size: 15, className: "sh-spin" }) : h(Icon, { name: "refresh", size: 15 }), this.t("parse.reparse", "保存修改并重新解析")),
+              h("button", { type: "button", className: "sh-btn primary", onClick: () => this.confirmPreview(), disabled: busy || count < 2 }, this.state.busy === "confirm" ? h(Icon, { name: "refresh", size: 15, className: "sh-spin" }) : h(Icon, { name: "check", size: 15 }), this.state.busy === "confirm" ? this.t("parse.confirming", "正在确认…") : this.t("parse.confirm", "确认解析文本，下一步"))
+            )
+          )
+        )
+      );
+    }
+    renderContractField(field, index, busy, fieldCount) {
+      const key = field.id || `field_${index}`;
+      const expanded = this.state.expandedField === key;
+      const label = String(field.label || "").trim();
+      const type = field.type || "text";
+      return h("div", { className: "shx-field-row", key },
+        h("div", { className: "shx-field-row-main" },
+          h("label", { className: "shx-required-toggle", title: this.t("contract.requiredShort", "必填") },
+            h("input", { type: "checkbox", checked: Boolean(field.required), disabled: busy, onChange: (event) => this.updateField(index, { required: event.target.checked }) }),
+            this.t("contract.requiredShort", "必填")
+          ),
+          h("span", { className: `shx-field-row-label${label ? "" : " empty"}`, title: field.description || label }, label || "未命名字段"),
+          h("span", { className: "shx-type-pill" }, exTypeLabel(type)),
+          h("button", { type: "button", className: "shx-row-btn", "aria-expanded": expanded, disabled: busy, onClick: () => this.setState({ expandedField: expanded ? null : key }) }, expanded ? this.t("contract.collapse", "收起") : this.t("contract.details", "详情")),
+          h("button", { type: "button", className: "shx-row-btn danger", title: this.t("contract.remove", "删除字段"), "aria-label": `${this.t("contract.remove", "删除字段")} ${label}`, disabled: busy || fieldCount <= 1, onClick: () => this.removeField(index) }, h(Icon, { name: "trash", size: 13 }))
+        ),
+        expanded ? h("div", { className: "shx-field-details" },
+          h("div", { className: "shx-field" },
+            h("label", null, this.t("contract.fieldName", "名称")),
+            h("input", { className: "sh-input", value: field.label || "", disabled: busy, placeholder: "例如：主要发现", onChange: (event) => this.updateField(index, { label: event.target.value }) })
+          ),
+          h("div", { className: "shx-field" },
+            h("label", null, this.t("contract.fieldType", "类型")),
+            h("select", { className: "sh-select", value: type, disabled: busy, onChange: (event) => {
+              const nextType = event.target.value;
+              const patch = { type: nextType };
+              if (nextType === "enum" && (!Array.isArray(field.options) || field.options.length === 0)) patch.options = ["选项一", "选项二"];
+              if (nextType !== "number") patch.unit = "";
+              this.updateField(index, patch);
+            } },
+              EXTRACT_FIELD_TYPES.map((value) => h("option", { key: value, value }, exTypeLabel(value)))
+            )
+          ),
+          type === "number" ? h("div", { className: "shx-field" },
+            h("label", null, this.t("contract.fieldUnit", "单位")),
+            h("input", { className: "sh-input", value: field.unit || "", disabled: busy, maxLength: 30, placeholder: "% / 亿元", onChange: (event) => this.updateField(index, { unit: event.target.value }) })
+          ) : type === "enum" ? h("div", { className: "shx-field" },
+            h("label", null, this.t("contract.fieldOptions", "枚举值")),
+            h("input", { className: "sh-input", value: (field.options || []).join("、"), disabled: busy, placeholder: "用顿号或逗号分隔", onChange: (event) => this.updateField(index, { options: event.target.value.split(/[、,，\n]+/).map((item) => item.trim()).filter(Boolean) }) })
+          ) : null,
+          h("div", { className: "shx-field" },
+            h("label", null, this.t("contract.fieldDescription", "说明（可选）")),
+            h("input", { className: "sh-input", value: field.description || "", disabled: busy, maxLength: 300, onChange: (event) => this.updateField(index, { description: event.target.value }) })
+          )
+        ) : null
+      );
+    }
+    renderContract() {
+      const project = this.projectState;
+      const contract = project.contract || {};
+      const fields = Array.isArray(contract.fields) ? contract.fields : [];
+      const busy = this.isBusy();
+      const templates = this.state.templates || EXTRACT_FALLBACK_TEMPLATES;
+      const currentTemplate = extractTemplateById(contract.template_id || project.selectedTemplate || "paper_brief", templates);
+      const problem = this.contractProblem(contract);
+      const granularity = contract.granularity || "document";
+      const outputFormat = contract.output_format || "records";
+      const advancedSummary = `${this.t(`contract.granularity.${granularity}`, granularity)} · ${this.t(`contract.output.${outputFormat}`, outputFormat)}${String(contract.supplement || "").trim() ? " · " + this.t("contract.supplement", "补充要求（可选）") : ""}`;
+      const step = (number, label) => h("div", { className: "shx-panel-title" }, h("span", { className: "shx-stepnum" }, String(number)), label);
+      return h("div", { className: "sh-content" },
+        h("div", { className: "sh-page-head" },
+          h("div", null,
+            h("span", { className: "sh-eyebrow" }, this.t("contract.eyebrow", "STEP 02 · 字段契约")),
+            h("h1", null, this.t("contract.setupTitle", "设置提取内容")),
+            h("p", null, this.t("contract.setupBody", "选一个模板，确认提取目标，就可以开始；字段细节和高级选项按需展开。"))
+          ),
+          h("div", { className: "sh-head-actions" },
+            h("button", { type: "button", className: "sh-btn ghost", onClick: () => this.goView("preview"), disabled: busy }, h(Icon, { name: "arrowLeft", size: 15 }), this.t("contract.back", "返回解析预览"))
+          )
+        ),
+        h("div", { className: "shx-setup" },
+          h("div", { className: "shx-docstrip" },
+            h(Icon, { name: "file", size: 14 }),
+            h("span", null, "已确认原文"),
+            h("strong", null, project.document?.name || "未命名文档"),
+            h("span", null, `· ${project.document?.stats?.characters || 0} 字 · ${project.document?.stats?.blocks || 0} 块`)
+          ),
+          this.state.error ? h("div", { className: "shx-alert error", role: "alert" }, h(Icon, { name: "alert", size: 16 }), h("span", null, this.state.error)) : null,
+          h("section", { className: "shx-panel", "aria-label": this.t("contract.templateShort", "选择模板") },
+            step(1, this.t("contract.templateShort", "选择模板")),
+            h("div", { className: "shx-panel-note", style: { marginTop: 6 } }, this.t("contract.templateHint", "模板只决定初始字段，下面可以随时调整。")),
+            h("div", { className: "shx-template-grid", role: "radiogroup", "aria-label": this.t("contract.template", "模板") },
+              templates.map((template) => {
+                const tag = EXTRACT_TEMPLATE_TAGS[template.id] || [template.description || "", template.description || ""];
+                return h("button", {
+                  key: template.id, type: "button", role: "radio", "aria-checked": template.id === currentTemplate.id,
+                  className: `shx-template-option${template.id === currentTemplate.id ? " active" : ""}`, disabled: busy,
+                  onClick: () => this.applyTemplate(template.id)
+                }, h("strong", null, template.label), h("span", null, this.t(`contract.templateTag.${template.id}`, tag[0])));
+              })
+            )
+          ),
+          h("section", { className: "shx-panel", "aria-label": this.t("contract.goalShort", "提取目标") },
+            step(2, this.t("contract.goalShort", "提取目标")),
+            h("textarea", { className: "sh-textarea shx-textarea shx-goal", style: { marginTop: 9 }, value: contract.goal || "", placeholder: this.t("contract.goalPlaceholder", "例如：从论文中抽取研究问题、方法、数据与主要结论，供人工核对。"), disabled: busy, maxLength: 300, "aria-label": this.t("contract.goal", "提取目标（必填）"), onChange: (event) => this.updateContract({ goal: event.target.value }) }),
+            !String(contract.goal || "").trim() ? h("div", { className: "shx-inline-error", role: "status" }, this.t("contract.goalRequired", "请先明确提取目标；无明确目标不生成。")) : null
+          ),
+          h("section", { className: "shx-panel", "aria-label": this.t("contract.fieldsShort", "提取字段") },
+            h("div", { className: "shx-panel-head", style: { marginBottom: 4 } },
+              h("div", { className: "shx-panel-title" }, h("span", { className: "shx-stepnum" }, "3"), this.t("contract.fieldsShort", "提取字段"), h("span", { className: "shx-chip" }, String(fields.length))),
+              h("button", { type: "button", className: "sh-btn small", onClick: () => this.addField(), disabled: busy }, h(Icon, { name: "plus", size: 13 }), this.t("contract.add", "添加字段"))
+            ),
+            h("div", { className: "shx-panel-note" }, this.t("contract.fieldsHint", "勾选“必填”；需要修改时再点“详情”。")),
+            h("div", { className: "shx-field-list" }, fields.map((field, index) => this.renderContractField(field, index, busy, fields.length)))
+          ),
+          h("section", { className: "shx-panel" },
+            h("button", { type: "button", className: `shx-advanced-toggle${this.state.showAdvanced ? " open" : ""}`, "aria-expanded": Boolean(this.state.showAdvanced), onClick: () => this.setState({ showAdvanced: !this.state.showAdvanced }) },
+              h(Icon, { name: "wrench", size: 14 }),
+              h("strong", null, this.t("contract.advanced", "高级选项")),
+              h("span", { className: "shx-advanced-summary" }, advancedSummary),
+              h(Icon, { name: "chevronDown", size: 14, className: "shx-advanced-arrow" })
+            ),
+            this.state.showAdvanced ? h("div", { className: "shx-advanced-body" },
+              h("div", { className: "sh-grid-2" },
+                h("div", { className: "shx-field" },
+                  h("label", { htmlFor: "shx-granularity" }, this.t("contract.granularity", "条目粒度")),
+                  h("select", { id: "shx-granularity", className: "sh-select", value: granularity, disabled: busy, onChange: (event) => this.updateContract({ granularity: event.target.value }) },
+                    EXTRACT_GRANULARITIES.map((value) => h("option", { key: value, value }, this.t(`contract.granularity.${value}`, value)))
+                  )
+                ),
+                h("div", { className: "shx-field" },
+                  h("label", { htmlFor: "shx-format" }, this.t("contract.output", "输出格式")),
+                  h("select", { id: "shx-format", className: "sh-select", value: outputFormat, disabled: busy, onChange: (event) => this.updateContract({ output_format: event.target.value }) },
+                    EXTRACT_OUTPUT_FORMATS.map((value) => h("option", { key: value, value }, this.t(`contract.output.${value}`, value)))
+                  )
+                )
+              ),
+              h("div", { className: "shx-field" },
+                h("label", { htmlFor: "shx-supplement" }, this.t("contract.supplement", "补充要求（可选）")),
+                h("textarea", { id: "shx-supplement", className: "sh-textarea shx-textarea", style: { minHeight: 78 }, value: contract.supplement || "", placeholder: this.t("contract.supplementPlaceholder", "只能进一步限定提取（例如“只关注 2024 年之后的数据，不要概括”）；不得要求编造或放宽原文依据。"), disabled: busy, maxLength: 500, onChange: (event) => this.updateContract({ supplement: event.target.value }) })
+              )
+            ) : null
+          ),
+          h("div", { className: "shx-runbar" },
+            h("div", { className: `shx-runbar-status ${problem ? "blocked" : "ready"}` },
+              h(Icon, { name: problem ? "alert" : "check", size: 15 }),
+              h("span", null, problem || `${this.t("contract.ready", "原文已确认，准备就绪")} · ${fields.filter((field) => field.required).length} 个必填字段`)
+            ),
+            h("button", { type: "button", className: "sh-btn primary", onClick: () => this.handleRun(false), disabled: busy || Boolean(problem) || !this.currentModel() },
+              this.state.busy === "extract" ? h(Icon, { name: "refresh", size: 15, className: "sh-spin" }) : h(Icon, { name: "sparkles", size: 15 }),
+              this.state.busy === "extract" ? this.t("contract.running", "正在分块提取与比对…") : this.t("contract.startShort", "开始提取")
+            )
+          )
+        )
+      );
+    }
+    statusChip(field) {
+      const status = field.status || "not_mentioned";
+      const partial = status === "found" && field.citation_status === "partial";
+      const label = partial ? this.t("result.status.partial", "已核实（含待核实来源）") : this.t(`result.status.${status}`, status);
+      const tone = status === "found" && field.citation_status === "verified" ? "ok" : status === "not_mentioned" ? "" : status === "conflict" || partial ? "warn" : "err";
+      return h("span", { className: `shx-chip ${tone}` }, label);
+    }
+    renderField(record, field) {
+      const busy = this.isBusy();
+      const editing = this.state.editing?.recordId === record.record_id && this.state.editing?.fieldId === field.id;
+      const candidates = Array.isArray(field.candidates) ? field.candidates : [];
+      const sources = Array.isArray(field.sources) && field.sources.length ? field.sources : field.source_quote ? [{ value: field.value, source_quote: field.source_quote, source_location: field.source_location, citation_status: field.citation_status }] : [];
+      return h("div", { className: "shx-xfield", key: field.id },
+        h("div", { className: "shx-xfield-head" },
+          h("span", { className: "shx-xfield-label" }, field.label),
+          h("span", { className: "shx-chip" }, field.required ? this.t("contract.required", "必填") : this.t("contract.optional", "可选")),
+          this.statusChip(field),
+          h("span", { className: "shx-xfield-actions" },
+            editing ? null : h("button", { type: "button", className: "sh-btn small ghost", disabled: busy, onClick: () => this.startEdit(record, field) }, h(Icon, { name: "file", size: 12 }), this.t("result.edit", "编辑")),
+            editing ? null : field.status !== "not_mentioned" ? h("button", { type: "button", className: "sh-btn small ghost", disabled: busy, onClick: () => this.markNotMentioned(record.record_id, field.id) }, this.t("result.markMissing", "设为未提及")) : null
+          )
+        ),
+        editing ? h("div", null,
+          h("div", { className: "shx-field" },
+            h("label", null, this.t("result.value", "字段值")),
+            h("textarea", { className: "sh-textarea shx-textarea", value: this.state.editValue, disabled: busy, onChange: (event) => this.setState({ editValue: event.target.value }) })
+          ),
+          field.type === "list" ? h("div", { className: "sh-hint" }, this.t("result.listHint", "列表字段每行一个值")) : null,
+          h("div", { className: "shx-field", style: { marginTop: 8 } },
+            h("label", null, this.t("result.quote", "原文引用 source_quote")),
+            h("textarea", { className: "sh-textarea shx-textarea", value: this.state.editQuote, disabled: busy, onChange: (event) => this.setState({ editQuote: event.target.value }) })
+          ),
+          h("div", { className: "sh-hint", style: { marginTop: 6 } }, "保存后程序会回到已确认原文逐字比对引用；找不到就标为“依据待核实”并阻止导出。"),
+          h("div", { className: "sh-actionbar" },
+            h("button", { type: "button", className: "sh-btn small", onClick: () => this.cancelEdit(), disabled: busy }, this.t("result.cancel", "取消")),
+            h("button", { type: "button", className: "sh-btn small primary", onClick: () => this.saveEdit(record.record_id, field.id), disabled: busy }, this.t("result.save", "保存并重新校验"))
+          )
+        ) : field.status === "not_mentioned" ? h("div", { className: "shx-xvalue missing" }, "原文没有写明这个字段；结果保留为 not_mentioned，不推断补写。") : field.status === "conflict" ? h("div", null,
+          h("div", { className: "shx-xvalue" }, "同一字段存在多个不同值，程序没有自动覆盖。请核对以下来源，并编辑或采用其中一个候选。"),
+          candidates.map((candidate, index) => {
+            const candidateSources = Array.isArray(candidate.sources) && candidate.sources.length ? candidate.sources : [candidate];
+            const primarySource = candidateSources[0] || candidate;
+            const partial = candidate.citation_status === "partial";
+            const tone = candidate.citation_status === "verified" ? "ok" : partial ? "warn" : "err";
+            const statusLabel = candidate.citation_status === "verified" ? "引用已核实" : partial ? "含待核实来源" : "依据待核实";
+            return h("div", { className: "shx-candidate", key: index },
+              h("div", { className: "shx-xfield-head" },
+                h("span", { className: "shx-xfield-label" }, `候选 ${index + 1}`),
+                h("span", { className: `shx-chip ${tone}` }, statusLabel),
+                h("span", { className: "shx-chip" }, `${candidateSources.length} 条一致来源`),
+                h("span", { className: "shx-xfield-actions" }, h("button", { type: "button", className: "sh-btn small ghost", disabled: busy, onClick: () => this.useCandidate(record.record_id, field.id, candidate) }, "采用此候选"))
+              ),
+              h("div", { className: "shx-xvalue" }, exValueText(field, candidate.value)),
+              h("div", { className: "shx-quote" }, `“${primarySource.source_quote || candidate.source_quote || "—"}”`),
+              h("div", { className: "shx-location" }, `${this.t("result.location", "位置")}：${exLocationText(primarySource.source_location || candidate.source_location)}`),
+              candidateSources.length > 1 ? h("details", { className: "shx-more-sources" },
+                h("summary", null, `查看其余 ${candidateSources.length - 1} 条相同值的来源`),
+                candidateSources.slice(1).map((source, sourceIndex) => h("div", { key: sourceIndex },
+                  h("div", { className: "shx-quote" }, `“${source.source_quote || "—"}”`),
+                  h("div", { className: "shx-location" }, `${this.t("result.location", "位置")}：${exLocationText(source.source_location)} · ${source.citation_status === "verified" ? "已程序比对" : "待核实"}`)
+                ))
+              ) : null
+            );
+          })
+        ) : h("div", null,
+          h("div", { className: `shx-xvalue${field.status === "invalid" ? " missing" : ""}` }, exValueText(field, field.value)),
+          field.status === "unverified" ? h("div", { className: "shx-alert error" }, h(Icon, { name: "alert", size: 14 }), h("span", null, this.t("result.unverifiedQuote", "模型给出的引用在原文中找不到完全一致的文本；必须修正引用或设为未提及。"))) : null,
+          sources.length ? sources.map((source, index) => h("div", { key: index },
+            h("div", { className: "shx-quote" }, `${sources.length > 1 ? `依据 ${index + 1}` : this.t("result.evidence", "原文依据")}：“${source.source_quote || "—"}”`),
+            h("div", { className: "shx-location" }, `${this.t("result.location", "位置")}：${exLocationText(source.source_location)} · ${source.citation_status === "verified" ? "已程序比对" : "待核实"}`)
+          )) : h("div", { className: "shx-location" }, "没有留下引用；请编辑或设为未提及。")
+        )
+      );
+    }
+    renderRecords(draft) {
+      const busy = this.isBusy();
+      const records = Array.isArray(draft.records) ? draft.records : [];
+      if (records.length === 0) return h("div", { className: "shx-alert warn" }, h(Icon, { name: "alert", size: 15 }), h("span", null, this.t("result.noRecords", "没有生成任何记录。请返回调整字段契约后重试。")));
+      return h("div", null,
+        records.length > 1 ? h("div", { className: "shx-alert" },
+          h(Icon, { name: "info", size: 15 }),
+          h("div", { style: { flex: 1 } },
+            h("div", null, `已选 ${this.state.selectedRecords.length} 条 · ${this.t("result.mergeHint", "合并后保留两组依据；同一字段值不同会标为“待核实”，不会自动覆盖。")}`),
+            this.state.selectedRecords.length ? h("div", { style: { marginTop: 6 } }, h("button", { type: "button", className: "sh-btn small", disabled: busy || this.state.selectedRecords.length < 2, onClick: () => this.mergeSelected() }, h(Icon, { name: "copy", size: 13 }), this.t("result.merge", "合并选中条目"))) : null
+          )
+        ) : null,
+        records.map((record, index) => h("div", { className: "shx-record", key: record.record_id || index },
+          h("div", { className: "shx-record-head" },
+            h("div", { className: "shx-record-title" },
+              records.length > 1 ? h("input", { type: "checkbox", checked: this.state.selectedRecords.includes(record.record_id), disabled: busy, "aria-label": this.t("result.select", "选择合并"), onChange: () => this.toggleSelected(record.record_id) }) : null,
+              h("span", null, `${this.t("result.record", "记录")} ${index + 1} · ${record.label || record.record_key || "未命名记录"}`)
+            ),
+            h("button", { type: "button", className: "sh-btn small ghost", disabled: busy || records.length <= 1, onClick: () => this.deleteRecord(record.record_id), title: this.t("result.delete", "删除记录") }, h(Icon, { name: "trash", size: 13 }), this.t("result.delete", "删除记录"))
+          ),
+          (draft.contract?.fields || []).map((fieldDef) => this.renderField(record, record.fields?.[fieldDef.id] || { ...fieldDef, status: "not_mentioned", value: null, source_quote: null, source_location: null, citation_status: "not_applicable", sources: [] }))
+        ))
+      );
+    }
+    renderMatrix(draft) {
+      if (draft.contract?.output_format !== "matrix") return null;
+      const fields = draft.contract?.fields || [];
+      const records = draft.records || [];
+      if (!records.length) return null;
+      return h("div", { className: "shx-matrix", style: { marginBottom: 14 } },
+        h("table", null,
+          h("thead", null, h("tr", null, h("th", null, this.t("result.field", "字段")), records.map((record, index) => h("th", { key: record.record_id || index }, `${this.t("result.record", "记录")} ${index + 1} · ${record.label || record.record_key}`)))),
+          h("tbody", null, fields.map((field) => h("tr", { key: field.id },
+            h("th", null, field.label),
+            records.map((record) => {
+              const item = record.fields?.[field.id] || { status: "not_mentioned" };
+              const evidence = item.status === "found" || item.status === "unverified" ? (item.sources?.[0]?.source_quote || item.source_quote) : item.status === "conflict" ? (item.candidates || []).map((candidate) => candidate.value).join(" / ") : "";
+              return h("td", { key: record.record_id },
+                h("div", null, exValueText(field, item.value)),
+                h("div", { style: { margin: "4px 0" } }, this.statusChip(item)),
+                evidence ? h("div", { className: "shx-location" }, `“${evidence}”`) : null
+              );
+            })
+          )))
+        )
+      );
+    }
+    renderReview(draft) {
+      const issues = Array.isArray(draft.issues) ? draft.issues : [];
+      const errors = issues.filter((item) => item.severity === "error");
+      const warnings = issues.filter((item) => item.severity !== "error");
+      const confirmed = draft.human_confirmed === true;
+      const passed = draft.review?.passed === true;
+      const className = `shx-alert shx-review ${passed && confirmed ? "ok" : passed ? "warn" : "error"}`;
+      const title = !passed ? this.t("result.reviewFailed", "复核未通过，暂不可导出：{n} 个阻断问题。").replace("{n}", String(draft.review?.errors || errors.length)) : confirmed ? this.t("result.confirmed", "已人工确认，可以导出。") : this.t("result.reviewPassed", "程序校验通过，可以人工确认。");
+      return h("div", { className }, h(Icon, { name: passed && confirmed ? "check" : "alert", size: 16 }),
+        h("div", { style: { flex: 1 } },
+          h("strong", null, title),
+          h("div", { style: { marginTop: 3 } }, confirmed ? "当前结果已确认。" : this.t("result.needsConfirm", "请逐条核对；修改任何字段后都需要重新确认。")),
+          errors.length ? h("div", null, h("strong", { style: { display: "block", marginTop: 8 } }, `${this.t("result.errors", "阻断问题")}（${errors.length}）`), h("ul", null, errors.map((item, index) => h("li", { key: index }, `${item.record_label ? item.record_label + " · " : ""}${item.message}`)))) : null,
+          warnings.length ? h("div", null, h("strong", { style: { display: "block", marginTop: 8 } }, `${this.t("result.warnings", "提醒")}（${warnings.length}）`), h("ul", null, warnings.map((item, index) => h("li", { key: index }, `${item.record_label ? item.record_label + " · " : ""}${item.message}`)))) : null,
+          !errors.length && !warnings.length ? h("div", null, this.t("result.none", "没有校验问题。")) : null
+        )
+      );
+    }
+    renderSavedBox() {
+      const info = this.projectState.exportInfo;
+      if (!info) return null;
+      return h("div", { className: "sh-saved-box" },
+        h("div", null,
+          h("div", { className: "sh-saved-title" }, h(Icon, { name: "check", size: 15 }), `PDF 已保存 · 共 ${info.pages || 0} 页`),
+          h("div", { className: "sh-saved-path" }, this.t("result.savedDir", "保存位置：{path}").replace("{path}", info.path || ""))
+        ),
+        h("div", { className: "sh-head-actions" },
+          h("button", { type: "button", className: "sh-btn small", onClick: () => this.handleRevealExport() }, h(Icon, { name: "folder", size: 14 }), this.t("result.openFolder", "打开所在文件夹")),
+          h("button", { type: "button", className: "sh-btn small", onClick: () => this.handleDownloadExport() }, h(Icon, { name: "download", size: 14 }), this.t("result.downloadPdf", "下载 PDF"))
+        )
+      );
+    }
+    renderResult() {
+      const project = this.projectState;
+      const draft = project.draft || {};
+      const contract = draft.contract || project.contract || {};
+      const busy = this.isBusy();
+      const confirmed = draft.human_confirmed === true;
+      const passed = draft.review?.passed === true;
+      const canExport = passed && confirmed && !busy;
+      const stats = draft.review?.stats || {};
+      const citations = draft.review?.citations || {};
+      const pendingCount = (stats.conflict || 0) + (stats.unverified || 0) + (stats.invalid || 0);
+      const computed = Array.isArray(draft.computed) ? draft.computed : [];
+      const missing = Array.isArray(draft.not_mentioned) ? draft.not_mentioned : [];
+      const meta = draft.meta || project.meta || {};
+      return h("div", { className: "sh-report" },
+        h("div", { className: "sh-report-head" },
+          h("div", null,
+            h("span", { className: "sh-eyebrow" }, this.t("result.eyebrow", "STEP 03 · 人工核对")),
+            h("h1", null, this.t("result.title", "提取结果")),
+            h("p", null, this.t("result.goal", "提取目标：{goal}").replace("{goal}", contract.goal || "—"))
+          ),
+          h("div", { className: "sh-report-actions" },
+            h("button", { type: "button", className: "sh-btn", onClick: () => this.goView("contract"), disabled: busy }, h(Icon, { name: "arrowLeft", size: 15 }), this.t("result.backContract", "返回调整目标")),
+            h("button", { type: "button", className: "sh-btn", onClick: () => this.handleRevalidate(), disabled: busy }, this.state.busy === "review" ? h(Icon, { name: "refresh", size: 15, className: "sh-spin" }) : h(Icon, { name: "refresh", size: 15 }), this.t("result.revalidate", "重新校验")),
+            h("button", { type: "button", className: "sh-btn", onClick: () => this.handleExportJson(), disabled: !canExport }, this.state.busy === "json" ? h(Icon, { name: "refresh", size: 15, className: "sh-spin" }) : h(Icon, { name: "download", size: 15 }), this.t("result.exportJson", "导出 JSON")),
+            h("button", { type: "button", className: "sh-btn primary", onClick: () => this.handleExportPdf(), disabled: !canExport }, this.state.pdfBusy ? h(Icon, { name: "refresh", size: 15, className: "sh-spin" }) : h(Icon, { name: "download", size: 15 }), this.state.pdfBusy ? this.t("result.exporting", "正在排版 PDF…") : this.t("result.exportPdf", "保存 PDF"))
+          )
+        ),
+        this.renderSavedBox(),
+        h("div", { className: "shx-chips", style: { marginBottom: 8 } },
+          h("span", { className: "shx-chip brand" }, `文档：${project.document?.name || "未命名文档"}`),
+          h("span", { className: "shx-chip" }, `模型：${meta.provider ? this.modelDisplayName(meta.provider, meta.model) : "未记录"}`),
+          h("span", { className: "shx-chip" }, `${meta.chunks || 0} 个分块 · ${meta.calls || 0} 次模型调用`),
+          h("span", { className: "shx-chip" }, this.t("result.citationRate", "引用可验证率 {rate}").replace("{rate}", `${Math.round((citations.rate ?? 0) * 100)}%（${citations.verified || 0}/${citations.total || 0}）`)),
+          h("span", { className: "shx-chip" }, contract.granularity === "section" ? "按章节" : contract.granularity === "item" ? "按条目" : "整篇一条"),
+          h("span", { className: "shx-chip" }, contract.output_format === "matrix" ? "字段对照表" : "条目卡片")
+        ),
+        h("div", { className: "shx-alert warn" }, h(Icon, { name: "alert", size: 16 }), h("div", null, h("strong", null, this.t("result.target", "AI 提取，需人工核对")), h("div", null, "结果只来自已确认的解析文本；程序比对引用是否逐字存在、字段类型和单位格式，但不判断引用是否在语义上充分支持字段值。"))),
+        this.state.error ? h("div", { className: "shx-alert error", role: "alert" }, h(Icon, { name: "alert", size: 16 }), h("span", null, this.state.error)) : null,
+        this.renderReview(draft),
+        h("div", { className: "shx-summary-grid" },
+          h("div", { className: "shx-summary" }, h("strong", null, `${draft.records?.length || 0}`), h("span", null, "提取条目")),
+          h("div", { className: "shx-summary" }, h("strong", null, `${stats.found || 0}`), h("span", null, "已核实字段")),
+          h("div", { className: "shx-summary" }, h("strong", null, `${stats.not_mentioned || 0}`), h("span", null, "原文未提及")),
+          h("div", { className: "shx-summary" }, h("strong", null, `${pendingCount}`), h("span", null, "冲突 / 待核实 / 无效"))
+        ),
+        computed.length ? h("section", { className: "sh-section" },
+          h("div", { className: "sh-section-head" }, h("span", { className: "sh-section-icon" }, h(Icon, { name: "formula", size: 16 })), h("span", { className: "sh-section-title" }, this.t("result.computed", "程序计算"))),
+          computed.map((item) => h("div", { className: "shx-alert", key: item.field_id },
+            h(Icon, { name: "check", size: 15 }),
+            h("span", null, `${item.label}：共 ${item.count} 条 · 合计 ${item.sum}${item.unit ? " " + item.unit : ""} · 平均 ${item.average}${item.unit ? " " + item.unit : ""} · 最小 ${item.min} · 最大 ${item.max}`)
+          )),
+          h("div", { className: "sh-hint" }, this.t("result.computedNote", "仅使用已核实（found）的数值条目；未提及、冲突、未核实项不参与。"))
+        ) : null,
+        h("section", { className: "sh-section" },
+          h("div", { className: "sh-section-head" },
+            h("span", { className: "sh-section-icon" }, h(Icon, { name: "list", size: 16 })),
+            h("span", { className: "sh-section-title" }, this.t("result.records", "提取条目")),
+            h("span", { className: "sh-section-badge" }, h(Badge, { tone: "brand" }, draft.records?.length || 0))
+          ),
+          this.renderMatrix(draft),
+          this.renderRecords(draft)
+        ),
+        missing.length ? h("section", { className: "sh-section" },
+          h("div", { className: "sh-section-head" }, h("span", { className: "sh-section-icon" }, h(Icon, { name: "alert", size: 16 })), h("span", { className: "sh-section-title" }, this.t("result.notMentionedSummary", "原文未提及项"))),
+          h("ul", { className: "sh-list" }, missing.map((item, index) => h("li", { key: index }, `${item.record_label} · ${item.label}（not_mentioned）`)))
+        ) : null,
+        h("section", { className: "sh-section" },
+          h("div", { className: "sh-section-head" }, h("span", { className: "sh-section-icon" }, h(Icon, { name: "refresh", size: 16 })), h("span", { className: "sh-section-title" }, this.t("result.rerunTitle", "补充要求后重新提取"))),
+          h("div", { className: "sh-hint" }, this.t("result.rerunHint", "补充要求只能进一步限定目标；重跑会替换当前结果并清除人工确认，请先导出需要保留的内容。")),
+          h("textarea", { className: "sh-textarea shx-textarea", value: this.state.supplement, disabled: busy, maxLength: 500, placeholder: "例如：只抽取 2024 年之后的数据；主要发现只保留与成绩有关的两条。", onChange: (event) => this.setState({ supplement: event.target.value }) }),
+          h("div", { className: "sh-actionbar" },
+            h("span", { className: "sh-hint" }, "重跑仍使用同一文档、同一字段契约；补充要求会随契约发送给模型，但不得放宽原文依据规则。"),
+            h("button", { type: "button", className: "sh-btn", disabled: busy, onClick: () => this.handleRun(true) }, this.state.busy === "extract" ? h(Icon, { name: "refresh", size: 15, className: "sh-spin" }) : h(Icon, { name: "sparkles", size: 15 }), this.t("result.rerun", "补充要求并重跑"))
+          )
+        ),
+        h("div", { className: "sh-report-footer" },
+          h("div", { className: "sh-footer-row" },
+            h("button", { type: "button", className: "sh-btn primary", disabled: busy || !passed || confirmed, onClick: () => this.confirmResult() }, h(Icon, { name: "check", size: 15 }), confirmed ? this.t("result.confirmed", "已人工确认，可以导出。") : this.t("result.confirm", "确认结果可导出")),
+            h("button", { type: "button", className: "sh-btn", onClick: () => this.handleExportJson(), disabled: !canExport }, h(Icon, { name: "download", size: 15 }), this.t("result.exportJson", "导出 JSON")),
+            h("button", { type: "button", className: "sh-btn", onClick: () => this.handleExportPdf(), disabled: !canExport }, h(Icon, { name: "download", size: 15 }), this.t("result.exportPdf", "保存 PDF"))
+          ),
+          h("div", { style: { marginTop: 12 } }, "AI 提取，需人工核对。原文没有写明的内容以 not_mentioned 保留；冲突项保留多来源且不会自动覆盖。"),
+          h("div", null, this.t("result.version", "文本信息提取 · 学习助手 v{version}").replace("{version}", EXTRACT_VERSION), " · DSH")
+        )
+      );
+    }
+    render() {
+      const project = this.projectState;
+      let body;
+      if (project.view === "preview" && project.document) body = this.renderPreview();
+      else if (project.view === "contract" && project.document) body = this.renderContract();
+      else if (project.view === "result" && project.draft) body = this.renderResult();
+      else body = this.renderHome();
+      const toastTone = this.state.toast?.tone || "info";
+      const homeDrop = project.view === "home";
+      return h("div", {
+        className: "sh-page",
+        ...(homeDrop ? { onDragOver: (event) => this.homeDragOver(event), onDragLeave: (event) => this.homeDragLeave(event), onDrop: (event) => this.handleDrop(event) } : {})
+      },
+        h("style", null, CSS + NOTES_CSS + EXTRACT_CSS),
+        this.renderHeader(),
+        h("input", { ref: this.fileInput, className: "sh-hidden", type: "file", accept: ".txt,.md,.markdown,.docx,.pdf,.png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp,application/pdf,text/plain,text/markdown", tabIndex: -1, onChange: (event) => this.handleFileInput(event) }),
+        h("div", { className: "sh-main-scroll", ref: this.scrollRef }, body),
+        this.state.toast ? h("div", { className: `sh-toast ${toastTone}`, role: "status", "aria-live": "polite" },
+          h(Icon, { name: toastTone === "error" || toastTone === "warn" ? "alert" : toastTone === "success" ? "check" : "info", size: 16 }),
+          h("span", null, this.state.toast.message)
+        ) : null,
+        homeDrop && this.state.dragOver ? this.renderDropOverlay("松开以解析这个文件", "TXT / MD / DOCX / PDF / PNG / JPG / WebP") : null
+      );
+    }
+  };
+  function ExtractRoot(props) {
+    return h(ExtractErrorBoundary, null, h(ExtractPage, { ...props }));
+  }
   // ---- One sidebar entry, several modules ---------------------------------
   var STUDY_MODULE_KEY = "dsh.study-helper.active-module.v1";
   function loadStudyModule() {
     try {
-      return window.localStorage.getItem(STUDY_MODULE_KEY) === "notes" ? "notes" : "questions";
+      const saved = window.localStorage.getItem(STUDY_MODULE_KEY);
+      return ["questions", "notes", "extract"].includes(saved) ? saved : "questions";
     } catch {
       return "questions";
     }
@@ -5149,13 +6865,21 @@ ${recognized}`;
           type: "button", role: "tab", "aria-selected": module === "notes",
           className: `sh-module-tab${module === "notes" ? " active" : ""}`,
           onClick: () => this.switchModule("notes")
-        }, this.label("modules.notes", "课堂总结"))
+        }, this.label("modules.notes", "板书知识点")),
+        h("button", {
+          type: "button", role: "tab", "aria-selected": module === "extract",
+          className: `sh-module-tab${module === "extract" ? " active" : ""}`,
+          onClick: () => this.switchModule("extract")
+        }, this.label("modules.extract", "文本信息提取"))
       );
     }
     render() {
       const tabs = () => this.renderTabs();
       if (this.state.module === "notes") {
-        return h(NotesRoot, { ...this.props, t: this.props.notesT || this.props.t, moduleTabs: tabs });
+        return h(NotesRoot, { ...this.props, t: this.props.notesT || this.props.t, moduleTabs: tabs, onOpenExtract: () => this.switchModule("extract") });
+      }
+      if (this.state.module === "extract") {
+        return h(ExtractRoot, { ...this.props, t: this.props.extractT || this.props.t, moduleTabs: tabs });
       }
       return h(StudyRoot, { ...this.props, moduleTabs: tabs });
     }
@@ -5172,8 +6896,10 @@ ${recognized}`;
   function apply(ctx) {
     ctx.effect(() => ctx.locale.register(NS, { zh: zhDict, en: enDict }), "study-helper: dictionaries");
     ctx.effect(() => ctx.locale.register(NOTES_NS, { zh: notesZhDict, en: notesEnDict }), "study-helper: notes dictionaries");
+    ctx.effect(() => ctx.locale.register(EXTRACT_NS, { zh: extractZhDict, en: extractEnDict }), "study-helper: extract dictionaries");
     const t = ctx.locale.bind(NS);
     const notesT = ctx.locale.bind(NOTES_NS);
+    const extractT = ctx.locale.bind(EXTRACT_NS);
     const label = () => {
       try {
         const value = t("nav");
@@ -5192,7 +6918,7 @@ ${recognized}`;
       name: "main",
       key: PANEL_ID,
       locale: NS
-    }, (props) => h(StudyUnifiedShell, { ...props, notesT })));
+    }, (props) => h(StudyUnifiedShell, { ...props, notesT, extractT })));
   }
   var inject = ["slots", "locale"];
   return __toCommonJS(client_exports);

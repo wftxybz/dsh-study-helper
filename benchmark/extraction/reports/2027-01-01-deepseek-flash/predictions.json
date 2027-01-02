@@ -1,0 +1,1181 @@
+{
+  "model": "deepseek-account/deepseek-flash (DeepSeek-V4.1-Flash)",
+  "reasoning": "extraction prompt preference low/minimal/off; low observed in earlier diagnostic run",
+  "generated_at": "2027-01-01T14:23:52.615Z",
+  "notes": [
+    "paper-01 raw draft had one unverifiable citation; it was corrected by a human only to pass the export gate. This file restores that raw unverified quote; field values and other citations are unchanged.",
+    "paper-02 and paper-03 are raw confirmed exports with no field edits."
+  ],
+  "predictions": [
+    {
+      "id": "paper-01",
+      "records": [
+        {
+          "record_id": "r1",
+          "record_key": "document",
+          "label": "论文摘要卡片",
+          "fields": {
+            "paper_title": {
+              "id": "paper_title",
+              "label": "论文标题",
+              "type": "text",
+              "required": true,
+              "value": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+              "source_quote": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+              "source_location": {
+                "block_id": "b1",
+                "page": null,
+                "paragraph": 1,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                  "source_quote": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                  "source_location": {
+                    "block_id": "b1",
+                    "page": null,
+                    "paragraph": 1,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "authors": {
+              "id": "authors",
+              "label": "作者",
+              "type": "list",
+              "required": false,
+              "value": [
+                "陈晨",
+                "李明"
+              ],
+              "source_quote": "作者：陈晨、李明",
+              "source_location": {
+                "block_id": "b2",
+                "page": null,
+                "paragraph": 2,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验"
+                ]
+              },
+              "sources": [
+                {
+                  "value": [
+                    "陈晨",
+                    "李明"
+                  ],
+                  "source_quote": "作者：陈晨、李明",
+                  "source_location": {
+                    "block_id": "b2",
+                    "page": null,
+                    "paragraph": 2,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "publication_date": {
+              "id": "publication_date",
+              "label": "发表日期",
+              "type": "date",
+              "required": true,
+              "value": "2025-03-18",
+              "source_quote": "发表日期：2025-03-18",
+              "source_location": {
+                "block_id": "b3",
+                "page": null,
+                "paragraph": 3,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "2025-03-18",
+                  "source_quote": "发表日期：2025-03-18",
+                  "source_location": {
+                    "block_id": "b3",
+                    "page": null,
+                    "paragraph": 3,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "research_question": {
+              "id": "research_question",
+              "label": "研究问题",
+              "type": "text",
+              "required": true,
+              "value": "本研究关注的问题是：生成式 AI 辅助反馈是否提升大学生的议论文写作成绩。",
+              "source_quote": "本研究关注的问题是：生成式 AI 辅助反馈是否提升大学生的议论文写作成绩。",
+              "source_location": {
+                "block_id": "b5",
+                "page": null,
+                "paragraph": 5,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 摘要",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "本研究关注的问题是：生成式 AI 辅助反馈是否提升大学生的议论文写作成绩。",
+                  "source_quote": "本研究关注的问题是：生成式 AI 辅助反馈是否提升大学生的议论文写作成绩。",
+                  "source_location": {
+                    "block_id": "b5",
+                    "page": null,
+                    "paragraph": 5,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 摘要",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "research_method": {
+              "id": "research_method",
+              "label": "研究方法",
+              "type": "text",
+              "required": true,
+              "value": "研究采用随机对照实验，将参与者随机分为实验组和对照组。",
+              "source_quote": "研究采用随机对照实验，将参与者随机分为实验组和对照组。",
+              "source_location": {
+                "block_id": "b5",
+                "page": null,
+                "paragraph": 5,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 摘要",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "研究采用随机对照实验，将参与者随机分为实验组和对照组。",
+                  "source_quote": "研究采用随机对照实验，将参与者随机分为实验组和对照组。",
+                  "source_location": {
+                    "block_id": "b5",
+                    "page": null,
+                    "paragraph": 5,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 摘要",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "sample_size": {
+              "id": "sample_size",
+              "label": "有效样本量",
+              "type": "number",
+              "required": true,
+              "value": 240,
+              "source_quote": "有效样本为 240 名大二学生（240 人），干预持续 8 周。",
+              "source_location": {
+                "block_id": "b5",
+                "page": null,
+                "paragraph": 5,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 摘要",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": 240,
+                  "source_quote": "有效样本为 240 名大二学生（240 人），干预持续 8 周。",
+                  "source_location": {
+                    "block_id": "b5",
+                    "page": null,
+                    "paragraph": 5,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 摘要",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "unverified"
+                }
+              ],
+              "status": "unverified",
+              "citation_status": "unverified"
+            },
+            "main_findings": {
+              "id": "main_findings",
+              "label": "主要发现",
+              "type": "list",
+              "required": true,
+              "value": [
+                "实验组写作成绩平均提高 6.5 分。",
+                "实验组反馈修改次数增加 2.1 次。"
+              ],
+              "source_quote": "实验组写作成绩平均提高 6.5 分。",
+              "source_location": {
+                "block_id": "b7",
+                "page": null,
+                "paragraph": 7,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 结果",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                  "结果"
+                ]
+              },
+              "sources": [
+                {
+                  "value": [
+                    "实验组写作成绩平均提高 6.5 分。",
+                    "实验组反馈修改次数增加 2.1 次。"
+                  ],
+                  "source_quote": "实验组写作成绩平均提高 6.5 分。",
+                  "source_location": {
+                    "block_id": "b7",
+                    "page": null,
+                    "paragraph": 7,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 结果",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "结果"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "实验组写作成绩平均提高 6.5 分。",
+                    "实验组反馈修改次数增加 2.1 次。"
+                  ],
+                  "source_quote": "实验组反馈修改次数增加 2.1 次。",
+                  "source_location": {
+                    "block_id": "b7",
+                    "page": null,
+                    "paragraph": 7,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 结果",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "结果"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "limitations": {
+              "id": "limitations",
+              "label": "研究局限",
+              "type": "list",
+              "required": false,
+              "value": [
+                "样本仅来自一所高校。",
+                "干预持续 8 周，尚不清楚长期效果。"
+              ],
+              "source_quote": "样本仅来自一所高校。干预持续 8 周，尚不清楚长期效果。",
+              "source_location": {
+                "block_id": "b9",
+                "page": null,
+                "paragraph": 9,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 局限",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                  "局限"
+                ]
+              },
+              "sources": [
+                {
+                  "value": [
+                    "样本仅来自一所高校。",
+                    "干预持续 8 周，尚不清楚长期效果。"
+                  ],
+                  "source_quote": "样本仅来自一所高校。干预持续 8 周，尚不清楚长期效果。",
+                  "source_location": {
+                    "block_id": "b9",
+                    "page": null,
+                    "paragraph": 9,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 局限",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "局限"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "样本仅来自一所高校。",
+                    "干预持续 8 周，尚不清楚长期效果。"
+                  ],
+                  "source_quote": "样本仅来自一所高校。",
+                  "source_location": {
+                    "block_id": "b9",
+                    "page": null,
+                    "paragraph": 9,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 局限",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "局限"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "样本仅来自一所高校。",
+                    "干预持续 8 周，尚不清楚长期效果。"
+                  ],
+                  "source_quote": "干预持续 8 周，尚不清楚长期效果。",
+                  "source_location": {
+                    "block_id": "b9",
+                    "page": null,
+                    "paragraph": 9,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 局限",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "局限"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "funding": {
+              "id": "funding",
+              "label": "资助信息",
+              "type": "text",
+              "required": false,
+              "value": "本研究未获得外部资助。",
+              "source_quote": "本研究未获得外部资助。",
+              "source_location": {
+                "block_id": "b11",
+                "page": null,
+                "paragraph": 11,
+                "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 资助",
+                "heading_path": [
+                  "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                  "资助"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "本研究未获得外部资助。",
+                  "source_quote": "本研究未获得外部资助。",
+                  "source_location": {
+                    "block_id": "b11",
+                    "page": null,
+                    "paragraph": 11,
+                    "section": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验 › 资助",
+                    "heading_path": [
+                      "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验",
+                      "资助"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "paper-02",
+      "records": [
+        {
+          "record_id": "r1",
+          "record_key": "document",
+          "label": "论文摘要信息卡片",
+          "fields": {
+            "paper_title": {
+              "id": "paper_title",
+              "label": "论文标题",
+              "type": "text",
+              "required": true,
+              "value": "项目式学习对中学生科学素养的影响",
+              "source_quote": "项目式学习对中学生科学素养的影响",
+              "source_location": {
+                "block_id": "b1",
+                "page": null,
+                "paragraph": 1,
+                "section": "项目式学习对中学生科学素养的影响",
+                "heading_path": [
+                  "项目式学习对中学生科学素养的影响"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "项目式学习对中学生科学素养的影响",
+                  "source_quote": "项目式学习对中学生科学素养的影响",
+                  "source_location": {
+                    "block_id": "b1",
+                    "page": null,
+                    "paragraph": 1,
+                    "section": "项目式学习对中学生科学素养的影响",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "authors": {
+              "id": "authors",
+              "label": "作者",
+              "type": "list",
+              "required": false,
+              "value": [
+                "王宁",
+                "赵雪"
+              ],
+              "source_quote": "王宁、赵雪",
+              "source_location": {
+                "block_id": "b2",
+                "page": null,
+                "paragraph": 2,
+                "section": "项目式学习对中学生科学素养的影响",
+                "heading_path": [
+                  "项目式学习对中学生科学素养的影响"
+                ]
+              },
+              "sources": [
+                {
+                  "value": [
+                    "王宁",
+                    "赵雪"
+                  ],
+                  "source_quote": "王宁、赵雪",
+                  "source_location": {
+                    "block_id": "b2",
+                    "page": null,
+                    "paragraph": 2,
+                    "section": "项目式学习对中学生科学素养的影响",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "王宁",
+                    "赵雪"
+                  ],
+                  "source_quote": "王宁",
+                  "source_location": {
+                    "block_id": "b2",
+                    "page": null,
+                    "paragraph": 2,
+                    "section": "项目式学习对中学生科学素养的影响",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "王宁",
+                    "赵雪"
+                  ],
+                  "source_quote": "赵雪",
+                  "source_location": {
+                    "block_id": "b2",
+                    "page": null,
+                    "paragraph": 2,
+                    "section": "项目式学习对中学生科学素养的影响",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "publication_date": {
+              "id": "publication_date",
+              "label": "发表日期",
+              "type": "date",
+              "required": true,
+              "value": "2024-11-05",
+              "source_quote": "2024-11-05",
+              "source_location": {
+                "block_id": "b3",
+                "page": null,
+                "paragraph": 3,
+                "section": "项目式学习对中学生科学素养的影响",
+                "heading_path": [
+                  "项目式学习对中学生科学素养的影响"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "2024-11-05",
+                  "source_quote": "2024-11-05",
+                  "source_location": {
+                    "block_id": "b3",
+                    "page": null,
+                    "paragraph": 3,
+                    "section": "项目式学习对中学生科学素养的影响",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "research_question": {
+              "id": "research_question",
+              "label": "研究问题",
+              "type": "text",
+              "required": true,
+              "value": "项目式学习能否提升中学生的科学素养",
+              "source_quote": "研究问题为项目式学习能否提升中学生的科学素养。",
+              "source_location": {
+                "block_id": "b5",
+                "page": null,
+                "paragraph": 5,
+                "section": "项目式学习对中学生科学素养的影响 › 摘要",
+                "heading_path": [
+                  "项目式学习对中学生科学素养的影响",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "项目式学习能否提升中学生的科学素养",
+                  "source_quote": "研究问题为项目式学习能否提升中学生的科学素养。",
+                  "source_location": {
+                    "block_id": "b5",
+                    "page": null,
+                    "paragraph": 5,
+                    "section": "项目式学习对中学生科学素养的影响 › 摘要",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "research_method": {
+              "id": "research_method",
+              "label": "研究方法",
+              "type": "text",
+              "required": true,
+              "value": "整群随机对照试验，覆盖 12 所中学",
+              "source_quote": "方法采用整群随机对照试验，覆盖 12 所中学。",
+              "source_location": {
+                "block_id": "b5",
+                "page": null,
+                "paragraph": 5,
+                "section": "项目式学习对中学生科学素养的影响 › 摘要",
+                "heading_path": [
+                  "项目式学习对中学生科学素养的影响",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "整群随机对照试验，覆盖 12 所中学",
+                  "source_quote": "方法采用整群随机对照试验，覆盖 12 所中学。",
+                  "source_location": {
+                    "block_id": "b5",
+                    "page": null,
+                    "paragraph": 5,
+                    "section": "项目式学习对中学生科学素养的影响 › 摘要",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "sample_size": {
+              "id": "sample_size",
+              "label": "有效样本量",
+              "type": "number",
+              "required": true,
+              "value": 1260,
+              "source_quote": "有效样本为 1260 名初中学生。",
+              "source_location": {
+                "block_id": "b5",
+                "page": null,
+                "paragraph": 5,
+                "section": "项目式学习对中学生科学素养的影响 › 摘要",
+                "heading_path": [
+                  "项目式学习对中学生科学素养的影响",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": 1260,
+                  "source_quote": "有效样本为 1260 名初中学生。",
+                  "source_location": {
+                    "block_id": "b5",
+                    "page": null,
+                    "paragraph": 5,
+                    "section": "项目式学习对中学生科学素养的影响 › 摘要",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "main_findings": {
+              "id": "main_findings",
+              "label": "主要发现",
+              "type": "list",
+              "required": true,
+              "value": [
+                "科学素养测评平均分提高 0.42 个标准差。",
+                "低学业基础学生的提升更明显。"
+              ],
+              "source_quote": "科学素养测评平均分提高 0.42 个标准差。",
+              "source_location": {
+                "block_id": "b7",
+                "page": null,
+                "paragraph": 7,
+                "section": "项目式学习对中学生科学素养的影响 › 主要发现",
+                "heading_path": [
+                  "项目式学习对中学生科学素养的影响",
+                  "主要发现"
+                ]
+              },
+              "sources": [
+                {
+                  "value": [
+                    "科学素养测评平均分提高 0.42 个标准差。",
+                    "低学业基础学生的提升更明显。"
+                  ],
+                  "source_quote": "科学素养测评平均分提高 0.42 个标准差。",
+                  "source_location": {
+                    "block_id": "b7",
+                    "page": null,
+                    "paragraph": 7,
+                    "section": "项目式学习对中学生科学素养的影响 › 主要发现",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响",
+                      "主要发现"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "科学素养测评平均分提高 0.42 个标准差。",
+                    "低学业基础学生的提升更明显。"
+                  ],
+                  "source_quote": "低学业基础学生的提升更明显。",
+                  "source_location": {
+                    "block_id": "b7",
+                    "page": null,
+                    "paragraph": 7,
+                    "section": "项目式学习对中学生科学素养的影响 › 主要发现",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响",
+                      "主要发现"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "limitations": {
+              "id": "limitations",
+              "label": "研究局限",
+              "type": "list",
+              "required": false,
+              "value": [
+                "研究周期仅一个学期。",
+                "结果依赖自评问卷，可能受到报告偏差影响。"
+              ],
+              "source_quote": "研究周期仅一个学期。",
+              "source_location": {
+                "block_id": "b9",
+                "page": null,
+                "paragraph": 9,
+                "section": "项目式学习对中学生科学素养的影响 › 研究局限",
+                "heading_path": [
+                  "项目式学习对中学生科学素养的影响",
+                  "研究局限"
+                ]
+              },
+              "sources": [
+                {
+                  "value": [
+                    "研究周期仅一个学期。",
+                    "结果依赖自评问卷，可能受到报告偏差影响。"
+                  ],
+                  "source_quote": "研究周期仅一个学期。",
+                  "source_location": {
+                    "block_id": "b9",
+                    "page": null,
+                    "paragraph": 9,
+                    "section": "项目式学习对中学生科学素养的影响 › 研究局限",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响",
+                      "研究局限"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "研究周期仅一个学期。",
+                    "结果依赖自评问卷，可能受到报告偏差影响。"
+                  ],
+                  "source_quote": "结果依赖自评问卷，可能受到报告偏差影响。",
+                  "source_location": {
+                    "block_id": "b9",
+                    "page": null,
+                    "paragraph": 9,
+                    "section": "项目式学习对中学生科学素养的影响 › 研究局限",
+                    "heading_path": [
+                      "项目式学习对中学生科学素养的影响",
+                      "研究局限"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "funding": {
+              "id": "funding",
+              "label": "资助信息",
+              "type": "text",
+              "required": false,
+              "status": "not_mentioned",
+              "value": null,
+              "source_quote": null,
+              "source_location": null,
+              "citation_status": "not_applicable",
+              "sources": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "paper-03",
+      "records": [
+        {
+          "record_id": "r1",
+          "record_key": "document",
+          "label": "论文摘要卡片",
+          "fields": {
+            "paper_title": {
+              "id": "paper_title",
+              "label": "论文标题",
+              "type": "text",
+              "required": true,
+              "value": "睡眠时长与高中生数学成绩的关联",
+              "source_quote": "睡眠时长与高中生数学成绩的关联",
+              "source_location": {
+                "block_id": "b1",
+                "page": null,
+                "paragraph": 1,
+                "section": "睡眠时长与高中生数学成绩的关联",
+                "heading_path": [
+                  "睡眠时长与高中生数学成绩的关联"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "睡眠时长与高中生数学成绩的关联",
+                  "source_quote": "睡眠时长与高中生数学成绩的关联",
+                  "source_location": {
+                    "block_id": "b1",
+                    "page": null,
+                    "paragraph": 1,
+                    "section": "睡眠时长与高中生数学成绩的关联",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "authors": {
+              "id": "authors",
+              "label": "作者",
+              "type": "list",
+              "required": false,
+              "status": "not_mentioned",
+              "value": null,
+              "source_quote": null,
+              "source_location": null,
+              "citation_status": "not_applicable",
+              "sources": []
+            },
+            "publication_date": {
+              "id": "publication_date",
+              "label": "发表日期",
+              "type": "date",
+              "required": true,
+              "value": "2025-06-02",
+              "source_quote": "发表日期：2025-06-02",
+              "source_location": {
+                "block_id": "b2",
+                "page": null,
+                "paragraph": 2,
+                "section": "睡眠时长与高中生数学成绩的关联",
+                "heading_path": [
+                  "睡眠时长与高中生数学成绩的关联"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "2025-06-02",
+                  "source_quote": "发表日期：2025-06-02",
+                  "source_location": {
+                    "block_id": "b2",
+                    "page": null,
+                    "paragraph": 2,
+                    "section": "睡眠时长与高中生数学成绩的关联",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "research_question": {
+              "id": "research_question",
+              "label": "研究问题",
+              "type": "text",
+              "required": true,
+              "value": "睡眠时长与高中数学成绩是否存在关联",
+              "source_quote": "本研究问题为睡眠时长与高中数学成绩是否存在关联。",
+              "source_location": {
+                "block_id": "b4",
+                "page": null,
+                "paragraph": 4,
+                "section": "睡眠时长与高中生数学成绩的关联 › 摘要",
+                "heading_path": [
+                  "睡眠时长与高中生数学成绩的关联",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "睡眠时长与高中数学成绩是否存在关联",
+                  "source_quote": "本研究问题为睡眠时长与高中数学成绩是否存在关联。",
+                  "source_location": {
+                    "block_id": "b4",
+                    "page": null,
+                    "paragraph": 4,
+                    "section": "睡眠时长与高中生数学成绩的关联 › 摘要",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "research_method": {
+              "id": "research_method",
+              "label": "研究方法",
+              "type": "text",
+              "required": true,
+              "value": "横断面问卷调查，覆盖三所高中",
+              "source_quote": "方法采用横断面问卷调查，覆盖三所高中。",
+              "source_location": {
+                "block_id": "b4",
+                "page": null,
+                "paragraph": 4,
+                "section": "睡眠时长与高中生数学成绩的关联 › 摘要",
+                "heading_path": [
+                  "睡眠时长与高中生数学成绩的关联",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": "横断面问卷调查，覆盖三所高中",
+                  "source_quote": "方法采用横断面问卷调查，覆盖三所高中。",
+                  "source_location": {
+                    "block_id": "b4",
+                    "page": null,
+                    "paragraph": 4,
+                    "section": "睡眠时长与高中生数学成绩的关联 › 摘要",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "sample_size": {
+              "id": "sample_size",
+              "label": "有效样本量",
+              "type": "number",
+              "required": true,
+              "value": 3186,
+              "source_quote": "有效样本为 3186 名高中生。",
+              "source_location": {
+                "block_id": "b4",
+                "page": null,
+                "paragraph": 4,
+                "section": "睡眠时长与高中生数学成绩的关联 › 摘要",
+                "heading_path": [
+                  "睡眠时长与高中生数学成绩的关联",
+                  "摘要"
+                ]
+              },
+              "sources": [
+                {
+                  "value": 3186,
+                  "source_quote": "有效样本为 3186 名高中生。",
+                  "source_location": {
+                    "block_id": "b4",
+                    "page": null,
+                    "paragraph": 4,
+                    "section": "睡眠时长与高中生数学成绩的关联 › 摘要",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联",
+                      "摘要"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "main_findings": {
+              "id": "main_findings",
+              "label": "主要发现",
+              "type": "list",
+              "required": true,
+              "value": [
+                "每天睡眠不少于 7 小时的学生数学平均分高 8.7 分。",
+                "睡眠紊乱与数学成绩呈负相关（r = -0.26）。"
+              ],
+              "source_quote": "每天睡眠不少于 7 小时的学生数学平均分高 8.7 分。",
+              "source_location": {
+                "block_id": "b6",
+                "page": null,
+                "paragraph": 6,
+                "section": "睡眠时长与高中生数学成绩的关联 › 结果",
+                "heading_path": [
+                  "睡眠时长与高中生数学成绩的关联",
+                  "结果"
+                ]
+              },
+              "sources": [
+                {
+                  "value": [
+                    "每天睡眠不少于 7 小时的学生数学平均分高 8.7 分。",
+                    "睡眠紊乱与数学成绩呈负相关（r = -0.26）。"
+                  ],
+                  "source_quote": "每天睡眠不少于 7 小时的学生数学平均分高 8.7 分。",
+                  "source_location": {
+                    "block_id": "b6",
+                    "page": null,
+                    "paragraph": 6,
+                    "section": "睡眠时长与高中生数学成绩的关联 › 结果",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联",
+                      "结果"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "每天睡眠不少于 7 小时的学生数学平均分高 8.7 分。",
+                    "睡眠紊乱与数学成绩呈负相关（r = -0.26）。"
+                  ],
+                  "source_quote": "睡眠紊乱与数学成绩呈负相关（r = -0.26）。",
+                  "source_location": {
+                    "block_id": "b6",
+                    "page": null,
+                    "paragraph": 6,
+                    "section": "睡眠时长与高中生数学成绩的关联 › 结果",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联",
+                      "结果"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "limitations": {
+              "id": "limitations",
+              "label": "研究局限",
+              "type": "list",
+              "required": false,
+              "value": [
+                "横断面设计不能证明因果关系。",
+                "睡眠数据来自学生自报。"
+              ],
+              "source_quote": "横断面设计不能证明因果关系。睡眠数据来自学生自报。",
+              "source_location": {
+                "block_id": "b8",
+                "page": null,
+                "paragraph": 8,
+                "section": "睡眠时长与高中生数学成绩的关联 › 局限",
+                "heading_path": [
+                  "睡眠时长与高中生数学成绩的关联",
+                  "局限"
+                ]
+              },
+              "sources": [
+                {
+                  "value": [
+                    "横断面设计不能证明因果关系。",
+                    "睡眠数据来自学生自报。"
+                  ],
+                  "source_quote": "横断面设计不能证明因果关系。睡眠数据来自学生自报。",
+                  "source_location": {
+                    "block_id": "b8",
+                    "page": null,
+                    "paragraph": 8,
+                    "section": "睡眠时长与高中生数学成绩的关联 › 局限",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联",
+                      "局限"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "横断面设计不能证明因果关系。",
+                    "睡眠数据来自学生自报。"
+                  ],
+                  "source_quote": "横断面设计不能证明因果关系。",
+                  "source_location": {
+                    "block_id": "b8",
+                    "page": null,
+                    "paragraph": 8,
+                    "section": "睡眠时长与高中生数学成绩的关联 › 局限",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联",
+                      "局限"
+                    ]
+                  },
+                  "citation_status": "verified"
+                },
+                {
+                  "value": [
+                    "横断面设计不能证明因果关系。",
+                    "睡眠数据来自学生自报。"
+                  ],
+                  "source_quote": "睡眠数据来自学生自报。",
+                  "source_location": {
+                    "block_id": "b8",
+                    "page": null,
+                    "paragraph": 8,
+                    "section": "睡眠时长与高中生数学成绩的关联 › 局限",
+                    "heading_path": [
+                      "睡眠时长与高中生数学成绩的关联",
+                      "局限"
+                    ]
+                  },
+                  "citation_status": "verified"
+                }
+              ],
+              "status": "found",
+              "citation_status": "verified"
+            },
+            "funding": {
+              "id": "funding",
+              "label": "资助信息",
+              "type": "text",
+              "required": false,
+              "status": "not_mentioned",
+              "value": null,
+              "source_quote": null,
+              "source_location": null,
+              "citation_status": "not_applicable",
+              "sources": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

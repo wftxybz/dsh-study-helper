@@ -20,6 +20,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install document parsing dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+
       - name: Run the plugin tests
         run: >-
           node --test
@@ -30,3 +33,5 @@ jobs:
           tests/notes.test.mjs
           tests/vision.test.mjs
           tests/pdf-report.test.mjs
+          tests/extract.test.mjs
+          tests/extract-benchmark.test.mjs

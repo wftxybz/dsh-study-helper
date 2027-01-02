@@ -1,4 +1,4 @@
-/** Host half of Study Helper: local OCR, model orchestration, checks and PDF saving. */
+/** Host half of Study Helper: model orchestration, document parsing, checks and PDF saving. */
 
 import { promises as fs } from 'node:fs';
 import { ApiError, isPlainObject, previewText, readJson, sanitizeDataForModel, sanitizePersonalData, sendBytes, sendJson, shortError } from './server/util.js';
@@ -8,15 +8,19 @@ import { STAGES, buildRepairPrompt, buildStagePrompt, buildVerifyPrompt } from '
 import { auditProject, autoVerificationReasons, parseJsonObject, validateStage, validateVerification } from './server/validate.js';
 import { exportDirectory, findExportFile, revealExportFile, savePdfFile } from './server/pdf.js';
 import { runNotes, MAX_SOURCE_CHARS, MAX_REQUEST_CHARS } from './server/notes.js';
+import { parseEditedText, parseExtractDocument } from './server/document-parse.js';
+import { EXTRACT_TEMPLATES, FIELD_TYPES, GRANULARITIES, OUTPUT_FORMATS, validateExtractContract } from './server/extract-contract.js';
+import { auditExtractExport, exportExtractJson, mergeExtractDraft, reviewExtractDraft, runExtract } from './server/extract.js';
 
 export const inject = ['webServer'];
 
 const NAME = 'study-helper';
-const VERSION = '1.18.0';
+const VERSION = '1.19.3';
 const PREFIX = '/api/study-helper';
 const MAX_JSON_BODY = 2 * 1024 * 1024;
 const MAX_OCR_BODY = 40 * 1024 * 1024;
 const MAX_PDF_BODY = 128 * 1024 * 1024;
+const MAX_EXTRACT_BODY = 48 * 1024 * 1024;
 const MAX_AUTO_VERIFICATIONS = 3;
 
 /**
@@ -235,11 +239,21 @@ export function apply(ctx) {
               limits: { maxImages: 4, maxImageBytes: 20 * 1024 * 1024, maxQuestions: 12 },
               review: { modes: ['auto', 'strict', 'off'], autoLimit: MAX_AUTO_VERIFICATIONS, default: 'auto' },
               notes: { maxImages: 8, maxSourceChars: MAX_SOURCE_CHARS, maxRequestChars: MAX_REQUEST_CHARS },
+              extract: { maxDocumentBytes: 25 * 1024 * 1024, maxDocumentChars: 250000, maxFields: 16, maxChunks: 80, content: ['txt', 'md', 'docx', 'pdf', 'png', 'jpg', 'webp'] },
             },
           }, method);
         }
         if (route === '/models') {
           return sendJson(response, 200, { ok: true, ...(await listModelCatalog(ctx)) }, method);
+        }
+        if (route === '/extract/templates') {
+          return sendJson(response, 200, {
+            ok: true,
+            templates: EXTRACT_TEMPLATES,
+            fieldTypes: FIELD_TYPES,
+            granularities: GRANULARITIES,
+            outputFormats: OUTPUT_FORMATS,
+          }, method);
         }
         const fileMatch = /^\/export\/([a-f0-9]{10})\/file$/.exec(route);
         if (fileMatch) {
@@ -301,14 +315,10 @@ export function apply(ctx) {
         const body = await readJson(request, MAX_JSON_BODY);
         return sendJson(response, 200, await revealExportFile(body.id));
       }
-      // ---- Classroom-notes module (separate from the question pipeline) ----
+      // ---- Board-knowledge module (knowledge output only; extraction is independent) ----
       if (route === '/notes/summarize') {
         const body = await readJson(request, MAX_JSON_BODY);
         return sendJson(response, 200, await runNotes(ctx, body, 'auto'));
-      }
-      if (route === '/notes/extract') {
-        const body = await readJson(request, MAX_JSON_BODY);
-        return sendJson(response, 200, await runNotes(ctx, body, 'custom'));
       }
       if (route === '/notes/export') {
         const body = await readJson(request, MAX_PDF_BODY);
@@ -316,6 +326,45 @@ export function apply(ctx) {
           title: typeof body.title === 'string' ? body.title : '课堂总结',
           subject: typeof body.subject === 'string' ? body.subject : '课堂总结',
           kind: body.mode === 'custom' ? '信息提取' : '课堂总结',
+        });
+        return sendJson(response, 200, { ok: true, export: saved });
+      }
+      // ---- Text information extraction: independent first-class module ----
+      if (route === '/extract/parse') {
+        const body = await readJson(request, MAX_EXTRACT_BODY);
+        return sendJson(response, 200, { ok: true, document: await parseExtractDocument(ctx, body) });
+      }
+      if (route === '/extract/parse-text') {
+        const body = await readJson(request, MAX_JSON_BODY);
+        return sendJson(response, 200, { ok: true, document: parseEditedText(body) });
+      }
+      if (route === '/extract/contract/validate') {
+        const body = await readJson(request, MAX_JSON_BODY);
+        return sendJson(response, 200, { ok: true, ...validateExtractContract(body.contract) });
+      }
+      if (route === '/extract/run') {
+        const body = await readJson(request, MAX_EXTRACT_BODY);
+        return sendJson(response, 200, await runExtract(ctx, body));
+      }
+      if (route === '/extract/review') {
+        const body = await readJson(request, MAX_EXTRACT_BODY);
+        return sendJson(response, 200, reviewExtractDraft(body));
+      }
+      if (route === '/extract/merge') {
+        const body = await readJson(request, MAX_EXTRACT_BODY);
+        return sendJson(response, 200, mergeExtractDraft(body));
+      }
+      if (route === '/extract/export/json') {
+        const body = await readJson(request, MAX_EXTRACT_BODY);
+        return sendJson(response, 200, exportExtractJson(body));
+      }
+      if (route === '/extract/export/pdf') {
+        const body = await readJson(request, MAX_PDF_BODY);
+        auditExtractExport(body);
+        const saved = await savePdfFile(body.pages, {
+          title: typeof body.title === 'string' ? body.title : '信息提取',
+          subject: typeof body.subject === 'string' ? body.subject : '信息提取',
+          kind: '信息提取',
         });
         return sendJson(response, 200, { ok: true, export: saved });
       }

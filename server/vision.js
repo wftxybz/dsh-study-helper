@@ -1,4 +1,4 @@
-/** Model-based photo recognition shared by both Study Helper modules. */
+/** Model-based photo recognition shared by the Study Helper modules. */
 
 import { ApiError, cleanText, shortError } from './util.js';
 import { callModel, resolveModel } from './model.js';
@@ -25,7 +25,9 @@ function decodeImage(dataUrl, name = '') {
 }
 
 function buildVisionPrompt(mode) {
-  const focus = mode === 'notes'
+  const focus = mode === 'document'
+    ? '这是一份需要做定向信息提取的文档图片（论文、研报、通知或资料）。请逐字转写图片中的标题、正文、列表和表格单元格，保留章节层级、段落顺序、数字、日期、单位和百分比；表格尽量按“行内单元格用 | 分隔、每行一行”输出。不要总结、不要提取字段。'
+    : mode === 'notes'
     ? '这是一张课堂材料图片（板书、PPT 或教材）。请逐字识别图片中的全部文字，保留标题、层级、要点和公式，不要把内容改写成总结。'
     : '这是一张题目图片（试卷、课本或板书）。请逐字识别图片中的全部题目文字，保留题号、题干、选项、已知条件和所有公式；多道题按原顺序。';
   return {
@@ -73,7 +75,7 @@ export async function recognizeImageWithModel(ctx, body, mode = 'question') {
   let reasoningEffort = ['low', 'minimal', 'off'].find((id) => efforts.includes(id));
   if (!reasoningEffort && info?.reasoning?.defaultEffort) reasoningEffort = String(info.reasoning.defaultEffort);
   const prompt = {
-    ...buildVisionPrompt(mode === 'notes' ? 'notes' : 'question'),
+    ...buildVisionPrompt(mode === 'document' ? 'document' : mode === 'notes' ? 'notes' : 'question'),
     ...(reasoningEffort ? { reasoningEffort } : {}),
   };
   let saved;

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "scenario": "论文摘要关键信息粗加工",
+  "description": "固定三篇合成论文材料，评估字段召回、数值错误、引用可验证率和编造数量。材料与标注为离线金标准，不包含真实模型成绩。",
+  "contract": {
+    "version": 1,
+    "template_id": "paper_key_fields",
+    "goal": "从论文摘要与结果中定向抽取研究问题、方法、样本量、主要发现和局限，供人工核对。",
+    "granularity": "document",
+    "output_format": "records",
+    "fields": [
+      { "id": "paper_title", "label": "论文标题", "type": "text", "required": true, "description": "论文标题原文。" },
+      { "id": "authors", "label": "作者", "type": "list", "required": false, "description": "原文署名作者；未署名则不要补写。" },
+      { "id": "publication_date", "label": "发表日期", "type": "date", "required": true, "description": "原文写明的发表日期。" },
+      { "id": "research_question", "label": "研究问题", "type": "text", "required": true, "description": "论文直接陈述的研究问题。" },
+      { "id": "research_method", "label": "研究方法", "type": "text", "required": true, "description": "研究设计或方法。" },
+      { "id": "sample_size", "label": "有效样本量", "type": "number", "required": true, "unit": "人", "description": "有效样本数量；没有写明时不得推算。" },
+      { "id": "main_findings", "label": "主要发现", "type": "list", "required": true, "description": "论文明确给出的主要结果，每项尽量为原文连续片段。" },
+      { "id": "limitations", "label": "研究局限", "type": "list", "required": false, "description": "作者明确承认的局限。" },
+      { "id": "funding", "label": "资助信息", "type": "text", "required": false, "description": "原文明确写出的资助情况；没写则 not_mentioned。" }
+    ]
+  },
+  "documents": [
+    {
+      "id": "paper-01",
+      "file": "documents/paper-01.md",
+      "expected": {
+        "paper_title": { "value": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验", "quote": "生成式 AI 辅助反馈对大学写作学习的影响：一项随机对照实验" },
+        "authors": { "value": ["陈晨", "李明"], "quote": "作者：陈晨、李明" },
+        "publication_date": { "value": "2025-03-18", "quote": "发表日期：2025-03-18" },
+        "research_question": { "value": "生成式 AI 辅助反馈是否提升大学生的议论文写作成绩", "quote": "生成式 AI 辅助反馈是否提升大学生的议论文写作成绩" },
+        "research_method": { "value": "随机对照实验", "quote": "研究采用随机对照实验" },
+        "sample_size": { "value": 240, "quote": "有效样本为 240 名大二学生" },
+        "main_findings": { "value": ["实验组写作成绩平均提高 6.5 分", "实验组反馈修改次数增加 2.1 次"], "quotes": ["实验组写作成绩平均提高 6.5 分", "实验组反馈修改次数增加 2.1 次"] },
+        "limitations": { "value": ["样本仅来自一所高校", "干预持续 8 周，尚不清楚长期效果"], "quotes": ["样本仅来自一所高校", "干预持续 8 周，尚不清楚长期效果"] },
+        "funding": { "value": "未获得外部资助", "quote": "本研究未获得外部资助" }
+      }
+    },
+    {
+      "id": "paper-02",
+      "file": "documents/paper-02.md",
+      "expected": {
+        "paper_title": { "value": "项目式学习对中学生科学素养的影响", "quote": "项目式学习对中学生科学素养的影响" },
+        "authors": { "value": ["王宁", "赵雪"], "quote": "作者：王宁、赵雪" },
+        "publication_date": { "value": "2024-11-05", "quote": "发表日期：2024-11-05" },
+        "research_question": { "value": "项目式学习能否提升中学生的科学素养", "quote": "项目式学习能否提升中学生的科学素养" },
+        "research_method": { "value": "整群随机对照试验", "quote": "方法采用整群随机对照试验" },
+        "sample_size": { "value": 1260, "quote": "有效样本为 1260 名初中学生" },
+        "main_findings": { "value": ["科学素养测评平均分提高 0.42 个标准差", "低学业基础学生的提升更明显"], "quotes": ["科学素养测评平均分提高 0.42 个标准差", "低学业基础学生的提升更明显"] },
+        "limitations": { "value": ["研究周期仅一个学期", "结果依赖自评问卷，可能受到报告偏差影响"], "quotes": ["研究周期仅一个学期", "结果依赖自评问卷，可能受到报告偏差影响"] },
+        "funding": { "value": null }
+      }
+    },
+    {
+      "id": "paper-03",
+      "file": "documents/paper-03.md",
+      "expected": {
+        "paper_title": { "value": "睡眠时长与高中生数学成绩的关联", "quote": "睡眠时长与高中生数学成绩的关联" },
+        "authors": { "value": null },
+        "publication_date": { "value": "2025-06-02", "quote": "发表日期：2025-06-02" },
+        "research_question": { "value": "睡眠时长与高中数学成绩是否存在关联", "quote": "睡眠时长与高中数学成绩是否存在关联" },
+        "research_method": { "value": "横断面问卷调查", "quote": "方法采用横断面问卷调查" },
+        "sample_size": { "value": 3186, "quote": "有效样本为 3186 名高中生" },
+        "main_findings": { "value": ["每天睡眠不少于 7 小时的学生数学平均分高 8.7 分", "睡眠紊乱与数学成绩呈负相关（r = -0.26）"], "quotes": ["每天睡眠不少于 7 小时的学生数学平均分高 8.7 分", "睡眠紊乱与数学成绩呈负相关（r = -0.26）"] },
+        "limitations": { "value": ["横断面设计不能证明因果关系", "睡眠数据来自学生自报"], "quotes": ["横断面设计不能证明因果关系", "睡眠数据来自学生自报"] },
+        "funding": { "value": null }
+      }
+    }
+  ]
+}
